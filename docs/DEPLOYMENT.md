@@ -70,7 +70,10 @@ supervisor, uptime monitor).
 | `deploy-check.yml` | Daily and on demand    | Smoke-tests the live URL, runs `scripts/browser_check.mjs` and Lighthouse against it                                                                                                                                                                                                                                                                                                                                         |
 | `codeql.yml`       | PRs, `main`, weekly    | Static security analysis                                                                                                                                                                                                                                                                                                                                                                                                     |
 
-Dependabot keeps Python, npm, GitHub Actions and the Docker base image up to date.
+Dependencies are frozen: Dependabot version updates are off, `uv.lock` and
+`package-lock.json` pin every package, and GitHub Actions are pinned to commit SHAs.
+`pip-audit` in `pr-checks.yml` still reports known vulnerabilities; update by hand
+when it does.
 
 Release: move the `[Unreleased]` section of `CHANGELOG.md` under `## [x.y.z] - date`,
 commit, then `git tag vx.y.z && git push --tags`.

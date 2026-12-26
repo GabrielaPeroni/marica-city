@@ -2,6 +2,8 @@ from django import forms
 from django.forms import inlineformset_factory
 from django.utils.translation import gettext_lazy as _l
 
+from apps.core.uploads import ACCEPT, clean_photo
+
 from .models import Category, Place, PlaceImage, PlaceReview
 
 
@@ -64,7 +66,7 @@ class PlaceImageForm(forms.ModelForm):
             "image": forms.FileInput(
                 attrs={
                     "class": "form-control",
-                    "accept": "image/*",
+                    "accept": ACCEPT,
                 }
             ),
             "caption": forms.TextInput(
@@ -87,6 +89,9 @@ class PlaceImageForm(forms.ModelForm):
             "is_primary": "Marque se esta é a imagem principal do lugar",
             "display_order": "Ordem de exibição (números menores aparecem primeiro)",
         }
+
+    def clean_image(self):
+        return clean_photo(self.cleaned_data["image"])
 
 
 PlaceImageFormSet = inlineformset_factory(

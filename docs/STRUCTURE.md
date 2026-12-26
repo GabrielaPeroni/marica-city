@@ -32,7 +32,7 @@ scripts/      build-css.mjs, i18n.py, generate_deco.py, vercel_build.py,
               check_init_files.py
 docs/         esta documentação; CHANGELOG.md e README ficam na raiz
 deploy/       Caddyfile do mock-cloudflare usado pelo docker-compose
-.github/      workflows, Lighthouse, Dependabot, config do Prettier
+.github/      workflows, Lighthouse, config do Prettier
 ```
 
 Arquivos de configuração na raiz: `pyproject.toml` (dependências, black, isort,

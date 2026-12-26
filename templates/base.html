@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+    <script nonce="{{ request.csp_nonce }}">if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
     <title>{% block title %}MaricaCity{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}{% translate "Guia de turismo de Maricá: praias, lagoas, trilhas, cultura e a agenda de eventos da cidade." %}{% endblock %}">
 
@@ -137,7 +137,7 @@
     <!-- Sistema de autenticação -->
     <script src="{% static 'js/components/login.js' %}"></script>
     {% if not user.is_authenticated %}
-    <script>
+    <script nonce="{{ request.csp_nonce }}">
       // ID do cliente Google OAuth para autenticação
       window.GOOGLE_CLIENT_ID = '{{ GOOGLE_OAUTH_CLIENT_ID }}';
     </script>
@@ -161,7 +161,7 @@
     {% block scripts %}{% endblock %}
 
     {% if VERCEL_ANALYTICS %}
-    <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+    <script nonce="{{ request.csp_nonce }}">window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
     {% endif %}
   </body>

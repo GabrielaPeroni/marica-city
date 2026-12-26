@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MaricaCity VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-02 15:55-0300\n"
+"POT-Creation-Date: 2026-12-26 08:18-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -496,7 +496,7 @@ msgstr "Participate"
 msgid "Meus favoritos"
 msgstr "My favorites"
 
-#: apps/explore/views.py:188 templates/base.html:101 templates/core/landing.html:39
+#: apps/explore/views.py:189 templates/base.html:101 templates/core/landing.html:39
 #: templates/core/landing.html:145 templates/explore/admin/backlog.html:7
 #: templates/explore/category_detail.html:50 templates/explore/explore.html:19
 #: templates/explore/explore.html:42 templates/includes/navbar.html:40
@@ -794,7 +794,7 @@ msgstr "Archive"
 msgid "Eventos selecionados: %%s. Esta ação não pode ser desfeita. Excluir todos?"
 msgstr "Selected events: %%s. This cannot be undone. Delete all?"
 
-#: apps/news/forms.py:80 apps/news/forms.py:148 templates/core/admin/news_list.html:61
+#: apps/news/forms.py:82 apps/news/forms.py:153 templates/core/admin/news_list.html:61
 msgid "Título"
 msgstr "Title"
 
@@ -850,7 +850,7 @@ msgstr "New Places"
 msgid "Novos Usuários"
 msgstr "New Users"
 
-#: apps/explore/views.py:354 templates/core/admin_dashboard.html:35
+#: apps/explore/views.py:355 templates/core/admin_dashboard.html:35
 #: templates/cotton/place_card.html:16 templates/explore/place_detail.html:41
 #: templates/includes/admin_sidebar.html:26
 msgid "Aguardando aprovação"
@@ -1249,7 +1249,7 @@ msgstr "Created by"
 msgid "Em destaque na página inicial"
 msgstr "Featured on the home page"
 
-#: apps/explore/views.py:366 templates/explore/admin/backlog.html:106
+#: apps/explore/views.py:367 templates/explore/admin/backlog.html:106
 msgid "Em destaque"
 msgstr "Featured"
 
@@ -1549,7 +1549,7 @@ msgstr[1] "%(counter)s stars"
 msgid "Comentário"
 msgstr "Comment"
 
-#: apps/explore/forms.py:117 templates/explore/place_detail.html:309
+#: apps/explore/forms.py:122 templates/explore/place_detail.html:309
 msgid "Compartilhe sua experiência neste lugar..."
 msgstr "Share your experience at this place..."
 
@@ -1606,7 +1606,7 @@ msgstr "Form error"
 msgid "Informações básicas"
 msgstr "Basic information"
 
-#: apps/explore/forms.py:23 apps/explore/models.py:103 templates/explore/place_form.html:37
+#: apps/explore/forms.py:25 apps/explore/models.py:103 templates/explore/place_form.html:37
 msgid "Nome do lugar"
 msgstr "Place name"
 
@@ -2139,7 +2139,19 @@ msgstr "User %(username)s deleted successfully."
 msgid "Você não tem permissão para acessar esta página."
 msgstr "You do not have permission to access this page."
 
-#: apps/core/views.py:215 apps/explore/views.py:352
+#: apps/core/uploads.py:19
+msgid "Envie a foto em JPG, PNG, WebP ou GIF."
+msgstr "Upload the photo as JPG, PNG, WebP or GIF."
+
+#: apps/core/uploads.py:21
+msgid "A foto pode ter no máximo 10 MB."
+msgstr "The photo can be at most 10 MB."
+
+#: apps/core/uploads.py:23
+msgid "A foto pode ter no máximo 50 megapixels."
+msgstr "The photo can be at most 50 megapixels."
+
+#: apps/core/views.py:215 apps/explore/views.py:353
 msgid "Todos"
 msgstr "All"
 
@@ -2182,7 +2194,7 @@ msgstr "Event \"%(title)s\" updated successfully!"
 msgid "Editar: %(title)s"
 msgstr "Edit: %(title)s"
 
-#: apps/core/views.py:321 apps/explore/views.py:209
+#: apps/core/views.py:321 apps/explore/views.py:210
 msgid "Salvar Alterações"
 msgstr "Save Changes"
 
@@ -2216,7 +2228,7 @@ msgstr[1] "%(count)d events deleted"
 msgid "Selecione ao menos um evento."
 msgstr "Select at least one event."
 
-#: apps/core/views.py:380 apps/core/views.py:471 apps/explore/views.py:343
+#: apps/core/views.py:380 apps/core/views.py:471 apps/explore/views.py:344
 msgid "Ação inválida."
 msgstr "Invalid action."
 
@@ -2251,15 +2263,15 @@ msgstr "Couldn't reach the Prefeitura's website right now."
 msgid "%(created)s evento(s) novo(s) para triagem."
 msgstr "%(created)s new event(s) to review."
 
-#: apps/explore/forms.py:29
+#: apps/explore/forms.py:31
 msgid "Descreva o lugar em detalhes..."
 msgstr "Describe the place in detail..."
 
-#: apps/explore/forms.py:36
+#: apps/explore/forms.py:38
 msgid "Comece a digitar o endereço..."
 msgstr "Start typing the address..."
 
-#: apps/explore/forms.py:73
+#: apps/explore/forms.py:75
 msgid "Descrição da imagem (opcional)"
 msgstr "Image description (optional)"
 
@@ -2411,11 +2423,11 @@ msgstr[1] "%(n)s minutes"
 msgid "Muitas tentativas em pouco tempo. Aguarde %(wait)s e tente de novo."
 msgstr "Too many attempts in a short time. Wait %(wait)s and try again."
 
-#: apps/explore/views.py:175
+#: apps/explore/views.py:176
 msgid "Você não tem permissão para criar lugares."
 msgstr "You do not have permission to create places."
 
-#: apps/explore/views.py:183
+#: apps/explore/views.py:184
 #, python-format
 msgid ""
 "Lugar \"%(name)s\" criado com sucesso! Ele será revisado por um administrador antes "
@@ -2424,165 +2436,165 @@ msgstr ""
 "Place \"%(name)s\" created successfully! It will be reviewed by an administrator "
 "before appearing on the site."
 
-#: apps/explore/views.py:188
+#: apps/explore/views.py:189
 msgid "Enviar para Aprovação"
 msgstr "Submit for Approval"
 
-#: apps/explore/views.py:197
+#: apps/explore/views.py:198
 msgid "Você não tem permissão para editar este lugar."
 msgstr "You do not have permission to edit this place."
 
-#: apps/explore/views.py:204
+#: apps/explore/views.py:205
 #, python-format
 msgid "Lugar \"%(name)s\" atualizado com sucesso!"
 msgstr "Place \"%(name)s\" updated successfully!"
 
-#: apps/explore/views.py:208
+#: apps/explore/views.py:209
 #, python-format
 msgid "Editar %(name)s"
 msgstr "Edit %(name)s"
 
-#: apps/explore/views.py:219
+#: apps/explore/views.py:220
 msgid "Você não tem permissão para excluir este lugar."
 msgstr "You do not have permission to delete this place."
 
-#: apps/explore/views.py:227
+#: apps/explore/views.py:228
 #, python-format
 msgid "Lugar \"%(place_name)s\" foi excluído com sucesso."
 msgstr "Place \"%(place_name)s\" was deleted successfully."
 
-#: apps/explore/views.py:239
+#: apps/explore/views.py:240
 msgid "Por favor, selecione um motivo para a rejeição."
 msgstr "Please select a reason for rejection."
 
-#: apps/explore/views.py:243
+#: apps/explore/views.py:244
 msgid "Por favor, especifique o motivo da rejeição."
 msgstr "Please specify the reason for rejection."
 
-#: apps/explore/views.py:265
+#: apps/explore/views.py:266
 #, python-format
 msgid "%(name)s está em destaque na página inicial."
 msgstr "%(name)s is now featured on the home page."
 
-#: apps/explore/views.py:267
+#: apps/explore/views.py:268
 #, python-format
 msgid "%(name)s saiu dos destaques."
 msgstr "%(name)s is no longer featured."
 
-#: apps/explore/views.py:284
+#: apps/explore/views.py:285
 #, python-format
 msgid "Lugar \"%(name)s\" foi aprovado com sucesso!"
 msgstr "Place \"%(name)s\" was approved successfully!"
 
-#: apps/explore/views.py:304
+#: apps/explore/views.py:305
 #, python-format
 msgid "Lugar \"%(name)s\" foi removido."
 msgstr "Place \"%(name)s\" was removed."
 
-#: apps/explore/views.py:316
+#: apps/explore/views.py:317
 msgid "Selecione ao menos um lugar."
 msgstr "Select at least one place."
 
-#: apps/explore/views.py:326
+#: apps/explore/views.py:327
 #, python-format
 msgid "%(count)d lugar aprovado"
 msgid_plural "%(count)d lugares aprovados"
 msgstr[0] "%(count)d place approved"
 msgstr[1] "%(count)d places approved"
 
-#: apps/explore/views.py:340
+#: apps/explore/views.py:341
 #, python-format
 msgid "%(count)d lugar removido"
 msgid_plural "%(count)d lugares removidos"
 msgstr[0] "%(count)d place removed"
 msgstr[1] "%(count)d places removed"
 
-#: apps/explore/views.py:360
+#: apps/explore/views.py:361
 msgid "Aprovados"
 msgstr "Approved"
 
-#: apps/explore/views.py:371
+#: apps/explore/views.py:372
 msgid "Removidos"
 msgstr "Removed"
 
-#: apps/explore/views.py:431
+#: apps/explore/views.py:432
 msgid "Você já avaliou este lugar. Edite sua avaliação existente."
 msgstr "You have already reviewed this place. Edit your existing review."
 
-#: apps/explore/views.py:440
+#: apps/explore/views.py:441
 msgid "Avaliação enviada com sucesso!"
 msgstr "Review submitted successfully!"
 
-#: apps/explore/views.py:458
+#: apps/explore/views.py:459
 msgid "Você não tem permissão para editar esta avaliação."
 msgstr "You do not have permission to edit this review."
 
-#: apps/explore/views.py:466
+#: apps/explore/views.py:467
 msgid "Avaliação atualizada com sucesso!"
 msgstr "Review updated successfully!"
 
-#: apps/explore/views.py:476
+#: apps/explore/views.py:477
 msgid "Você não tem permissão para excluir esta avaliação."
 msgstr "You do not have permission to delete this review."
 
-#: apps/explore/views.py:483
+#: apps/explore/views.py:484
 msgid "Avaliação excluída com sucesso!"
 msgstr "Review deleted successfully!"
 
-#: apps/explore/views.py:501
+#: apps/explore/views.py:502
 msgid "Favorito atualizado"
 msgstr "Favorite updated"
 
-#: apps/explore/views.py:513
+#: apps/explore/views.py:514
 msgid "Lugar removido dos favoritos"
 msgstr "Place removed from favorites"
 
-#: apps/explore/views.py:515
+#: apps/explore/views.py:516
 msgid "Lugar adicionado aos favoritos"
 msgstr "Place added to favorites"
 
-#: apps/explore/views.py:574
+#: apps/explore/views.py:575
 #, python-format
 msgid "%(value)s favoritos sincronizados"
 msgstr "%(value)s favorites synchronized"
 
-#: apps/news/forms.py:40
+#: apps/news/forms.py:42
 msgid "Digite o título do evento"
 msgstr "Enter the event title"
 
-#: apps/news/forms.py:47
+#: apps/news/forms.py:49
 msgid "Conteúdo completo..."
 msgstr "Full content..."
 
-#: apps/news/forms.py:54
+#: apps/news/forms.py:56
 msgid "Resumo curto (até 300 caracteres)"
 msgstr "Short summary (up to 300 characters)"
 
-#: apps/news/forms.py:65
+#: apps/news/forms.py:67
 msgid "Legenda da imagem (opcional)"
 msgstr "Image caption (optional)"
 
-#: apps/news/forms.py:72
+#: apps/news/forms.py:74
 msgid "Local do evento (opcional)"
 msgstr "Event location (optional)"
 
-#: apps/news/forms.py:112
+#: apps/news/forms.py:117
 msgid "Data do evento é obrigatória para eventos."
 msgstr "Event date is required for events."
 
-#: apps/news/forms.py:116
+#: apps/news/forms.py:121
 msgid "Local do evento é obrigatório para eventos."
 msgstr "Event location is required for events."
 
-#: apps/news/forms.py:123
+#: apps/news/forms.py:128
 msgid "A data final do evento não pode ser anterior à data de início."
 msgstr "The end date of the event cannot be before the start date."
 
-#: apps/news/forms.py:143
+#: apps/news/forms.py:148
 msgid "Ex.: Praça Orlando de Barros Pimentel, Centro"
 msgstr "Example: Praça Orlando de Barros Pimentel, Centro"
 
-#: apps/news/forms.py:164
+#: apps/news/forms.py:169
 msgid "O término deve ser depois do início."
 msgstr "The end must be after the start."
 
@@ -2687,3 +2699,4 @@ msgstr "%(month)s %(start_day)s–%(end_day)s"
 #, python-format
 msgid "%(start)s a %(end)s"
 msgstr "%(start)s – %(end)s"
+

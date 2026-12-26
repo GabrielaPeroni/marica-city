@@ -48,7 +48,7 @@
     </c-empty-state>
   </div>
 </template>
-<script>
+<script nonce="{{ request.csp_nonce }}">
   // Sem login os favoritos estão no localStorage: pede os cards renderizados com ?ids=
   (function () {
     let ids = [];

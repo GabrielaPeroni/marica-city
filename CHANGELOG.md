@@ -43,6 +43,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README in English and Portuguese (`README.pt-BR.md`) and a deployment note
   covering the Vercel pitfalls found so far.
 
+### Security
+
+- Django 5.2.20 and patched `filelock`, `sqlparse`, `cross-spawn` and `minimatch`,
+  plus the pending dependency updates (django-cotton, gunicorn, Tailwind CSS,
+  Basecoat, Lucide, ESLint, the Docker base image and GitHub Actions).
+- Content Security Policy on every page: inline scripts need a per-response nonce
+  and only the CDNs in use are allowed. Google Maps is allowed only on the place form.
+- The Django admin sign-in has the same attempt limit as the site's.
+- Uploaded photos must be JPG, PNG, WebP or GIF, up to 10 MB and 50 megapixels.
+- HSTS lasts one year by default.
+- GitHub Actions are pinned to commit SHAs and PR checks run with a read-only token.
+- Dependencies are frozen: Dependabot version updates are off.
+
 ### Fixed
 
 - Favorites and place APIs answered 500 to malformed input: a non-list in

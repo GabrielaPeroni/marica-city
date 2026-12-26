@@ -396,9 +396,9 @@ Todo PR roda `.github/workflows/pr-checks.yml`:
   Django completa contra Postgres, e `coverage report --fail-under=80`.
 
 `.github/workflows/codeql.yml` roda CodeQL (Python + JS/TS) em push/PR para
-`main` e semanalmente. O Dependabot (`.github/dependabot.yml`) abre PRs de
-atualização de dependências pip/npm/Actions automaticamente — revise se o
-`uv.lock`/`package-lock.json` foi regenerado antes de aprovar.
+`main` e semanalmente. As dependências estão congeladas: o Dependabot não abre mais
+PRs de atualização. Para atualizar à mão, regenere `uv.lock`/`package-lock.json` e
+rode `npm run build:css`.
 
 Um PR só é mergeável se todos os checks acima passarem. Rode a suíte de lint
 e os testes localmente antes de abrir o PR para evitar voltas.
