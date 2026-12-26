@@ -53,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Django admin sign-in has the same attempt limit as the site's.
 - Uploaded photos must be JPG, PNG, WebP or GIF, up to 10 MB and 50 megapixels.
 - HSTS lasts one year by default.
+- The slider library from the CDN is checked against a fixed hash, as Leaflet already was.
 - GitHub Actions are pinned to commit SHAs and PR checks run with a read-only token.
 - Dependencies are frozen: Dependabot version updates are off.
 
