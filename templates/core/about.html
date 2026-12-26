@@ -2,6 +2,7 @@
 {% load i18n static icons %}
 
 {% block title %}{% translate "Sobre o projeto" %} - MaricaCity{% endblock %}
+{% block meta_description %}{% translate "Como o MaricaCity foi feito: um guia de turismo em três idiomas, com moderação, eventos e avaliações, criado por Gabriela Peroni." %}{% endblock %}
 
 {% block content %}
 {% include 'includes/navbar.html' %}
@@ -9,7 +10,66 @@
 <c-page-header eyebrow="{% translate 'Sobre o projeto' %}" title="{% translate 'Sobre o MaricaCity' %}" subtitle="{% translate 'Um guia de lugares de Maricá feito pela comunidade e aprovado pela moderação.' %}" />
 
 <div class="container-page py-12 md:py-16">
-  <section id="visite" class="scroll-mt-24" aria-labelledby="visitHeading">
+  <section id="projeto" class="scroll-mt-24" aria-labelledby="projectHeading">
+    <c-section-heading id="projectHeading" title="{% translate 'Como este site foi feito' %}" />
+    <div class="max-w-3xl text-lg text-muted-foreground">
+      <p>{% translate "O MaricaCity nasceu como projeto acadêmico: um lugar só para encontrar praias, trilhas, restaurantes e eventos de Maricá. Esta é a segunda versão, reescrita do zero com foco em estrutura, testes, publicação e qualidade da interface." %}</p>
+      <p class="mt-4">{% translate "Projeto e desenvolvimento de Gabriela Peroni, do banco de dados ao design das páginas." %}</p>
+    </div>
+
+    <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "shield-check" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Moderação antes de publicar" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Qualquer pessoa cadastrada sugere um lugar, mas ele só aparece depois que a moderação aprova. Cada decisão fica no histórico." %}</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "calendar-days" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Eventos do portal da cidade" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Um robô lê as publicações da Prefeitura, extrai data e local e monta uma fila de triagem. Nada vai ao ar sem revisão." %}</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "languages" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Três idiomas" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "A interface e o conteúdo estão em português, inglês e espanhol. As traduções ficam salvas, então nenhuma visita depende de um serviço externo." %}</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "circle-check" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Testado a cada mudança" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Testes automáticos, checagem em navegador real e metas de desempenho e acessibilidade rodam a cada mudança no código." %}</p>
+        </div>
+      </section>
+    </div>
+
+    <h3 class="mt-10 font-display text-xl font-semibold">{% translate "Tecnologias" %}</h3>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      <li><c-badge variant="secondary">Python</c-badge></li>
+      <li><c-badge variant="secondary">Django</c-badge></li>
+      <li><c-badge variant="secondary">PostgreSQL</c-badge></li>
+      <li><c-badge variant="secondary">Redis</c-badge></li>
+      <li><c-badge variant="secondary">Tailwind CSS</c-badge></li>
+      <li><c-badge variant="secondary">JavaScript</c-badge></li>
+      <li><c-badge variant="secondary">Leaflet</c-badge></li>
+      <li><c-badge variant="secondary">Docker</c-badge></li>
+      <li><c-badge variant="secondary">GitHub Actions</c-badge></li>
+      <li><c-badge variant="secondary">Vercel</c-badge></li>
+      <li><c-badge variant="secondary">Cloudflare R2</c-badge></li>
+    </ul>
+
+    <div class="mt-8 flex flex-wrap gap-2">
+      <c-button href="https://github.com/GabrielaPeroni/marica-city" variant="brand" target="_blank" rel="noopener noreferrer">{% icon "code" %}{% translate "Ver o código" %}<span class="sr-only"> ({% translate "abre em nova aba" %})</span></c-button>
+      <c-button href="https://github.com/GabrielaPeroni" variant="outline" target="_blank" rel="noopener noreferrer">{% icon "user-round" %}{% translate "Perfil no GitHub" %}<span class="sr-only"> ({% translate "abre em nova aba" %})</span></c-button>
+    </div>
+  </section>
+
+  <section id="visite" class="mt-14 scroll-mt-24 md:mt-20" aria-labelledby="visitHeading">
     <c-section-heading id="visitHeading" title="{% translate 'Planeje sua visita' %}" />
 
     <div class="grid gap-x-10 gap-y-8 md:grid-cols-2 [&_p_a]:font-semibold [&_p_a]:text-brand [&_p_a]:underline-offset-4 [&_p_a:hover]:underline">

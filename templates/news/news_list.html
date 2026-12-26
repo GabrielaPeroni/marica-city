@@ -2,24 +2,31 @@
 {% load i18n icons %}
 
 {% block title %}{% translate "Agenda de eventos" %} - MaricaCity{% endblock %}
+{% block meta_description %}{% translate "Festivais, shows, feiras e tradições de Maricá: a agenda da cidade e os eventos que já passaram por aqui." %}{% endblock %}
 
 {% block content %}
 {% include 'includes/navbar.html' %}
 
 {% if upcoming_count %}
 {% blocktranslate trimmed asvar page_subtitle count counter=upcoming_count %}{{ counter }} evento programado: festivais, shows, feiras e tradições da cidade.{% plural %}{{ counter }} eventos programados: festivais, shows, feiras e tradições da cidade.{% endblocktranslate %}
+{% translate "Agenda de Maricá" as page_heading %}
+{% elif news_items %}
+{% translate "Festivais, shows, feiras e tradições que passaram pela cidade." as page_subtitle %}
+{% translate "Eventos de Maricá" as page_heading %}
 {% else %}
 {% translate "Festivais, shows, feiras e tradições da cidade." as page_subtitle %}
+{% translate "Agenda de Maricá" as page_heading %}
 {% endif %}
 
-<c-page-header title="{% translate 'Agenda de Maricá' %}" :subtitle="page_subtitle" eyebrow="{% translate 'Eventos' %}">
+<c-page-header :title="page_heading" :subtitle="page_subtitle" eyebrow="{% translate 'Eventos' %}">
   <c-slot name="actions">
     <c-button href="{% url 'explore:explore' %}" variant="outline">{% icon "compass" %}{% translate "Explorar lugares" %}</c-button>
   </c-slot>
 </c-page-header>
 
 <div class="container-page space-y-16 py-10 md:space-y-20 md:py-14">
-  {% if agenda or not news_items.has_previous %}
+  {# Sem eventos futuros, os anteriores viram o conteúdo da página #}
+  {% if agenda or not news_items %}
   <section aria-labelledby="agendaHeading">
     <c-section-heading id="agendaHeading" title="{% translate 'Próximos eventos' %}" />
     {% if agenda %}
@@ -39,11 +46,12 @@
   {% endif %}
 
   {% if news_items %}
+  {% if upcoming_count %}{% translate "Eventos anteriores" as past_title %}{% else %}{% translate "Destaques da agenda" as past_title %}{% endif %}
   <section aria-labelledby="pastHeading">
-    <c-section-heading id="pastHeading" title="{% translate 'Eventos anteriores' %}" />
+    <c-section-heading id="pastHeading" :title="past_title" />
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {% for event in news_items %}
-      <c-event-card :event="event" />
+      <c-event-card :event="event" archive />
       {% endfor %}
     </div>
 

@@ -1,6 +1,7 @@
 """Resized WebP copies of uploaded images, generated once and kept next to the media.
 
 thumbs/<width>/<original path without extension>.webp
+thumbs/share/<original path without extension>.jpg (link previews: not every network reads WebP)
 """
 
 import base64
@@ -16,6 +17,7 @@ from PIL import Image, ImageOps
 logger = logging.getLogger(__name__)
 
 WIDTHS = (480, 960, 1600)
+SHARE_WIDTH = 1200
 QUALITY = 78
 CACHE_SECONDS = 60 * 60 * 24 * 30
 
@@ -24,7 +26,11 @@ def thumb_name(name, width):
     return str(PurePosixPath("thumbs", str(width), name).with_suffix(".webp"))
 
 
-def _render(source, width):
+def share_name(name):
+    return str(PurePosixPath("thumbs", "share", name).with_suffix(".jpg"))
+
+
+def _render(source, width, image_format="WEBP"):
     with Image.open(source) as image:
         image = ImageOps.exif_transpose(image)
         if image.mode not in ("RGB", "RGBA"):
@@ -32,8 +38,10 @@ def _render(source, width):
         if image.width > width:
             height = round(image.height * width / image.width)
             image = image.resize((width, height), Image.LANCZOS)
+        if image_format == "JPEG":
+            image = image.convert("RGB")
         buffer = BytesIO()
-        image.save(buffer, "WEBP", quality=QUALITY, method=6)
+        image.save(buffer, image_format, quality=QUALITY, method=6)
     return buffer.getvalue()
 
 
@@ -55,12 +63,23 @@ def thumbnail_url(field, width):
     """URL of the `width`px WebP copy of an ImageField file; the original on failure."""
     if not field:
         return ""
-    name = thumb_name(field.name, width)
+    return _copy_url(field, thumb_name(field.name, width), width, "WEBP")
 
+
+def share_image_url(field):
+    """URL of the JPEG copy used in link previews; the original on failure."""
+    if not field:
+        return ""
+    return _copy_url(field, share_name(field.name), SHARE_WIDTH, "JPEG")
+
+
+def _copy_url(field, name, width, image_format):
     def build():
         if not field.storage.exists(name):
             with field.storage.open(field.name, "rb") as source:
-                field.storage.save(name, ContentFile(_render(source, width)))
+                field.storage.save(
+                    name, ContentFile(_render(source, width, image_format))
+                )
         return field.storage.url(name)
 
     return _cached(f"thumb:{name}", build, field.url)
@@ -69,6 +88,7 @@ def thumbnail_url(field, width):
 def generate_all(field):
     for width in WIDTHS:
         thumbnail_url(field, width)
+    share_image_url(field)
 
 
 def placeholder_uri(field):

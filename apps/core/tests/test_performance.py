@@ -56,6 +56,12 @@ class ThumbnailTests(TestCase):
         srcset = self.render("{{ img|srcset:'480,960' }}")
         self.assertRegex(srcset, r"^\S+\.webp 480w, \S+\.webp 960w$")
 
+    def test_share_image_is_jpeg(self):
+        url = self.render("{{ img|share_image }}")
+        name = url.removeprefix("/media/")
+        with self.image.image.storage.open(name) as f, Image.open(f) as image:
+            self.assertEqual((image.format, image.size), ("JPEG", (1200, 600)))
+
     def test_unreadable_image_falls_back_to_original(self):
         broken = PlaceImage.objects.create(
             place=self.image.place, image=ContentFile(b"not an image", "bad.jpg")

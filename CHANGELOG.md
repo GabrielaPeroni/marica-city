@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Link previews: Open Graph tags on every page, with the photo of the place, category
+  or event, and a site image elsewhere. Explore, events and About have their own
+  descriptions.
+- The About page tells how the project was made, by whom and with what.
 - Sign in with Google: `/accounts/google/` verifies the ID token on the server
   (signature, expiry, issuer, audience), requires a verified email, and finds,
   links or creates the account. Staff accounts are never linked by email. The
@@ -60,6 +64,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- With no upcoming events, the agenda and the landing page present past events as
+  highlights, labelled by year, instead of an empty list and "ended" badges.
 - The landing page no longer restyles the whole hero on every frame, which kept the
   main thread busy even with the page idle and made scrolling heavy.
 - Lighter scrolling and hovering: cards reveal without an animated blur, card badges

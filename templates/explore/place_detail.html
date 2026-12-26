@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
-{% load i18n static content_i18n thumbs icons %}
+{% load i18n static content_i18n thumbs icons social %}
 
 {% block title %}{{ place|tr:"name" }} - MaricaCity{% endblock %}
 {% block meta_description %}{{ place|tr:"description"|truncatechars:155 }}{% endblock %}
+{% block og_image %}{% if gallery.0.image %}<meta property="og:image" content="{% absolute_url gallery.0.image|share_image %}">{% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block extra_css %}
 <meta name="view-beacon" content="{% url 'explore:place_visit' place.pk %}">

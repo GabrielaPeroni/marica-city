@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
-{% load i18n icons content_i18n thumbs %}
+{% load i18n icons content_i18n thumbs social %}
 
 {% block title %}{{ category|tr:"name" }} - MaricaCity{% endblock %}
 {% block meta_description %}{% if category.description %}{{ category|tr:"description"|truncatechars:155 }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block og_image %}{% if cover.image %}<meta property="og:image" content="{% absolute_url cover.image|share_image %}">{% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block content %}
 {% include 'includes/navbar.html' with transparent=True %}

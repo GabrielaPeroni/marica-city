@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MaricaCity VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-02 15:55-0300\n"
+"POT-Creation-Date: 2026-12-26 08:23-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -40,13 +40,13 @@ msgid "Página inicial"
 msgstr "Página de inicio"
 
 #: templates/404.html:17 templates/429.html:16 templates/core/landing.html:127
-#: templates/explore/explore.html:4 templates/explore/explore.html:12
+#: templates/explore/explore.html:4 templates/explore/explore.html:13
 #: templates/explore/favorites.html:27 templates/explore/favorites.html:31
-#: templates/news/news_list.html:17
+#: templates/news/news_list.html:23
 msgid "Explorar lugares"
 msgstr "Explorar lugares"
 
-#: templates/404.html:18 templates/base.html:90 templates/news/news_list.html:4
+#: templates/404.html:18 templates/base.html:103 templates/news/news_list.html:4
 msgid "Agenda de eventos"
 msgstr "Agenda de eventos"
 
@@ -258,7 +258,7 @@ msgid "Atenção!"
 msgstr "¡Atención!"
 
 #: templates/accounts/user_delete_confirm.html:38
-#: templates/core/admin/news_delete_confirm.html:12 templates/explore/place_detail.html:321
+#: templates/core/admin/news_delete_confirm.html:12 templates/explore/place_detail.html:322
 #: templates/explore/review_delete_confirm.html:24
 msgid "Esta ação não pode ser desfeita."
 msgstr "Esta acción no puede deshacerse."
@@ -269,8 +269,8 @@ msgstr "¿Estás seguro de que deseas continuar?"
 
 #: templates/accounts/user_delete_confirm.html:44
 #: templates/accounts/user_management.html:109 templates/accounts/user_management.html:120
-#: templates/core/admin/news_delete_confirm.html:43 templates/explore/place_detail.html:314
-#: templates/explore/place_detail.html:323 templates/explore/place_detail.html:337
+#: templates/core/admin/news_delete_confirm.html:43 templates/explore/place_detail.html:315
+#: templates/explore/place_detail.html:324 templates/explore/place_detail.html:338
 #: templates/explore/place_form.html:107 templates/explore/place_form.html:135
 #: templates/explore/review_delete_confirm.html:28 templates/explore/review_form.html:51
 #: templates/includes/remove_place_modal.html:22
@@ -424,16 +424,16 @@ msgstr ""
 "Guía de turismo de Maricá: playas, lagunas, senderos, cultura y agenda de eventos de "
 "la ciudad."
 
-#: templates/base.html:33
+#: templates/base.html:46
 msgid "Pular para o conteúdo"
 msgstr "Saltar al contenido"
 
-#: templates/base.html:43 templates/cotton/dialog.html:13
-#: templates/explore/place_detail.html:286
+#: templates/base.html:56 templates/cotton/dialog.html:13
+#: templates/explore/place_detail.html:287
 msgid "Fechar"
 msgstr "Cerrar"
 
-#: templates/base.html:72
+#: templates/base.html:85
 msgid ""
 "Guia de turismo de Maricá: praias, lagoas, trilhas, cultura e a agenda de eventos da "
 "cidade, em português, inglês e espanhol."
@@ -441,92 +441,181 @@ msgstr ""
 "Guía turística de Maricá: playas, lagunas, senderos, cultura y la agenda de eventos "
 "de la ciudad, en portugués, inglés y español."
 
-#: templates/base.html:74
+#: templates/base.html:87
 msgid "Código no GitHub"
 msgstr "Código en GitHub"
 
-#: templates/base.html:74 templates/news/news_detail.html:75
-#: templates/news/news_detail.html:82
+#: templates/base.html:87 templates/core/about.html:67 templates/core/about.html:68
+#: templates/news/news_detail.html:76 templates/news/news_detail.html:83
 msgid "abre em nova aba"
 msgstr "abre en nueva pestaña"
 
-#: templates/base.html:78
+#: templates/base.html:91
 msgid "Rodapé: explorar"
 msgstr "Pie de página: explorar"
 
-#: templates/base.html:79 templates/explore/category_detail.html:18
-#: templates/explore/explore.html:16 templates/explore/place_detail.html:34
+#: templates/base.html:92 templates/explore/category_detail.html:19
+#: templates/explore/explore.html:17 templates/explore/place_detail.html:35
 #: templates/explore/place_form.html:13 templates/explore/review_form.html:14
 #: templates/includes/navbar.html:14 templates/includes/navbar.html:74
 msgid "Explorar"
 msgstr "Explorar"
 
-#: templates/base.html:84
+#: templates/base.html:97
 msgid "Todos os lugares"
 msgstr "Todos los lugares"
 
-#: templates/base.html:87
+#: templates/base.html:100
 msgid "Rodapé: visite"
 msgstr "Pie de página: visitar"
 
-#: templates/base.html:88
+#: templates/base.html:101
 msgid "Visite"
 msgstr "Visitar"
 
-#: templates/base.html:91 templates/core/about.html:13
+#: templates/base.html:104 templates/core/about.html:73
 msgid "Planeje sua visita"
 msgstr "Planifica tu visita"
 
-#: templates/base.html:92 templates/core/about.html:49
+#: templates/base.html:105 templates/core/about.html:109
 msgid "Telefones de emergência"
 msgstr "Teléfonos de emergencia"
 
-#: templates/base.html:93 templates/core/about.html:4 templates/core/about.html:9
+#: templates/base.html:106 templates/core/about.html:4 templates/core/about.html:10
 msgid "Sobre o projeto"
 msgstr "Acerca del proyecto"
 
-#: templates/base.html:96
+#: templates/base.html:109
 msgid "Rodapé: participar"
 msgstr "Pie de página: participar"
 
-#: templates/base.html:97
+#: templates/base.html:110
 msgid "Participar"
 msgstr "Participar"
 
-#: templates/base.html:100 templates/base.html:104 templates/explore/favorites.html:4
+#: templates/base.html:113 templates/base.html:117 templates/explore/favorites.html:4
 #: templates/explore/favorites.html:9 templates/includes/navbar.html:38
 msgid "Meus favoritos"
 msgstr "Mis favoritos"
 
-#: apps/explore/views.py:188 templates/base.html:101 templates/core/landing.html:39
+#: apps/explore/views.py:188 templates/base.html:114 templates/core/landing.html:39
 #: templates/core/landing.html:145 templates/explore/admin/backlog.html:7
-#: templates/explore/category_detail.html:50 templates/explore/explore.html:19
-#: templates/explore/explore.html:42 templates/includes/navbar.html:40
+#: templates/explore/category_detail.html:51 templates/explore/explore.html:20
+#: templates/explore/explore.html:43 templates/includes/navbar.html:40
 msgid "Cadastrar lugar"
 msgstr "Registrar lugar"
 
-#: templates/base.html:103
+#: templates/base.html:116
 msgid "Criar conta"
 msgstr "Crear cuenta"
 
-#: templates/base.html:113
+#: templates/base.html:126
 msgid "Código sob licença MIT · Fotos: Wikimedia Commons e colaboradores"
 msgstr "Código bajo licencia MIT · Fotos: Wikimedia Commons y colaboradores"
 
-#: templates/core/about.html:9
+#: templates/core/about.html:5
+msgid ""
+"Como o MaricaCity foi feito: um guia de turismo em três idiomas, com moderação, "
+"eventos e avaliações, criado por Gabriela Peroni."
+msgstr ""
+"Cómo se hizo MaricaCity: una guía de turismo en tres idiomas, con moderación, eventos"
+" y reseñas, creada por Gabriela Peroni."
+
+#: templates/core/about.html:10
 msgid "Sobre o MaricaCity"
 msgstr "Acerca de MaricaCity"
 
-#: templates/core/about.html:9
+#: templates/core/about.html:10
 msgid "Um guia de lugares de Maricá feito pela comunidade e aprovado pela moderação."
 msgstr "Una guía de lugares de Maricá hecha por la comunidad y revisada por la moderación."
 
-#: templates/core/about.html:19
+#: templates/core/about.html:14
+msgid "Como este site foi feito"
+msgstr "Cómo se hizo este sitio"
+
+#: templates/core/about.html:16
+msgid ""
+"O MaricaCity nasceu como projeto acadêmico: um lugar só para encontrar praias, "
+"trilhas, restaurantes e eventos de Maricá. Esta é a segunda versão, reescrita do zero"
+" com foco em estrutura, testes, publicação e qualidade da interface."
+msgstr ""
+"MaricaCity nació como proyecto académico: un solo lugar para encontrar playas, "
+"senderos, restaurantes y eventos de Maricá. Esta es la segunda versión, reescrita "
+"desde cero con foco en la estructura, las pruebas, el despliegue y la calidad de la "
+"interfaz."
+
+#: templates/core/about.html:17
+msgid "Projeto e desenvolvimento de Gabriela Peroni, do banco de dados ao design das páginas."
+msgstr ""
+"Proyecto y desarrollo de Gabriela Peroni, desde la base de datos hasta el diseño de "
+"las páginas."
+
+#: templates/core/about.html:24
+msgid "Moderação antes de publicar"
+msgstr "Moderación antes de publicar"
+
+#: templates/core/about.html:25
+msgid ""
+"Qualquer pessoa cadastrada sugere um lugar, mas ele só aparece depois que a moderação"
+" aprova. Cada decisão fica no histórico."
+msgstr ""
+"Cualquier persona registrada puede sugerir un lugar, pero solo aparece cuando la "
+"moderación lo aprueba. Cada decisión queda en el historial."
+
+#: templates/core/about.html:31
+msgid "Eventos do portal da cidade"
+msgstr "Eventos del portal de la ciudad"
+
+#: templates/core/about.html:32
+msgid ""
+"Um robô lê as publicações da Prefeitura, extrai data e local e monta uma fila de "
+"triagem. Nada vai ao ar sem revisão."
+msgstr ""
+"Un robot lee las publicaciones de la municipalidad, extrae fecha y lugar y arma una "
+"cola de revisión. Nada se publica sin revisar."
+
+#: templates/core/about.html:38
+msgid "Três idiomas"
+msgstr "Tres idiomas"
+
+#: templates/core/about.html:39
+msgid ""
+"A interface e o conteúdo estão em português, inglês e espanhol. As traduções ficam "
+"salvas, então nenhuma visita depende de um serviço externo."
+msgstr ""
+"La interfaz y el contenido están en portugués, inglés y español. Las traducciones "
+"quedan guardadas, así que ninguna visita depende de un servicio externo."
+
+#: templates/core/about.html:45
+msgid "Testado a cada mudança"
+msgstr "Probado en cada cambio"
+
+#: templates/core/about.html:46
+msgid ""
+"Testes automáticos, checagem em navegador real e metas de desempenho e acessibilidade"
+" rodam a cada mudança no código."
+msgstr ""
+"Las pruebas automáticas, la verificación en un navegador real y las metas de "
+"rendimiento y accesibilidad se ejecutan en cada cambio del código."
+
+#: templates/core/about.html:51
+msgid "Tecnologias"
+msgstr "Tecnologías"
+
+#: templates/core/about.html:67
+msgid "Ver o código"
+msgstr "Ver el código"
+
+#: templates/core/about.html:68
+msgid "Perfil no GitHub"
+msgstr "Perfil en GitHub"
+
+#: templates/core/about.html:79
 msgctxt "visit page heading"
 msgid "Como chegar"
 msgstr "Cómo llegar"
 
-#: templates/core/about.html:20
+#: templates/core/about.html:80
 msgid ""
 "Cerca de 60 km do Rio, pela Ponte Rio–Niterói e pela RJ-106: de uma hora a uma hora e"
 " meia de carro. Há ônibus intermunicipais saindo do Rio e de Niterói."
@@ -534,11 +623,11 @@ msgstr ""
 "A unos 60 km de Río, por el puente Río–Niterói y la RJ-106: de una hora a una hora y "
 "media en auto. Hay autobuses intermunicipales desde Río y Niterói."
 
-#: templates/core/about.html:26
+#: templates/core/about.html:86
 msgid "Como circular"
 msgstr "Cómo moverse"
 
-#: templates/core/about.html:27
+#: templates/core/about.html:87
 msgid ""
 "Os ônibus municipais vermelhos, os \"Vermelhinhos\", são gratuitos e ligam o Centro "
 "às praias e lagoas. As distâncias são grandes: planeje o roteiro."
@@ -546,23 +635,23 @@ msgstr ""
 "Los autobuses municipales rojos, los \"Vermelhinhos\", son gratuitos y conectan el "
 "centro con las playas y lagunas. Las distancias son largas: planifica tu ruta."
 
-#: templates/core/about.html:33
+#: templates/core/about.html:93
 msgid "Quando ir"
 msgstr "Cuándo ir"
 
-#: templates/core/about.html:34
+#: templates/core/about.html:94
 msgid "Verão para as praias, inverno para as trilhas."
 msgstr "Verano para las playas, invierno para los senderos."
 
-#: templates/core/about.html:34
+#: templates/core/about.html:94
 msgid "Veja a agenda"
 msgstr "Ver la agenda"
 
-#: templates/core/about.html:40
+#: templates/core/about.html:100
 msgid "Praias, lagoas e trilhas"
 msgstr "Playas, lagunas y senderos"
 
-#: templates/core/about.html:41
+#: templates/core/about.html:101
 msgid ""
 "Em mar aberto há ondas e correntes fortes: nade perto dos guarda-vidas. Nas trilhas, "
 "saia cedo e leve água."
@@ -570,23 +659,23 @@ msgstr ""
 "En mar abierto hay olas y corrientes fuertes: nada cerca de los salvavidas. En los "
 "senderos, sal temprano y lleva agua."
 
-#: templates/core/about.html:41
+#: templates/core/about.html:101
 msgid "Explore os lugares"
 msgstr "Explora los lugares"
 
-#: templates/core/about.html:52
+#: templates/core/about.html:112
 msgid "Polícia Militar"
 msgstr "Policía Militar"
 
-#: templates/core/about.html:53
+#: templates/core/about.html:113
 msgid "SAMU (ambulância)"
 msgstr "SAMU (ambulancia)"
 
-#: templates/core/about.html:54
+#: templates/core/about.html:114
 msgid "Corpo de Bombeiros e salvamento"
 msgstr "Cuerpo de Bomberos y salvamento"
 
-#: templates/core/about.html:55
+#: templates/core/about.html:115
 msgid "Defesa Civil"
 msgstr "Defensa Civil"
 
@@ -702,7 +791,7 @@ msgstr "Borrador"
 msgid "Arquivado"
 msgstr "Archivado"
 
-#: templates/core/admin/news_delete_confirm.html:35 templates/news/news_detail.html:80
+#: templates/core/admin/news_delete_confirm.html:35 templates/news/news_detail.html:81
 #, python-format
 msgid "%(counter)s visualização"
 msgid_plural "%(counter)s visualizações"
@@ -714,7 +803,7 @@ msgid "Sim, excluir evento"
 msgstr "Sí, eliminar evento"
 
 #: templates/core/admin/news_form.html:11 templates/explore/place_form.html:18
-#: templates/news/news_detail.html:54
+#: templates/news/news_detail.html:55
 msgid "Voltar"
 msgstr "Volver"
 
@@ -745,7 +834,7 @@ msgstr "Cancelar y volver"
 #: apps/news/models.py:19 templates/core/admin/news_list.html:4
 #: templates/core/admin/news_list.html:5 templates/core/landing.html:20
 #: templates/includes/admin_sidebar.html:31 templates/includes/navbar.html:15
-#: templates/includes/navbar.html:75 templates/news/news_list.html:15
+#: templates/includes/navbar.html:75 templates/news/news_list.html:21
 msgid "Eventos"
 msgstr "Eventos"
 
@@ -800,7 +889,7 @@ msgstr "Eventos seleccionados: %%s. Esta acción no se puede deshacer. ¿Elimina
 msgid "Título"
 msgstr "Título"
 
-#: templates/core/admin/news_list.html:64 templates/explore/place_detail.html:167
+#: templates/core/admin/news_list.html:64 templates/explore/place_detail.html:168
 msgid "Autor"
 msgstr "Autor"
 
@@ -822,7 +911,7 @@ msgid "Visualizar"
 msgstr "Ver"
 
 #: templates/core/admin/news_list.html:104 templates/explore/admin/backlog.html:131
-#: templates/explore/place_detail.html:68 templates/explore/place_form.html:15
+#: templates/explore/place_detail.html:69 templates/explore/place_form.html:15
 msgid "Editar"
 msgstr "Editar"
 
@@ -853,7 +942,7 @@ msgid "Novos Usuários"
 msgstr "Nuevos Usuarios"
 
 #: apps/explore/views.py:354 templates/core/admin_dashboard.html:35
-#: templates/cotton/place_card.html:16 templates/explore/place_detail.html:41
+#: templates/cotton/place_card.html:16 templates/explore/place_detail.html:42
 #: templates/includes/admin_sidebar.html:26
 msgid "Aguardando aprovação"
 msgstr "A la espera de aprobación"
@@ -866,8 +955,8 @@ msgstr "Haz clic para revisar"
 msgid "Tudo em dia"
 msgstr "Todo al día"
 
-#: templates/core/admin_dashboard.html:46 templates/explore/place_detail.html:153
-#: templates/explore/place_detail.html:197
+#: templates/core/admin_dashboard.html:46 templates/explore/place_detail.html:154
+#: templates/explore/place_detail.html:198
 msgid "Avaliações"
 msgstr "Reseñas"
 
@@ -1018,7 +1107,7 @@ msgid "Praia, trilha, restaurante…"
 msgstr "Playa, sendero, restaurante…"
 
 #: templates/core/landing.html:89 templates/explore/_filter_bar.html:23
-#: templates/explore/admin/backlog.html:82 templates/explore/place_detail.html:234
+#: templates/explore/admin/backlog.html:82 templates/explore/place_detail.html:235
 #: templates/explore/place_form.html:43
 msgid "Categorias"
 msgstr "Categorías"
@@ -1058,7 +1147,7 @@ msgstr ""
 msgid "Nenhum lugar disponível ainda. Volte em breve!"
 msgstr "No hay lugares disponibles aún. ¡Vuelve pronto!"
 
-#: templates/core/landing.html:156 templates/news/news_detail.html:92
+#: templates/core/landing.html:156 templates/news/news_detail.html:93
 msgid "Ver agenda completa"
 msgstr "Ver agenda completa"
 
@@ -1067,8 +1156,12 @@ msgid "Próximos eventos em Maricá"
 msgstr "Próximos eventos en Maricá"
 
 #: templates/core/landing.html:157
-msgid "Eventos recentes em Maricá"
-msgstr "Eventos recientes en Maricá"
+msgid "Destaques da agenda de Maricá"
+msgstr "Destacados de la agenda de Maricá"
+
+#: templates/core/landing.html:157
+msgid "Ver todos os eventos"
+msgstr "Ver todos los eventos"
 
 #: templates/core/landing.html:178
 msgid "Explorar por categoria"
@@ -1113,17 +1206,17 @@ msgstr "Cargando mapa interactivo..."
 msgid "Clique nos marcadores para ver detalhes de cada lugar"
 msgstr "Haz clic en los marcadores para ver los detalles de cada lugar"
 
-#: templates/cotton/event_card.html:18 templates/news/news_detail.html:32
+#: templates/cotton/event_card.html:18 templates/news/news_detail.html:33
 msgid "Acontecendo agora"
 msgstr "En curso"
 
-#: templates/cotton/event_card.html:20 templates/news/news_detail.html:34
+#: templates/cotton/event_card.html:20 templates/news/news_detail.html:35
 msgid "Encerrado"
 msgstr "Finalizado"
 
-#: templates/cotton/page_header.html:8 templates/explore/category_detail.html:16
-#: templates/explore/place_detail.html:32 templates/explore/review_form.html:12
-#: templates/news/news_detail.html:23
+#: templates/cotton/page_header.html:8 templates/explore/category_detail.html:17
+#: templates/explore/place_detail.html:33 templates/explore/review_form.html:12
+#: templates/news/news_detail.html:24
 msgid "Trilha de navegação"
 msgstr "Ruta de navegación"
 
@@ -1131,24 +1224,24 @@ msgstr "Ruta de navegación"
 msgid "Remover dos favoritos"
 msgstr "Quitar de favoritos"
 
-#: templates/cotton/place_card.html:33 templates/explore/place_detail.html:59
+#: templates/cotton/place_card.html:33 templates/explore/place_detail.html:60
 msgid "Adicionar aos favoritos"
 msgstr "Añadir a favoritos"
 
-#: templates/cotton/rating.html:7 templates/explore/place_detail.html:49
-#: templates/explore/place_detail.html:200
+#: templates/cotton/rating.html:7 templates/explore/place_detail.html:50
+#: templates/explore/place_detail.html:201
 msgid "Nota"
 msgstr "Calificación"
 
 #: templates/cotton/rating.html:9 templates/cotton/rating.html:21
-#: templates/explore/place_detail.html:50 templates/explore/place_detail.html:203
+#: templates/explore/place_detail.html:51 templates/explore/place_detail.html:204
 #, python-format
 msgid "%(counter)s avaliação"
 msgid_plural "%(counter)s avaliações"
 msgstr[0] "%(counter)s valoración"
 msgstr[1] "%(counter)s valoraciones"
 
-#: templates/cotton/rating.html:14 templates/explore/place_detail.html:170
+#: templates/cotton/rating.html:14 templates/explore/place_detail.html:171
 #: templates/explore/review_delete_confirm.html:16
 #, python-format
 msgid "Nota %(rating)s de 5"
@@ -1182,13 +1275,13 @@ msgstr "Nombre (A–Z)"
 msgid "Nome (Z–A)"
 msgstr "Nombre (Z–A)"
 
-#: templates/explore/_filter_bar.html:18 templates/explore/category_detail.html:45
-#: templates/explore/explore.html:37
+#: templates/explore/_filter_bar.html:18 templates/explore/category_detail.html:46
+#: templates/explore/explore.html:38
 msgid "Limpar busca"
 msgstr "Limpiar búsqueda"
 
 #: templates/explore/admin/backlog.html:4 templates/explore/admin/backlog.html:5
-#: templates/explore/category_detail.html:35 templates/explore/explore.html:27
+#: templates/explore/category_detail.html:36 templates/explore/explore.html:28
 #: templates/includes/admin_sidebar.html:25
 msgid "Lugares"
 msgstr "Lugares"
@@ -1215,7 +1308,7 @@ msgid "Lugares selecionados: %%s. Eles ficarão visíveis no site. Aprovar todos
 msgstr "Lugares seleccionados: %%s. Serán visibles en el sitio. ¿Aprobar todos?"
 
 #: templates/explore/admin/backlog.html:49 templates/explore/admin/backlog.html:133
-#: templates/explore/place_detail.html:86
+#: templates/explore/place_detail.html:87
 msgid "Aprovar"
 msgstr "Aprobar"
 
@@ -1225,7 +1318,7 @@ msgid "Lugares selecionados: %%s. Eles sairão do site. Escolha o motivo, que o 
 msgstr "Lugares seleccionados: %%s. Saldrán del sitio. Elige el motivo que verá el autor:"
 
 #: templates/explore/admin/backlog.html:53 templates/explore/admin/backlog.html:142
-#: templates/explore/place_detail.html:88
+#: templates/explore/place_detail.html:89
 msgid "Remover"
 msgstr "Eliminar"
 
@@ -1293,47 +1386,55 @@ msgstr "No se encontraron lugares"
 msgid "Não há lugares que correspondam aos filtros selecionados."
 msgstr "No hay lugares que coincidan con los filtros seleccionados."
 
-#: templates/explore/category_detail.html:27
+#: templates/explore/category_detail.html:28
 #, python-format
 msgid "%(counter)s lugar nesta categoria."
 msgid_plural "%(counter)s lugares nesta categoria."
 msgstr[0] "%(counter)s lugar en esta categoría."
 msgstr[1] "%(counter)s lugares en esta categoría."
 
-#: templates/explore/category_detail.html:43 templates/explore/explore.html:35
+#: templates/explore/category_detail.html:44 templates/explore/explore.html:36
 #, python-format
 msgid "Nenhum resultado para \"%(query)s\"."
 msgstr "Sin resultados para \"%(query)s\"."
 
-#: templates/explore/category_detail.html:44 templates/explore/explore.html:36
+#: templates/explore/category_detail.html:45 templates/explore/explore.html:37
 msgid "Tente outra palavra ou escolha uma categoria."
 msgstr "Intente otra palabra o elija una categoría."
 
-#: templates/explore/category_detail.html:48
+#: templates/explore/category_detail.html:49
 msgid "Nenhum lugar disponível nesta categoria ainda."
 msgstr "No hay lugares disponibles en esta categoría aún."
 
-#: templates/explore/category_detail.html:48
+#: templates/explore/category_detail.html:49
 msgid "Seja o primeiro a cadastrar um lugar!"
 msgstr "¡Sé el primero en registrar un lugar!"
 
-#: templates/explore/explore.html:10
+#: templates/explore/explore.html:5
+msgid ""
+"Praias, trilhas, restaurantes, pousadas e cultura em Maricá: veja fotos, avaliações e"
+" o mapa de cada lugar."
+msgstr ""
+"Playas, senderos, restaurantes, posadas y cultura en Maricá: mira fotos, reseñas y el"
+" mapa de cada lugar."
+
+#: templates/explore/explore.html:11
 #, python-format
 msgid "Resultados para \"%(query)s\""
 msgstr "Resultados para \"%(query)s\""
 
-#: templates/explore/explore.html:14
+#: templates/explore/explore.html:15
 #, python-format
 msgid "%(counter)s lugar para conhecer em Maricá."
 msgid_plural "%(counter)s lugares para conhecer em Maricá."
 msgstr[0] "%(counter)s lugar para conocer en Maricá."
 msgstr[1] "%(counter)s lugares para conocer en Maricá."
 
-#: templates/explore/explore.html:40
+#: templates/explore/explore.html:41
 msgid "Nenhum lugar disponível ainda."
 msgstr "No hay lugares disponibles aún."
 
-#: templates/explore/explore.html:40
+#: templates/explore/explore.html:41
 msgid "Seja o primeiro a cadastrar um!"
 msgstr "Sé el primero en registrar uno."
 
@@ -1383,18 +1484,18 @@ msgstr ""
 msgid "Tentar de novo"
 msgstr "Intentar de nuevo"
 
-#: templates/explore/place_detail.html:64
+#: templates/explore/place_detail.html:65
 #, python-format
 msgid "%(counter)s foto"
 msgid_plural "%(counter)s fotos"
 msgstr[0] "%(counter)s foto"
 msgstr[1] "%(counter)s fotos"
 
-#: templates/explore/place_detail.html:79
+#: templates/explore/place_detail.html:80
 msgid "Pré-visualização: lugar aguardando aprovação"
 msgstr "Previsualización: lugar pendiente de aprobación"
 
-#: templates/explore/place_detail.html:81
+#: templates/explore/place_detail.html:82
 msgid ""
 "Este lugar ainda não foi aprovado e não está visível publicamente. Somente você e os "
 "moderadores podem visualizá-lo."
@@ -1402,181 +1503,181 @@ msgstr ""
 "Este lugar aún no ha sido aprobado y no está visible públicamente. Solo tú y los "
 "moderadores pueden verlo."
 
-#: templates/explore/place_detail.html:96
+#: templates/explore/place_detail.html:97
 msgid "Sobre o lugar"
 msgstr "Sobre el lugar"
 
-#: templates/explore/place_detail.html:99 templates/explore/place_detail.html:184
-#: templates/news/news_detail.html:52
+#: templates/explore/place_detail.html:100 templates/explore/place_detail.html:185
+#: templates/news/news_detail.html:53
 msgid "Traduzido automaticamente do português."
 msgstr "Traducido automáticamente del portugués."
 
-#: templates/explore/place_detail.html:106 templates/explore/place_detail.html:277
+#: templates/explore/place_detail.html:107 templates/explore/place_detail.html:278
 msgid "Fotos"
 msgstr "Fotos"
 
-#: templates/explore/place_detail.html:120
+#: templates/explore/place_detail.html:121
 #, python-format
 msgid "Ver todas (%(count)s)"
 msgstr "Ver todas (%(count)s)"
 
-#: templates/explore/place_detail.html:122
+#: templates/explore/place_detail.html:123
 #, python-format
 msgid "Ampliar foto %(number)s"
 msgstr "Ampliar foto %(number)s"
 
-#: templates/explore/place_detail.html:131
+#: templates/explore/place_detail.html:132
 msgid "Localização"
 msgstr "Localización"
 
-#: templates/explore/place_detail.html:143 templates/explore/place_detail.html:256
-#: templates/news/news_detail.html:75
+#: templates/explore/place_detail.html:144 templates/explore/place_detail.html:257
+#: templates/news/news_detail.html:76
 msgid "Como chegar"
 msgstr "Cómo llegar"
 
-#: templates/explore/place_detail.html:143 templates/explore/place_detail.html:256
+#: templates/explore/place_detail.html:144 templates/explore/place_detail.html:257
 msgid "abre o Google Maps em nova aba"
 msgstr "abre Google Maps en nueva pestaña"
 
-#: templates/explore/place_detail.html:160
+#: templates/explore/place_detail.html:161
 #, python-format
 msgid "Avaliação de %(author)s"
 msgstr "Reseña de %(author)s"
 
-#: templates/explore/place_detail.html:178 templates/explore/review_form.html:4
+#: templates/explore/place_detail.html:179 templates/explore/review_form.html:4
 #: templates/explore/review_form.html:16
 msgid "Editar avaliação"
 msgstr "Editar reseña"
 
-#: templates/explore/place_detail.html:179 templates/explore/place_detail.html:326
+#: templates/explore/place_detail.html:180 templates/explore/place_detail.html:327
 #: templates/explore/review_delete_confirm.html:3
 #: templates/explore/review_delete_confirm.html:29
 msgid "Excluir avaliação"
 msgstr "Eliminar reseña"
 
-#: templates/explore/place_detail.html:191
+#: templates/explore/place_detail.html:192
 msgid "Ainda não há avaliações"
 msgstr "Aún no hay reseñas"
 
-#: templates/explore/place_detail.html:191
+#: templates/explore/place_detail.html:192
 msgid "Conte como foi sua visita e ajude outros viajantes."
 msgstr "Cuéntanos cómo fue tu visita y ayuda a otros viajeros."
 
-#: templates/explore/place_detail.html:196
+#: templates/explore/place_detail.html:197
 msgid "Resumo do lugar"
 msgstr "Resumen del lugar"
 
-#: templates/explore/place_detail.html:209
+#: templates/explore/place_detail.html:210
 msgid "estrelas"
 msgstr "estrellas"
 
-#: templates/explore/place_detail.html:215
+#: templates/explore/place_detail.html:216
 msgid "Ainda não há avaliações para este lugar."
 msgstr "Aún no hay reseñas para este lugar."
 
-#: templates/explore/place_detail.html:219
+#: templates/explore/place_detail.html:220
 msgid "As avaliações abrem depois que o lugar for aprovado."
 msgstr "Las reseñas se habilitan cuando el lugar sea aprobado."
 
-#: templates/explore/place_detail.html:221
+#: templates/explore/place_detail.html:222
 msgid "Entre para avaliar"
 msgstr "Inicia sesión para reseñar"
 
-#: templates/explore/place_detail.html:223
+#: templates/explore/place_detail.html:224
 msgid "Editar minha avaliação"
 msgstr "Editar mi reseña"
 
-#: templates/explore/place_detail.html:225 templates/explore/place_detail.html:295
+#: templates/explore/place_detail.html:226 templates/explore/place_detail.html:296
 #: templates/explore/review_form.html:4 templates/explore/review_form.html:20
 msgid "Escrever avaliação"
 msgstr "Escribir reseña"
 
-#: templates/explore/place_detail.html:225
+#: templates/explore/place_detail.html:226
 msgid "Seja o primeiro a avaliar"
 msgstr "Sé el primero en reseñar"
 
-#: templates/explore/place_detail.html:230
+#: templates/explore/place_detail.html:231
 msgid "Informações"
 msgstr "Información"
 
-#: templates/explore/place_detail.html:242 templates/explore/place_form.html:39
+#: templates/explore/place_detail.html:243 templates/explore/place_form.html:39
 msgid "Endereço"
 msgstr "Dirección"
 
-#: templates/explore/place_detail.html:247
+#: templates/explore/place_detail.html:248
 msgid "Cadastrado por"
 msgstr "Registrado por"
 
-#: templates/explore/place_detail.html:248
+#: templates/explore/place_detail.html:249
 #, python-format
 msgid "Cadastrado por <strong class=\"font-semibold\">%(author)s</strong>"
 msgstr "Registrado por <strong class=\"font-semibold\">%(author)s</strong>"
 
-#: templates/explore/place_detail.html:263 templates/includes/admin_sidebar.html:16
+#: templates/explore/place_detail.html:264 templates/includes/admin_sidebar.html:16
 msgid "Gerenciar"
 msgstr "Administrar"
 
-#: templates/explore/place_detail.html:265
+#: templates/explore/place_detail.html:266
 msgid "Editar este lugar"
 msgstr "Editar este lugar"
 
-#: templates/explore/place_detail.html:267
+#: templates/explore/place_detail.html:268
 msgid "Remover do site"
 msgstr "Eliminar del sitio"
 
-#: templates/explore/place_detail.html:269
+#: templates/explore/place_detail.html:270
 msgid "Excluir lugar"
 msgstr "Eliminar lugar"
 
-#: templates/explore/place_detail.html:288
+#: templates/explore/place_detail.html:289
 msgid "Imagem anterior"
 msgstr "Imagen anterior"
 
-#: templates/explore/place_detail.html:289
+#: templates/explore/place_detail.html:290
 msgid "Próxima imagem"
 msgstr "Siguiente imagen"
 
-#: templates/explore/place_detail.html:299 templates/explore/review_form.html:47
+#: templates/explore/place_detail.html:300 templates/explore/review_form.html:47
 msgid "Sua nota"
 msgstr "Tu calificación"
 
-#: templates/explore/place_detail.html:303
+#: templates/explore/place_detail.html:304
 #, python-format
 msgid "%(counter)s estrela"
 msgid_plural "%(counter)s estrelas"
 msgstr[0] "%(counter)s estrella"
 msgstr[1] "%(counter)s estrellas"
 
-#: templates/explore/place_detail.html:308 templates/explore/review_form.html:48
+#: templates/explore/place_detail.html:309 templates/explore/review_form.html:48
 msgid "Comentário"
 msgstr "Comentario"
 
-#: apps/explore/forms.py:117 templates/explore/place_detail.html:309
+#: apps/explore/forms.py:117 templates/explore/place_detail.html:310
 msgid "Compartilhe sua experiência neste lugar..."
 msgstr "Comparta su experiencia en este lugar..."
 
-#: templates/explore/place_detail.html:310
+#: templates/explore/place_detail.html:311
 msgid "Máximo 1000 caracteres"
 msgstr "Máximo 1000 caracteres"
 
-#: templates/explore/place_detail.html:315 templates/explore/review_form.html:52
+#: templates/explore/place_detail.html:316 templates/explore/review_form.html:52
 msgid "Enviar avaliação"
 msgstr "Enviar reseña"
 
-#: templates/explore/place_detail.html:321 templates/explore/review_delete_confirm.html:11
+#: templates/explore/place_detail.html:322 templates/explore/review_delete_confirm.html:11
 msgid "Excluir avaliação?"
 msgstr "¿Eliminar la reseña?"
 
-#: templates/explore/place_detail.html:333 templates/explore/place_form.html:131
+#: templates/explore/place_detail.html:334 templates/explore/place_form.html:131
 msgid "Excluir este lugar?"
 msgstr "¿Eliminar este lugar?"
 
-#: templates/explore/place_detail.html:334 templates/explore/place_form.html:132
+#: templates/explore/place_detail.html:335 templates/explore/place_form.html:132
 #, python-format
 msgid "Você está prestes a excluir permanentemente <strong>%(name)s</strong>."
 msgstr "Estás a punto de eliminar permanentemente <strong>%(name)s</strong>."
 
-#: templates/explore/place_detail.html:335 templates/explore/place_form.html:133
+#: templates/explore/place_detail.html:336 templates/explore/place_form.html:133
 msgid ""
 "Esta ação não pode ser desfeita. Todos os dados, imagens e avaliações associados a "
 "este lugar serão removidos permanentemente."
@@ -1584,7 +1685,7 @@ msgstr ""
 "Esta acción no puede deshacerse. Todos los datos, imágenes y reseñas asociados a este"
 " lugar serán eliminados permanentemente."
 
-#: templates/explore/place_detail.html:340 templates/explore/place_form.html:138
+#: templates/explore/place_detail.html:341 templates/explore/place_form.html:138
 msgid "Excluir permanentemente"
 msgstr "Eliminar permanentemente"
 
@@ -1871,40 +1972,48 @@ msgstr ""
 "<strong>Atención:</strong> Este lugar será marcado como inactivo y no aparecerá en el"
 " sitio."
 
-#: templates/news/news_detail.html:25
+#: templates/news/news_detail.html:26
 msgid "Agenda"
 msgstr "Agenda"
 
-#: templates/news/news_detail.html:30
+#: templates/news/news_detail.html:31
 msgid "Evento"
 msgstr "Evento"
 
-#: templates/news/news_detail.html:48
+#: templates/news/news_detail.html:49
 msgid "Foto"
 msgstr "Foto"
 
-#: templates/news/news_detail.html:59
+#: templates/news/news_detail.html:60
 msgid "Quando e onde"
 msgstr "Cuándo y dónde"
 
-#: templates/news/news_detail.html:73
+#: templates/news/news_detail.html:74
 msgid "Este evento já terminou."
 msgstr "Este evento ya terminó."
 
-#: templates/news/news_detail.html:79
+#: templates/news/news_detail.html:80
 #, python-format
 msgid "Publicado em <strong>%(date)s</strong>"
 msgstr "Publicado el <strong>%(date)s</strong>"
 
-#: templates/news/news_detail.html:82
+#: templates/news/news_detail.html:83
 msgid "Fonte"
 msgstr "Fuente"
 
-#: templates/news/news_detail.html:92
+#: templates/news/news_detail.html:93
 msgid "Mais eventos"
 msgstr "Más eventos"
 
-#: templates/news/news_list.html:10
+#: templates/news/news_list.html:5
+msgid ""
+"Festivais, shows, feiras e tradições de Maricá: a agenda da cidade e os eventos que "
+"já passaram por aqui."
+msgstr ""
+"Festivales, shows, ferias y tradiciones de Maricá: la agenda de la ciudad y los "
+"eventos que ya pasaron por aquí."
+
+#: templates/news/news_list.html:11
 #, python-format
 msgid "%(counter)s evento programado: festivais, shows, feiras e tradições da cidade."
 msgid_plural "%(counter)s eventos programados: festivais, shows, feiras e tradições da cidade."
@@ -1915,40 +2024,52 @@ msgstr[1] ""
 "%(counter)s eventos programados: festivales, conciertos, ferias y tradiciones de la "
 "ciudad."
 
-#: templates/news/news_list.html:12
-msgid "Festivais, shows, feiras e tradições da cidade."
-msgstr "Festivales, conciertos, ferias y tradiciones de la ciudad."
-
-#: templates/news/news_list.html:15
+#: templates/news/news_list.html:12 templates/news/news_list.html:18
 msgid "Agenda de Maricá"
 msgstr "Agenda de Maricá"
 
-#: templates/news/news_list.html:24
+#: templates/news/news_list.html:14
+msgid "Festivais, shows, feiras e tradições que passaram pela cidade."
+msgstr "Festivales, shows, ferias y tradiciones que pasaron por la ciudad."
+
+#: templates/news/news_list.html:15
+msgid "Eventos de Maricá"
+msgstr "Eventos de Maricá"
+
+#: templates/news/news_list.html:17
+msgid "Festivais, shows, feiras e tradições da cidade."
+msgstr "Festivales, conciertos, ferias y tradiciones de la ciudad."
+
+#: templates/news/news_list.html:31
 msgid "Próximos eventos"
 msgstr "Próximos eventos"
 
-#: templates/news/news_list.html:36
+#: templates/news/news_list.html:43
 msgid "Nenhum evento programado no momento. Volte em breve."
 msgstr "No hay eventos programados en este momento. Vuelva pronto."
 
-#: templates/news/news_list.html:43
+#: templates/news/news_list.html:49
 msgid "Eventos anteriores"
 msgstr "Eventos anteriores"
 
-#: templates/news/news_list.html:51
+#: templates/news/news_list.html:49
+msgid "Destaques da agenda"
+msgstr "Destacados de la agenda"
+
+#: templates/news/news_list.html:59
 msgid "Paginação"
 msgstr "Paginación"
 
-#: templates/news/news_list.html:53 templates/news/news_list.html:55
+#: templates/news/news_list.html:61 templates/news/news_list.html:63
 msgid "Anterior"
 msgstr "Anterior"
 
-#: templates/news/news_list.html:57
+#: templates/news/news_list.html:65
 #, python-format
 msgid "Página %(number)s de %(total)s"
 msgstr "Página %(number)s de %(total)s"
 
-#: templates/news/news_list.html:59 templates/news/news_list.html:61
+#: templates/news/news_list.html:67 templates/news/news_list.html:69
 msgid "Próxima"
 msgstr "Siguiente"
 
@@ -2695,3 +2816,4 @@ msgstr "%(start_day)s al %(end_day)s de %(month)s"
 #, python-format
 msgid "%(start)s a %(end)s"
 msgstr "%(start)s al %(end)s"
+
