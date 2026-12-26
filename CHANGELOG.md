@@ -87,6 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The address hint on the place form no longer mentions a suggestion list, which only
+  appears when a Google Maps key is set.
 - The carousel library is served by the site instead of a CDN. When the CDN failed, the
   landing page on phones stretched sideways and the menu left the screen. It also moves
   from 11.2.10, which has a critical advisory (GHSA-hmx5-qpq5-p643), to 12.2.0.

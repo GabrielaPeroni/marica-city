@@ -36,7 +36,7 @@
       <div class="grid gap-6">
         <c-form-field :field="form.name" label="{% translate 'Nome do lugar' %}" help="{% translate 'Ex: Praia de Maricá, Restaurante do João, etc.' %}" />
         <c-form-field :field="form.description" label="{% translate 'Descrição' %}" help="{% translate 'Conte o que torna este lugar especial e único' %}" />
-        <c-form-field :field="form.address" label="{% translate 'Endereço' %}" help="{% translate 'Comece a digitar e selecione o endereço da lista para capturar a localização automaticamente' %}" />
+        <c-form-field :field="form.address" label="{% translate 'Endereço' %}" help="{% translate 'Informe a rua, o número e o bairro' %}" />
         {{ form.latitude }}{{ form.longitude }}
 
         <fieldset class="grid gap-3" {% if form.categories.errors %}data-invalid="true"{% endif %} aria-describedby="categories-help">

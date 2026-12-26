@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MaricaCity VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 09:22-0300\n"
+"POT-Creation-Date: 2026-12-26 10:21-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1738,12 +1738,8 @@ msgid "Conte o que torna este lugar especial e único"
 msgstr "Cuéntanos lo que hace que este lugar sea especial y único"
 
 #: templates/explore/place_form.html:39
-msgid ""
-"Comece a digitar e selecione o endereço da lista para capturar a localização "
-"automaticamente"
-msgstr ""
-"Empieza a escribir y selecciona la dirección de la lista para capturar la ubicación "
-"automáticamente"
+msgid "Informe a rua, o número e o bairro"
+msgstr "Indica la calle, el número y el barrio"
 
 #: templates/explore/place_form.html:52
 msgid "Selecione todas as categorias que se aplicam ao lugar"
