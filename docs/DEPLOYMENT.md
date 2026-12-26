@@ -168,6 +168,13 @@ places).
   Upstash Redis (`marica-city-cache`, free plan, `gru1`), which sets `REDIS_URL`.
   Image thumbnails and previews are cached there too: without it, the first page
   on each new instance takes 7-17s instead of under 1s.
+- **Previews failing with "Resource provisioning failed".** Each preview branch
+  gets a Neon database copy, the free plan holds few, and Vercel keeps old
+  previews (and their copies) long after the pull request closes.
+  `.github/workflows/preview-databases.yml` deletes the copies no open pull
+  request uses. It needs the `NEON_API_KEY` repository secret, a Neon key
+  scoped to this project. If a preview still fails, run that workflow by hand
+  and redeploy.
 - **Local `.env` pointing at production.** If you pulled variables from Vercel,
   your `.env` may carry the production Neon `DATABASE_URL` (and
   `DATABASE_URL_UNPOOLED`). Blank both before running tests or the dev server,

@@ -1,0 +1,32 @@
+name: Preview databases
+
+# Frees the database copies of finished pull requests, so new Vercel previews
+# always have room for theirs.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: preview-databases
+
+jobs:
+  clean:
+    name: Delete unused preview databases
+    # Pull requests from forks don't receive the secret.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Delete copies no open pull request uses
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: soft-firefly-90556281
+          CLOSED_BRANCH: ${{ github.event.action == 'closed' && github.event.pull_request.head.ref || '' }}
+        run: scripts/clean-preview-databases.sh
