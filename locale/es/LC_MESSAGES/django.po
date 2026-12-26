@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MaricaCity VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 10:21-0300\n"
+"POT-Creation-Date: 2026-12-26 13:08-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -39,14 +39,15 @@ msgstr "Intente uno de estos caminos:"
 msgid "Página inicial"
 msgstr "Página de inicio"
 
-#: templates/404.html:17 templates/429.html:16 templates/core/landing.html:134
-#: templates/explore/explore.html:4 templates/explore/explore.html:13
-#: templates/explore/favorites.html:27 templates/explore/favorites.html:31
-#: templates/news/news_list.html:23
+#: templates/404.html:17 templates/429.html:16 templates/core/about.html:22
+#: templates/core/landing.html:134 templates/explore/explore.html:4
+#: templates/explore/explore.html:13 templates/explore/favorites.html:27
+#: templates/explore/favorites.html:31 templates/news/news_list.html:23
 msgid "Explorar lugares"
 msgstr "Explorar lugares"
 
-#: templates/404.html:18 templates/base.html:103 templates/news/news_list.html:4
+#: templates/404.html:18 templates/base.html:103 templates/core/about.html:28
+#: templates/news/news_list.html:4
 msgid "Agenda de eventos"
 msgstr "Agenda de eventos"
 
@@ -445,7 +446,7 @@ msgstr ""
 msgid "Código no GitHub"
 msgstr "Código en GitHub"
 
-#: templates/base.html:87 templates/core/about.html:67 templates/core/about.html:68
+#: templates/base.html:87 templates/core/about.html:164 templates/core/about.html:165
 #: templates/news/news_detail.html:76 templates/news/news_detail.html:83
 msgid "abre em nova aba"
 msgstr "abre en nueva pestaña"
@@ -473,15 +474,15 @@ msgstr "Pie de página: visitar"
 msgid "Visite"
 msgstr "Visitar"
 
-#: templates/base.html:104 templates/core/about.html:73
+#: templates/base.html:104 templates/core/about.html:64
 msgid "Planeje sua visita"
 msgstr "Planifica tu visita"
 
-#: templates/base.html:105 templates/core/about.html:109
+#: templates/base.html:105 templates/core/about.html:100
 msgid "Telefones de emergência"
 msgstr "Teléfonos de emergencia"
 
-#: templates/base.html:106 templates/core/about.html:4 templates/core/about.html:10
+#: templates/base.html:106
 msgid "Sobre o projeto"
 msgstr "Acerca del proyecto"
 
@@ -493,15 +494,17 @@ msgstr "Pie de página: participar"
 msgid "Participar"
 msgstr "Participar"
 
-#: templates/base.html:113 templates/base.html:117 templates/explore/favorites.html:4
-#: templates/explore/favorites.html:9 templates/includes/navbar.html:38
+#: templates/base.html:113 templates/base.html:117 templates/core/about.html:43
+#: templates/explore/favorites.html:4 templates/explore/favorites.html:9
+#: templates/includes/navbar.html:38
 msgid "Meus favoritos"
 msgstr "Mis favoritos"
 
-#: apps/explore/views.py:180 templates/base.html:114 templates/core/landing.html:56
-#: templates/core/landing.html:153 templates/explore/admin/backlog.html:7
-#: templates/explore/category_detail.html:51 templates/explore/explore.html:20
-#: templates/explore/explore.html:43 templates/includes/navbar.html:40
+#: apps/explore/views.py:180 templates/base.html:114 templates/core/about.html:50
+#: templates/core/landing.html:56 templates/core/landing.html:153
+#: templates/explore/admin/backlog.html:7 templates/explore/category_detail.html:51
+#: templates/explore/explore.html:20 templates/explore/explore.html:43
+#: templates/includes/navbar.html:40
 msgid "Cadastrar lugar"
 msgstr "Registrar lugar"
 
@@ -513,27 +516,178 @@ msgstr "Crear cuenta"
 msgid "Código sob licença MIT · Fotos: Wikimedia Commons e colaboradores"
 msgstr "Código bajo licencia MIT · Fotos: Wikimedia Commons y colaboradores"
 
-#: templates/core/about.html:5
-msgid ""
-"Como o MaricaCity foi feito: um guia de turismo em três idiomas, com moderação, "
-"eventos e avaliações, criado por Gabriela Peroni."
-msgstr ""
-"Cómo se hizo MaricaCity: una guía de turismo en tres idiomas, con moderación, eventos"
-" y reseñas, creada por Gabriela Peroni."
-
-#: templates/core/about.html:10
+#: templates/core/about.html:4 templates/core/about.html:10
 msgid "Sobre o MaricaCity"
 msgstr "Acerca de MaricaCity"
+
+#: templates/core/about.html:5
+msgid ""
+"Conheça o MaricaCity: lugares, eventos e avaliações de Maricá em três idiomas, dicas "
+"para planejar a visita e telefones de emergência."
+msgstr ""
+"Conoce MaricaCity: lugares, eventos y reseñas de Maricá en tres idiomas, consejos "
+"para planificar la visita y teléfonos de emergencia."
 
 #: templates/core/about.html:10
 msgid "Um guia de lugares de Maricá feito pela comunidade e aprovado pela moderação."
 msgstr "Una guía de lugares de Maricá hecha por la comunidad y revisada por la moderación."
 
 #: templates/core/about.html:14
+msgid "O que você encontra aqui"
+msgstr "Qué encontrarás aquí"
+
+#: templates/core/about.html:15
+msgid ""
+"O MaricaCity reúne em um só lugar as praias, a natureza, os restaurantes, as "
+"pousadas, a cultura e os eventos de Maricá, no litoral do Rio de Janeiro. Para "
+"explorar, não é preciso criar conta."
+msgstr ""
+"MaricaCity reúne en un solo lugar las playas, la naturaleza, los restaurantes, las "
+"posadas, la cultura y los eventos de Maricá, en la costa de Río de Janeiro. Para "
+"explorar no necesitas crear una cuenta."
+
+#: templates/core/about.html:21
+msgid "Lugares para conhecer"
+msgstr "Lugares para conocer"
+
+#: templates/core/about.html:22
+msgid ""
+"Fotos, endereço, mapa e avaliações de cada lugar, com busca e categorias para achar o"
+" que combina com você."
+msgstr ""
+"Fotos, dirección, mapa y reseñas de cada lugar, con búsqueda y categorías para "
+"encontrar lo que va contigo."
+
+#: templates/core/about.html:29
+msgid "Festivais, shows, feiras e tradições da cidade, com data e local."
+msgstr "Festivales, conciertos, ferias y tradiciones de la ciudad, con fecha y lugar."
+
+#: templates/core/about.html:29 templates/core/landing.html:165
+msgid "Ver todos os eventos"
+msgstr "Ver todos los eventos"
+
+#: templates/core/about.html:35
+msgid "Avaliações de visitantes"
+msgstr "Reseñas de visitantes"
+
+#: templates/core/about.html:36
+msgid ""
+"Veja a nota e os comentários de quem já foi. Com uma conta gratuita, conte também "
+"como foi a sua visita."
+msgstr ""
+"Mira la calificación y los comentarios de quienes ya fueron. Con una cuenta gratuita,"
+" cuenta también cómo fue tu visita."
+
+#: templates/core/about.html:42
+msgid "Favoritos"
+msgstr "Favoritos"
+
+#: templates/core/about.html:43
+msgid ""
+"Toque no coração para guardar os lugares que quer visitar. Sem conta, eles ficam "
+"salvos no seu navegador."
+msgstr ""
+"Toca el corazón para guardar los lugares que quieres visitar. Sin cuenta, quedan "
+"guardados en tu navegador."
+
+#: templates/core/about.html:49
+msgid "Sugestões da comunidade"
+msgstr "Sugerencias de la comunidad"
+
+#: templates/core/about.html:50
+msgid ""
+"Falta algum lugar? Com uma conta gratuita você envia fotos e informações, e ele entra"
+" no guia depois de aprovado."
+msgstr ""
+"¿Falta algún lugar? Con una cuenta gratuita envías fotos e información, y entra en la"
+" guía una vez aprobado."
+
+#: templates/core/about.html:56
+msgid "No seu idioma"
+msgstr "En tu idioma"
+
+#: templates/core/about.html:57
+msgid ""
+"Leia o guia em português, inglês ou espanhol e troque de idioma quando quiser, no "
+"menu."
+msgstr ""
+"Lee la guía en portugués, inglés o español y cambia de idioma cuando quieras, en el "
+"menú."
+
+#: templates/core/about.html:70
+msgctxt "visit page heading"
+msgid "Como chegar"
+msgstr "Cómo llegar"
+
+#: templates/core/about.html:71
+msgid ""
+"Cerca de 60 km do Rio, pela Ponte Rio–Niterói e pela RJ-106: de uma hora a uma hora e"
+" meia de carro. Há ônibus intermunicipais saindo do Rio e de Niterói."
+msgstr ""
+"A unos 60 km de Río, por el puente Río–Niterói y la RJ-106: de una hora a una hora y "
+"media en auto. Hay autobuses intermunicipales desde Río y Niterói."
+
+#: templates/core/about.html:77
+msgid "Como circular"
+msgstr "Cómo moverse"
+
+#: templates/core/about.html:78
+msgid ""
+"Os ônibus municipais vermelhos, os \"Vermelhinhos\", são gratuitos e ligam o Centro "
+"às praias e lagoas. As distâncias são grandes: planeje o roteiro."
+msgstr ""
+"Los autobuses municipales rojos, los \"Vermelhinhos\", son gratuitos y conectan el "
+"centro con las playas y lagunas. Las distancias son largas: planifica tu ruta."
+
+#: templates/core/about.html:84
+msgid "Quando ir"
+msgstr "Cuándo ir"
+
+#: templates/core/about.html:85
+msgid "Verão para as praias, inverno para as trilhas."
+msgstr "Verano para las playas, invierno para los senderos."
+
+#: templates/core/about.html:85
+msgid "Veja a agenda"
+msgstr "Ver la agenda"
+
+#: templates/core/about.html:91
+msgid "Praias, lagoas e trilhas"
+msgstr "Playas, lagunas y senderos"
+
+#: templates/core/about.html:92
+msgid ""
+"Em mar aberto há ondas e correntes fortes: nade perto dos guarda-vidas. Nas trilhas, "
+"saia cedo e leve água."
+msgstr ""
+"En mar abierto hay olas y corrientes fuertes: nada cerca de los salvavidas. En los "
+"senderos, sal temprano y lleva agua."
+
+#: templates/core/about.html:92
+msgid "Explore os lugares"
+msgstr "Explora los lugares"
+
+#: templates/core/about.html:103
+msgid "Polícia Militar"
+msgstr "Policía Militar"
+
+#: templates/core/about.html:104
+msgid "SAMU (ambulância)"
+msgstr "SAMU (ambulancia)"
+
+#: templates/core/about.html:105
+msgid "Corpo de Bombeiros e salvamento"
+msgstr "Cuerpo de Bomberos y salvamento"
+
+#: templates/core/about.html:106
+msgid "Defesa Civil"
+msgstr "Defensa Civil"
+
+#: templates/core/about.html:111
 msgid "Como este site foi feito"
 msgstr "Cómo se hizo este sitio"
 
-#: templates/core/about.html:16
+#: templates/core/about.html:113
 msgid ""
 "O MaricaCity nasceu como projeto acadêmico: um lugar só para encontrar praias, "
 "trilhas, restaurantes e eventos de Maricá. Esta é a segunda versão, reescrita do zero"
@@ -544,17 +698,17 @@ msgstr ""
 "desde cero con foco en la estructura, las pruebas, el despliegue y la calidad de la "
 "interfaz."
 
-#: templates/core/about.html:17
+#: templates/core/about.html:114
 msgid "Projeto e desenvolvimento de Gabriela Peroni, do banco de dados ao design das páginas."
 msgstr ""
 "Proyecto y desarrollo de Gabriela Peroni, desde la base de datos hasta el diseño de "
 "las páginas."
 
-#: templates/core/about.html:24
+#: templates/core/about.html:121
 msgid "Moderação antes de publicar"
 msgstr "Moderación antes de publicar"
 
-#: templates/core/about.html:25
+#: templates/core/about.html:122
 msgid ""
 "Qualquer pessoa cadastrada sugere um lugar, mas ele só aparece depois que a moderação"
 " aprova. Cada decisão fica no histórico."
@@ -562,11 +716,11 @@ msgstr ""
 "Cualquier persona registrada puede sugerir un lugar, pero solo aparece cuando la "
 "moderación lo aprueba. Cada decisión queda en el historial."
 
-#: templates/core/about.html:31
+#: templates/core/about.html:128
 msgid "Eventos do portal da cidade"
 msgstr "Eventos del portal de la ciudad"
 
-#: templates/core/about.html:32
+#: templates/core/about.html:129
 msgid ""
 "Um robô lê as publicações da Prefeitura, extrai data e local e monta uma fila de "
 "triagem. Nada vai ao ar sem revisão."
@@ -574,11 +728,11 @@ msgstr ""
 "Un robot lee las publicaciones de la municipalidad, extrae fecha y lugar y arma una "
 "cola de revisión. Nada se publica sin revisar."
 
-#: templates/core/about.html:38
+#: templates/core/about.html:135
 msgid "Três idiomas"
 msgstr "Tres idiomas"
 
-#: templates/core/about.html:39
+#: templates/core/about.html:136
 msgid ""
 "A interface e o conteúdo estão em português, inglês e espanhol. As traduções ficam "
 "salvas, então nenhuma visita depende de um serviço externo."
@@ -586,11 +740,11 @@ msgstr ""
 "La interfaz y el contenido están en portugués, inglés y español. Las traducciones "
 "quedan guardadas, así que ninguna visita depende de un servicio externo."
 
-#: templates/core/about.html:45
+#: templates/core/about.html:142
 msgid "Testado a cada mudança"
 msgstr "Probado en cada cambio"
 
-#: templates/core/about.html:46
+#: templates/core/about.html:143
 msgid ""
 "Testes automáticos, checagem em navegador real e metas de desempenho e acessibilidade"
 " rodam a cada mudança no código."
@@ -598,86 +752,17 @@ msgstr ""
 "Las pruebas automáticas, la verificación en un navegador real y las metas de "
 "rendimiento y accesibilidad se ejecutan en cada cambio del código."
 
-#: templates/core/about.html:51
+#: templates/core/about.html:148
 msgid "Tecnologias"
 msgstr "Tecnologías"
 
-#: templates/core/about.html:67
+#: templates/core/about.html:164
 msgid "Ver o código"
 msgstr "Ver el código"
 
-#: templates/core/about.html:68
+#: templates/core/about.html:165
 msgid "Perfil no GitHub"
 msgstr "Perfil en GitHub"
-
-#: templates/core/about.html:79
-msgctxt "visit page heading"
-msgid "Como chegar"
-msgstr "Cómo llegar"
-
-#: templates/core/about.html:80
-msgid ""
-"Cerca de 60 km do Rio, pela Ponte Rio–Niterói e pela RJ-106: de uma hora a uma hora e"
-" meia de carro. Há ônibus intermunicipais saindo do Rio e de Niterói."
-msgstr ""
-"A unos 60 km de Río, por el puente Río–Niterói y la RJ-106: de una hora a una hora y "
-"media en auto. Hay autobuses intermunicipales desde Río y Niterói."
-
-#: templates/core/about.html:86
-msgid "Como circular"
-msgstr "Cómo moverse"
-
-#: templates/core/about.html:87
-msgid ""
-"Os ônibus municipais vermelhos, os \"Vermelhinhos\", são gratuitos e ligam o Centro "
-"às praias e lagoas. As distâncias são grandes: planeje o roteiro."
-msgstr ""
-"Los autobuses municipales rojos, los \"Vermelhinhos\", son gratuitos y conectan el "
-"centro con las playas y lagunas. Las distancias son largas: planifica tu ruta."
-
-#: templates/core/about.html:93
-msgid "Quando ir"
-msgstr "Cuándo ir"
-
-#: templates/core/about.html:94
-msgid "Verão para as praias, inverno para as trilhas."
-msgstr "Verano para las playas, invierno para los senderos."
-
-#: templates/core/about.html:94
-msgid "Veja a agenda"
-msgstr "Ver la agenda"
-
-#: templates/core/about.html:100
-msgid "Praias, lagoas e trilhas"
-msgstr "Playas, lagunas y senderos"
-
-#: templates/core/about.html:101
-msgid ""
-"Em mar aberto há ondas e correntes fortes: nade perto dos guarda-vidas. Nas trilhas, "
-"saia cedo e leve água."
-msgstr ""
-"En mar abierto hay olas y corrientes fuertes: nada cerca de los salvavidas. En los "
-"senderos, sal temprano y lleva agua."
-
-#: templates/core/about.html:101
-msgid "Explore os lugares"
-msgstr "Explora los lugares"
-
-#: templates/core/about.html:112
-msgid "Polícia Militar"
-msgstr "Policía Militar"
-
-#: templates/core/about.html:113
-msgid "SAMU (ambulância)"
-msgstr "SAMU (ambulancia)"
-
-#: templates/core/about.html:114
-msgid "Corpo de Bombeiros e salvamento"
-msgstr "Cuerpo de Bomberos y salvamento"
-
-#: templates/core/about.html:115
-msgid "Defesa Civil"
-msgstr "Defensa Civil"
 
 #: templates/core/admin/_event_suggestions.html:3
 msgid ""
@@ -1170,10 +1255,6 @@ msgstr "Próximos eventos en Maricá"
 #: templates/core/landing.html:165
 msgid "Destaques da agenda de Maricá"
 msgstr "Destacados de la agenda de Maricá"
-
-#: templates/core/landing.html:165
-msgid "Ver todos os eventos"
-msgstr "Ver todos los eventos"
 
 #: templates/core/landing.html:186
 msgid "Explorar por categoria"

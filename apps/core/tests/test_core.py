@@ -145,6 +145,14 @@ class AboutPageTests(TestCase):
         response = self.client.get(self.url)
         self.assertContains(response, "Sobre")
 
+    def test_site_comes_first_and_project_last(self):
+        html = self.client.get(self.url).content.decode()
+        order = [
+            html.index(f'id="{section}"')
+            for section in ("site", "visite", "emergencyHeading", "projeto")
+        ]
+        self.assertEqual(order, sorted(order))
+
 
 class AdminDashboardTests(TestCase):
     """Teste suite pra funcionalidade do admin dashboard"""
