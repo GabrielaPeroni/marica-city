@@ -3,7 +3,6 @@
 import json
 import re
 import secrets
-import time
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
@@ -27,6 +26,10 @@ def _key(purpose, email):
     return f"email-code:{purpose}:{email.lower()}"
 
 
+def _attempts_key(purpose, email):
+    return f"{_key(purpose, email)}:attempts"
+
+
 def _digest(purpose, email, code):
     return salted_hmac(_key(purpose, email), code).hexdigest()
 
@@ -44,14 +47,11 @@ def _autofill_mode(email):
 def send_code(purpose, email, subject):
     """Gera um código novo (invalida o anterior) e o envia; erros de SMTP sobem"""
     code = f"{secrets.randbelow(10**6):06d}"
-    entry = {
-        "digest": _digest(purpose, email, code),
-        "attempts": 0,
-        "expires": time.time() + CODE_TTL,
-    }
+    entry = {"digest": _digest(purpose, email, code)}
     server_autofill = _autofill_mode(email) == "server"
     if server_autofill:
         entry["autofill"] = code
+    cache.set(_attempts_key(purpose, email), 0, CODE_TTL)
     cache.set(_key(purpose, email), entry, CODE_TTL)
     if server_autofill:
         # Domínio de teste (homologação): não existe caixa de entrada para receber
@@ -64,20 +64,29 @@ def send_code(purpose, email, subject):
 
 
 def check_code(purpose, email, code):
-    """Consome o código se estiver certo; após MAX_ATTEMPTS erros ele é descartado"""
-    key = _key(purpose, email)
+    """Consome o código se estiver certo; após MAX_ATTEMPTS erros ele é descartado.
+
+    A tentativa é contada antes da comparação, com `incr` atômico: palpites enviados ao
+    mesmo tempo não passam do limite. `delete` só devolve True a quem apagou a chave,
+    então o mesmo código também não vale duas vezes.
+    """
+    key, attempts_key = _key(purpose, email), _attempts_key(purpose, email)
     entry = cache.get(key)
     if not entry:
         return False
-    if constant_time_compare(entry["digest"], _digest(purpose, email, code.strip())):
+    try:
+        attempts = cache.incr(attempts_key)
+    except ValueError:
+        attempts = None
+    if attempts is None:
+        # Contador vencido ou Redis fora do ar: sem limite de palpites, melhor recusar
+        return False
+    if attempts <= MAX_ATTEMPTS and constant_time_compare(
+        entry["digest"], _digest(purpose, email, code.strip())
+    ):
+        return bool(cache.delete(key))
+    if attempts >= MAX_ATTEMPTS:
         cache.delete(key)
-        return True
-    entry["attempts"] += 1
-    remaining = entry["expires"] - time.time()
-    if entry["attempts"] >= MAX_ATTEMPTS or remaining <= 0:
-        cache.delete(key)
-    else:
-        cache.set(key, entry, remaining)
     return False
 
 

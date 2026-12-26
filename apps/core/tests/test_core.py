@@ -56,7 +56,10 @@ class LandingPageTests(TestCase):
         """Testa que a pagina inicial tem o carrosel"""
         response = self.client.get(self.url)
         self.assertContains(response, "hero-section")
-        self.assertContains(response, "swiper")
+        self.assertContains(response, 'aria-roledescription="slide"', count=3)
+        self.assertContains(response, "data-hero-dot", count=3)
+        # Só o slide visível recebe foco e leitura de tela
+        self.assertContains(response, "inert>", count=2)
 
     @override_settings(GOOGLE_MAPS_API_KEY="")
     def test_landing_map_uses_leaflet_without_api_key(self):

@@ -105,7 +105,9 @@ def translate_object(obj, ask=None):
     data = {"source": source_hash(obj)}
     for lang, target in TARGETS.items():
         result = ask(list(fields.values()), target) if fields else []
-        data[lang] = {k: v.strip() for k, v in zip(fields, result) if v.strip()}
+        data[lang] = {
+            k: v.strip() for k, v in zip(fields, result, strict=False) if v.strip()
+        }
     obj.translations = data
     type(obj).objects.filter(pk=obj.pk).update(translations=data)
     return data

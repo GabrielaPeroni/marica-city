@@ -13,11 +13,28 @@
 {% include 'includes/navbar.html' with transparent=True %}
 
 <section id="heroSection" class="hero-section relative isolate h-svh min-h-[34rem] overflow-hidden bg-foreground text-white" data-hero aria-roledescription="{% translate 'carrossel' %}" aria-label="{% translate 'Destaques' %}">
-  <div class="swiper hero-swiper size-full">
-    <div class="swiper-wrapper">
+  <div class="absolute inset-x-0 bottom-16 z-20 md:bottom-24">
+    <div class="container-page flex items-end gap-4">
+      {# Pausar vem antes de tudo na ordem do teclado; à direita na tela #}
+      <button class="hero-pause-btn group order-last btn rounded-full text-white hover:bg-white/15 hover:text-white" data-variant="ghost" data-size="icon-sm" type="button" aria-label="{% translate 'Pausar apresentação' %}">
+        {% icon "pause" class="size-4 fill-current group-data-paused:hidden" %}
+        {% icon "play" class="hidden size-4 fill-current group-data-paused:block" %}
+      </button>
+      <div role="group" aria-label="{% translate 'Escolher destaque' %}" class="flex flex-1 items-end gap-3 sm:max-w-md">
+        {% for n in "123" %}
+        <button type="button" class="hero-dot{% if forloop.first %} is-active{% endif %}" data-hero-dot {% if forloop.first %}aria-current="true"{% endif %}>
+          <span class="hero-dot-label">0{{ n }} · {% if n == "1" %}{% translate "Descubra" %}{% elif n == "2" %}{% translate "Eventos" %}{% else %}{% translate "Participe" %}{% endif %}</span>
+          <span class="hero-dot-bar"><span></span></span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slides" data-hero-slides aria-live="off">
       {% url 'explore:explore' as explore_url %}{% url 'news:news_list' as news_url %}{% url 'explore:place_create' as create_url %}
       {% for n in "123" %}
-      <div class="swiper-slide relative" data-label="{% if n == "1" %}{% translate "Descubra" %}{% elif n == "2" %}{% translate "Eventos" %}{% else %}{% translate "Participe" %}{% endif %}">
+      <div class="hero-slide{% if forloop.first %} is-active{% endif %}" data-hero-slide role="group" aria-roledescription="slide" aria-labelledby="heroTitle{{ n }}" {% if not forloop.first %}inert{% endif %}>
         <div class="hero-bg hero-bg--{{ n }} absolute inset-0 -z-10 overflow-hidden bg-cover bg-center">
           <img src="{% static 'images/hero/hero_'|add:n|add:'-1920.webp' %}" srcset="{% static 'images/hero/hero_'|add:n|add:'-1280.webp' %} 1280w, {% static 'images/hero/hero_'|add:n|add:'-1920.webp' %} 1920w" sizes="100vw" width="1920" height="1080" alt="" class="hero-img size-full object-cover" decoding="async" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           <div class="absolute inset-0 bg-linear-to-r from-black/60 via-black/25 to-transparent"></div>
@@ -26,15 +43,15 @@
         <div class="container-page flex h-full flex-col justify-end pt-28 pb-40 md:justify-center md:pb-36">
           <div class="hero-copy max-w-3xl" data-hero-parallax>
             {% if forloop.first %}
-            <h1 class="hero-line font-display text-display-xl font-semibold text-balance drop-shadow-sm">{% translate "Descubra as Maravilhas de Maricá" %}</h1>
+            <h1 id="heroTitle{{ n }}" class="hero-line font-display text-display-xl font-semibold text-balance drop-shadow-sm">{% translate "Descubra as Maravilhas de Maricá" %}</h1>
             <p class="hero-line mt-5 max-w-xl text-lg text-white/90 md:text-xl">{% translate "Explore a beleza de praias intocadas, lagoas cristalinas e uma cultura vibrante. Embarque em uma jornada repleta de aventura e memórias inesquecíveis." %}</p>
             <a href="{{ explore_url }}" class="hero-line btn group mt-8" data-variant="brand" data-size="lg">{% translate "Começar a Explorar" %}{% icon "arrow-right" class="size-4 transition-transform group-hover:translate-x-0.5" %}</a>
             {% elif n == "2" %}
-            <h2 class="hero-line font-display text-display-xl font-semibold text-balance drop-shadow-sm">{% translate "Viva Experiências Únicas" %}</h2>
+            <h2 id="heroTitle{{ n }}" class="hero-line font-display text-display-xl font-semibold text-balance drop-shadow-sm">{% translate "Viva Experiências Únicas" %}</h2>
             <p class="hero-line mt-5 max-w-xl text-lg text-white/90 md:text-xl">{% translate "Descubra eventos locais, gastronomia autêntica e lugares escondidos. Maricá oferece experiências que vão além do comum." %}</p>
             <a href="{{ news_url }}" class="hero-line btn group mt-8" data-variant="brand" data-size="lg">{% translate "Ver Eventos" %}{% icon "arrow-right" class="size-4 transition-transform group-hover:translate-x-0.5" %}</a>
             {% else %}
-            <h2 class="hero-line font-display text-display-xl font-semibold text-balance drop-shadow-sm">{% translate "Compartilhe Seus Lugares Favoritos" %}</h2>
+            <h2 id="heroTitle{{ n }}" class="hero-line font-display text-display-xl font-semibold text-balance drop-shadow-sm">{% translate "Compartilhe Seus Lugares Favoritos" %}</h2>
             <p class="hero-line mt-5 max-w-xl text-lg text-white/90 md:text-xl">{% translate "Contribua com a comunidade e ajude outros a descobrirem Maricá. Adicione lugares especiais e conte sua história." %}</p>
             <a href="{{ create_url }}" class="hero-line btn group mt-8" data-variant="brand" data-size="lg">{% translate "Cadastrar lugar" %}{% icon "arrow-right" class="size-4 transition-transform group-hover:translate-x-0.5" %}</a>
             {% endif %}
@@ -42,7 +59,6 @@
         </div>
       </div>
       {% endfor %}
-    </div>
   </div>
 
   {# Borda de água: duas ondas que deslizam em velocidades diferentes #}
@@ -61,16 +77,6 @@
     </div>
   </div>
   {% endif %}
-
-  <div class="absolute inset-x-0 bottom-16 z-20 md:bottom-24">
-    <div class="container-page flex items-end gap-4">
-      <div class="hero-pagination flex w-auto! flex-1 items-end gap-3 sm:max-w-md"></div>
-      <button class="hero-pause-btn group btn rounded-full text-white hover:bg-white/15 hover:text-white" data-variant="ghost" data-size="icon-sm" type="button" aria-pressed="false" aria-label="{% translate 'Pausar apresentação' %}">
-        {% icon "pause" class="size-4 fill-current group-aria-pressed:hidden" %}
-        {% icon "play" class="hidden size-4 fill-current group-aria-pressed:block" %}
-      </button>
-    </div>
-  </div>
 </section>
 
 <section id="searchSection" class="relative flow-root overflow-x-clip">
@@ -124,18 +130,20 @@
       {% blocktranslate trimmed asvar featured_desc %}Explore os lugares mais incríveis de Maricá. De praias paradisíacas a experiências culturais únicas,
       há um lugar em Maricá para todos! Descubra o que torna cada um deles único.{% endblocktranslate %}
       <c-section-heading id="featuredSectionHeading" :eyebrow="featured_eyebrow" :title="featured_title" :subtitle="featured_desc" class="mb-0!" />
-      <a id="featuredSectionCta" href="{% url 'explore:explore' %}" class="btn group mt-6 border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white" data-variant="outline">{% translate "Explorar lugares" %}{% icon "arrow-right" class="size-4 transition-transform group-hover:translate-x-0.5" %}</a>
-    </div>
-
-    <div id="featuredSwiper" data-reveal class="swiper featured-swiper -mx-4! px-4! sm:mx-0! sm:px-0! sm:[mask-image:linear-gradient(to_right,black_85%,transparent)]">
-      <div class="swiper-wrapper py-2">
-        {% for place in featured_places %}
-        <div class="swiper-slide w-72! h-auto!">
-          <c-place-card :place="place" :morph="place.morph" class="h-full" sizes="288px" />
-        </div>
-        {% endfor %}
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+      <a id="featuredSectionCta" href="{% url 'explore:explore' %}" class="btn group border-white/40 bg-white/10 text-white hover:bg-white/20 hover:text-white" data-variant="outline">{% translate "Explorar lugares" %}{% icon "arrow-right" class="size-4 transition-transform group-hover:translate-x-0.5" %}</a>
+      <button type="button" class="btn ms-auto rounded-full text-white hover:bg-white/15 hover:text-white lg:ms-2" data-variant="ghost" data-size="icon" data-rail-step="-1" aria-controls="featuredRail" aria-label="{% translate "Lugares anteriores" %}" hidden>{% icon "chevron-left" class="size-5" %}</button>
+      <button type="button" class="btn rounded-full text-white hover:bg-white/15 hover:text-white" data-variant="ghost" data-size="icon" data-rail-step="1" aria-controls="featuredRail" aria-label="{% translate "Próximos lugares" %}" hidden>{% icon "chevron-right" class="size-5" %}</button>
       </div>
     </div>
+
+    <ul id="featuredRail" data-reveal class="featured-rail -mx-4 px-4 py-2 sm:mx-0 sm:px-0 sm:[mask-image:linear-gradient(to_right,black_85%,transparent)]">
+      {% for place in featured_places %}
+      <li class="w-72">
+        <c-place-card :place="place" :morph="place.morph" class="h-full" sizes="288px" />
+      </li>
+      {% endfor %}
+    </ul>
   </div>
   {% else %}
   <div class="container-page">
@@ -243,7 +251,7 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/components/lazy_assets.js' %}" data-swiper-css="{% static 'vendor/swiper/swiper-bundle.min.css' %}" data-swiper-js="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+<script src="{% static 'js/components/lazy_assets.js' %}"></script>
 <script src="{% static 'js/pages/landing.js' %}"></script>
 <script src="{% static 'js/pages/landing_map.js' %}"></script>
 {% endblock %}

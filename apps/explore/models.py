@@ -1,6 +1,10 @@
 from django.conf import settings
-from django.db import models
+from django.db import connection, models, transaction
+from django.db.models.fields.json import KT
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _l
+
+from apps.core.content_translation import TARGETS
 
 
 class CategoryQuerySet(models.QuerySet):
@@ -86,6 +90,26 @@ class PlaceQuerySet(models.QuerySet):
                 models.Q(is_approved=True, is_active=True) | models.Q(created_by=user)
             )
         return self.public()
+
+    def search(self, query):
+        """Trecho no nome, descrição ou categoria, no original e nas traduções.
+
+        No PostgreSQL a comparação ignora acentos ("itaipuacu" acha "Itaipuaçu").
+        """
+        lookup = (
+            "unaccent__icontains" if connection.vendor == "postgresql" else "icontains"
+        )
+        translated = {
+            f"{lang}_{field}": KT(f"translations__{lang}__{field}")
+            for lang in TARGETS
+            for field in ("name", "description")
+        }
+        match = models.Q()
+        for field in ("name", "description", "categories__name", *translated):
+            match |= models.Q(**{f"{field}__{lookup}": query})
+        # Subconsulta: o join com categorias não repete lugares
+        matches = Place.objects.alias(**translated).filter(match)
+        return self.filter(pk__in=matches.values("pk"))
 
     def with_ratings(self):
         """Anota média e contagem de avaliações (evita uma consulta por card)."""
@@ -191,13 +215,8 @@ class Place(models.Model):
         return user.is_authenticated and (user.can_moderate or self.created_by == user)
 
     def ensure_primary_image(self):
-        """Exatamente uma foto principal: sem nenhuma, a primeira assume; com várias, fica a primeira."""
-        primaries = list(
-            self.images.filter(is_primary=True).values_list("pk", flat=True)
-        )
-        if len(primaries) > 1:
-            self.images.filter(pk__in=primaries[1:]).update(is_primary=False)
-        elif not primaries:
+        """Sem foto principal, a primeira assume (o banco já impede que haja duas)."""
+        if not self.images.filter(is_primary=True).exists():
             self.images.filter(pk=self.images.values("pk")[:1]).update(is_primary=True)
 
     @property
@@ -256,18 +275,28 @@ class PlaceImage(models.Model):
         verbose_name_plural = "Imagens do Lugar"
         indexes = [
             models.Index(fields=["place", "display_order"]),
-            models.Index(fields=["place", "is_primary"]),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["place"],
+                condition=models.Q(is_primary=True),
+                name="unique_primary_image_per_place",
+            )
         ]
 
     def __str__(self):
         return f"{self.place.name} - Image {self.id}"
 
+    def validate_constraints(self, exclude=None):
+        # Marcar outra foto como principal é válido: save() tira a marca da anterior
+        super().validate_constraints(exclude={*(exclude or ()), "place"})
+
+    @transaction.atomic
     def save(self, *args, **kwargs):
         if self.is_primary:
-            # Define todas as outras imagens deste lugar como não-primárias
-            PlaceImage.objects.filter(place=self.place, is_primary=True).update(
-                is_primary=False
-            )
+            PlaceImage.objects.filter(place=self.place, is_primary=True).exclude(
+                pk=self.pk
+            ).update(is_primary=False)
         super().save(*args, **kwargs)
 
 
@@ -276,6 +305,12 @@ class PlaceApproval(models.Model):
         APPROVE = "APPROVE", "Aprovado"
         REJECT = "REJECT", "Rejeitado"
         REQUEST_CHANGES = "REQUEST_CHANGES", "Solicitar Alterações"
+
+    # O que cada decisão muda no lugar; pedir alterações não muda nada
+    PLACE_CHANGES = {
+        ActionType.APPROVE: {"is_approved": True},
+        ActionType.REJECT: {"is_approved": False, "is_active": False},
+    }
 
     place = models.ForeignKey(
         Place,
@@ -321,24 +356,35 @@ class PlaceApproval(models.Model):
 
     @classmethod
     def record(cls, places, reviewer, action, comments=""):
-        """Registra a mesma decisão para cada lugar; devolve quantos foram."""
-        places = list(places)
-        for place in places:
-            cls.objects.create(
-                place=place, reviewer=reviewer, action=action, comments=comments
-            )
-        return len(places)
+        """Registra a mesma decisão para cada lugar do queryset; devolve quantos foram.
 
+        As linhas ficam travadas até o fim: se dois moderadores decidem ao mesmo tempo,
+        o segundo relê o filtro do queryset e não repete a decisão. São três consultas,
+        quantos quer que sejam os lugares.
+        """
+        with transaction.atomic():
+            ids = list(
+                places.select_for_update(of=("self",)).values_list("pk", flat=True)
+            )
+            cls.objects.bulk_create(
+                cls(place_id=pk, reviewer=reviewer, action=action, comments=comments)
+                for pk in ids
+            )
+            changes = cls.PLACE_CHANGES.get(action)
+            if changes:
+                Place.objects.filter(pk__in=ids).update(
+                    **changes, updated_at=timezone.now()
+                )
+        return len(ids)
+
+    @transaction.atomic
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
-
-        if self.action == self.ActionType.APPROVE:
-            self.place.is_approved = True
-            self.place.save(update_fields=["is_approved", "updated_at"])
-        elif self.action == self.ActionType.REJECT:
-            self.place.is_approved = False
-            self.place.is_active = False
-            self.place.save(update_fields=["is_approved", "is_active", "updated_at"])
+        changes = self.PLACE_CHANGES.get(self.action)
+        if changes:
+            for field, value in changes.items():
+                setattr(self.place, field, value)
+            self.place.save(update_fields=[*changes, "updated_at"])
 
 
 class PlaceReview(models.Model):
@@ -389,10 +435,14 @@ class PlaceReview(models.Model):
         ordering = ["-created_at"]
         verbose_name = "Avaliação de Lugar"
         verbose_name_plural = "Avaliações de Lugares"
-        unique_together = (
-            "user",
-            "place",
-        )  # Usuário pode avaliar um lugar apenas uma vez
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "place"], name="unique_review_per_user_and_place"
+            ),
+            models.CheckConstraint(
+                condition=models.Q(rating__range=(1, 5)), name="review_rating_1_to_5"
+            ),
+        ]
         indexes = [
             models.Index(fields=["place", "-created_at"]),
             models.Index(fields=["user", "-created_at"]),
@@ -426,10 +476,11 @@ class Favorite(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
-        unique_together = (
-            "user",
-            "place",
-        )  # Usuário pode favoritar um lugar apenas uma vez
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "place"], name="unique_favorite_per_user_and_place"
+            )
+        ]
         indexes = [
             models.Index(fields=["user", "-created_at"]),
             models.Index(fields=["place"]),

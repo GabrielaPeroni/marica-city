@@ -90,7 +90,7 @@ def _messages(path, kind):
             extract_javascript,
             JS_KEYWORDS,
         )
-    for lineno, funcname, message, comments in method(
+    for lineno, funcname, message, _comments in method(
         fileobj, keywords, [], {"encoding": "utf-8"}
     ):
         spec = keywords.get(funcname)

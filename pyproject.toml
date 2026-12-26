@@ -7,7 +7,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "django>=5.2.20,<6.0",
-    "psycopg2-binary>=2.9.11,<3.0",
+    "psycopg[binary]>=3.2,<4.0",
     "python-decouple>=3.8,<4.0",
     "pillow>=13.0.0,<14.0",
     "django-ratelimit>=4.1.0,<5.0",
@@ -16,8 +16,7 @@ dependencies = [
     "whitenoise>=6.12.0,<7.0",
     "django-storages[s3]>=1.14.6,<2.0",
     "django-cotton==2.10.0",
-    "google-auth>=2.40,<3",
-    "requests>=2.32,<3",
+    "google-auth[requests]>=2.40,<3",
 ]
 
 [tool.uv]
@@ -25,97 +24,40 @@ package = false
 
 [dependency-groups]
 dev = [
-    # Code formatting and linting
-    "black>=26.3.1,<27.0",
-    "isort>=9.0.1,<10.0",
-    "autoflake>=2.2.1,<3.0",
-    "flake8>=7.3.0,<8.0",
-    "flake8-mock-spec>=1.4.0,<2.0",
-    # Security and upgrades
-    "pip-audit>=2.7.3,<3.0",
-    "django-upgrade>=1.15.0,<2.0",
-    "pyupgrade>=3.15.0,<4.0",
-    # Pre-commit and testing
+    "ruff>=0.14,<1.0",
     "pre-commit>=4.6.2,<5.0",
-    "django-extra-checks>=0.17.0,<0.18",
-    # Type checking (optional)
-    "mypy>=2.3.1,<3.0",
-    "django-stubs>=6.0.9,<7.0",
-    # Tool configurations
     "coverage>=7.11.0,<8.0",
-    # Versioning and changelog automation
-    "commitizen>=4.18.0,<5.0",
+    "pip-audit>=2.7.3,<3.0",
+    # Catálogos de tradução (scripts/i18n.py)
     "babel>=2.17,<3.0",
 ]
 
-[tool.black]
-line-length = 88
-target-version = ['py311']
-include = '\.pyi?$'
-extend-exclude = '''
-/(
-  # directories
-  \.eggs
-  | \.git
-  | \.hg
-  | \.mypy_cache
-  | \.tox
-  | \.venv
-  | _build
-  | buck-out
-  | build
-  | dist
-  | env
-  | venv
-  | staticfiles
-  | media
-)/
-'''
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["*/migrations/*"]
 
-[tool.isort]
-profile = "black"
-line_length = 88
-multi_line_output = 3
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-ensure_newline_before_comments = true
-sections = ["FUTURE", "STDLIB", "DJANGO", "THIRDPARTY", "FIRSTPARTY", "LOCALFOLDER"]
-known_django = "django"
-known_first_party = ["apps", "config"]
-skip_glob = ["*/migrations/*", "*/venv/*", "*/env/*"]
-
-[tool.flake8]
-max-line-length = 88
-select = ["TMS010", "TMS011", "TMS012", "TMS013", "TMS020", "TMS021", "TMS022"]
-exclude = [
-    ".git",
-    "__pycache__",
-    "*/migrations/*",
-    "*/venv/*",
-    "*/env/*",
-    "build",
-    "dist",
-    ".tox",
-    ".eggs",
-    "*.egg",
+[tool.ruff.lint]
+select = [
+    "E4", "E7", "E9", "F", # erros e código morto
+    "I",   # ordem dos imports
+    "UP",  # sintaxe do Python 3.11+
+    "DJ",  # armadilhas do Django
+    "B",   # bugs prováveis
+    "INP", # pacote sem __init__.py
 ]
+# DJ001: campos de contato já existem como nulos no banco; DJ012: ordem dentro do model
+ignore = ["DJ001", "DJ012"]
 
-[tool.mypy]
-python_version = "3.10"
-check_untyped_defs = true
-ignore_missing_imports = true
-warn_unused_ignores = true
-warn_redundant_casts = true
-warn_unused_configs = true
-plugins = ["mypy_django_plugin.main"]
+[tool.ruff.lint.per-file-ignores]
+"config/settings/*" = ["F403", "F405"]
+"scripts/*" = ["INP001"]
+"*/tests/*" = ["B017", "B018"]
 
-[[tool.mypy.overrides]]
-module = "*.migrations.*"
-ignore_errors = true
+[tool.ruff.lint.isort]
+section-order = ["future", "standard-library", "django", "third-party", "first-party", "local-folder"]
 
-[tool.django-stubs]
-django_settings_module = "config.settings.dev"
+[tool.ruff.lint.isort.sections]
+django = ["django"]
 
 [tool.coverage.run]
 source = ["."]
@@ -138,14 +80,6 @@ exclude_lines = [
     "raise AssertionError",
     "raise NotImplementedError",
 ]
-
-[tool.commitizen]
-name = "cz_conventional_commits"
-version = "2.0.0"
-version_files = ["pyproject.toml:version"]
-changelog_file = "CHANGELOG.md"
-update_changelog_on_bump = true
-tag_format = "v$version"
 
 [tool.vercel]
 entrypoint = "config.wsgi:application"

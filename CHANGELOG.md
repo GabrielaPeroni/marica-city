@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Leaner stack, measured against each tool's own documentation:
+  - Swiper is gone. The landing carousel uses the Web Animations API and follows the
+    WAI-ARIA carousel pattern (pause control first, rotation stops on keyboard focus);
+    the places rail is native scrolling with `scroll-snap`.
+  - psycopg 3 replaces psycopg2, as Django and Neon recommend, and server-side cursors
+    are off, which Neon's transaction pooler requires.
+  - Ruff replaces black, isort, autoflake, flake8, pyupgrade, django-upgrade and
+    `scripts/check_init_files.py`. The unused mypy, django-stubs, django-extra-checks
+    and commitizen are removed. The Python lock file goes from 102 to 69 packages.
+- The database enforces ratings from 1 to 5, one review and one favorite per user and
+  place, and one primary photo per place. Places are saved with their photos in one
+  transaction.
+- Bulk moderation locks the rows, so two moderators can't record the same decision
+  twice, and takes the same number of queries for any number of places. Dashboard
+  counters use one query per table.
+- Place search ignores accents on PostgreSQL ("itaipuacu" finds "Itaipuaçu").
+
+### Security
+
+- Attempts at an emailed code are counted atomically before the code is compared, so
+  simultaneous guesses can't exceed the limit and a code can't be used twice.
+
 ### Added
 
 - Link previews: Open Graph tags on every page, with the photo of the place, category

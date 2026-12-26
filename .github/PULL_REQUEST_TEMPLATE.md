@@ -5,8 +5,7 @@
 ## Checklist
 
 - [ ] Tests pass locally: `uv run python manage.py test apps`
-- [ ] Lint passes locally: `uv run black --check .`, `uv run isort --check-only .`,
-      `uv run flake8 --select=TMS010,TMS011,TMS012,TMS013,TMS020,TMS021,TMS022 apps/ config/ manage.py`
+- [ ] Lint passes locally: `uv run ruff check .`, `uv run ruff format --check .`
 - [ ] `uv run pip-audit` has no new findings (or they're noted below)
 - [ ] Model changes include a migration (`uv run python manage.py makemigrations`)
 - [ ] `docs/CRUD.md` / `docs/STRUCTURE.md` updated if this

@@ -33,25 +33,10 @@ jobs:
         run: |
           uv sync --locked
 
-      - name: Check __init__.py files
+      - name: Run Ruff
         run: |
-          uv run python scripts/check_init_files.py
-
-      - name: Run Black
-        run: |
-          uv run black --check --diff .
-
-      - name: Run isort
-        run: |
-          uv run isort --check-only --diff .
-
-      - name: Run autoflake
-        run: |
-          uv run autoflake --check --remove-all-unused-imports --remove-unused-variables --remove-duplicate-keys --ignore-init-module-imports --recursive apps/ config/ manage.py scripts/check_init_files.py
-
-      - name: Run flake8
-        run: |
-          uv run flake8 --select=TMS010,TMS011,TMS012,TMS013,TMS020,TMS021,TMS022 apps/ config/ manage.py scripts/check_init_files.py
+          uv run ruff check --output-format=github .
+          uv run ruff format --check --diff .
 
       # CVE-2026-137940 (Pillow): no fixed release yet; only ImageMath divide/modulo is
       # affected and this project doesn't use ImageMath.

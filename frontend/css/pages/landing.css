@@ -17,8 +17,7 @@
   transition: scale 7s cubic-bezier(0.25, 0.6, 0.3, 1);
 }
 
-.swiper-slide-active .hero-img,
-.hero-swiper:not(.swiper-initialized) .swiper-slide:first-child .hero-img {
+.hero-slide.is-active .hero-img {
   scale: 1;
 }
 
@@ -32,22 +31,21 @@
     filter 0.8s ease;
 }
 
-.swiper-slide-active .hero-line,
-.hero-swiper:not(.swiper-initialized) .swiper-slide:first-child .hero-line {
+.hero-slide.is-active .hero-line {
   opacity: 1;
   translate: 0 0;
   filter: blur(0);
 }
 
-.swiper-slide-active .hero-line:nth-child(1) {
+.hero-slide.is-active .hero-line:nth-child(1) {
   transition-delay: 0.25s;
 }
 
-.swiper-slide-active .hero-line:nth-child(2) {
+.hero-slide.is-active .hero-line:nth-child(2) {
   transition-delay: 0.4s;
 }
 
-.swiper-slide-active .hero-line:nth-child(3) {
+.hero-slide.is-active .hero-line:nth-child(3) {
   transition-delay: 0.55s;
 }
 
@@ -66,7 +64,7 @@
 }
 
 .hero-dot-label {
-  @apply hidden truncate sm:block;
+  @apply sr-only sm:not-sr-only sm:truncate;
 }
 
 .hero-dot-bar {
@@ -113,29 +111,33 @@
   }
 }
 
-/* Swiper vem da CDN, fora do caminho crítico: até ele iniciar (ou se não vier), o hero mostra
-   o primeiro slide e o trilho "Onde ir" rola com o dedo/mouse */
-.hero-swiper {
-  @apply relative overflow-hidden;
+/* Carrossel do hero: os slides ficam empilhados na mesma célula e trocam por opacidade.
+   Sem JavaScript, o primeiro slide fica na tela. */
+.hero-slides {
+  @apply grid size-full touch-pan-y;
 }
 
-.hero-swiper .swiper-wrapper {
-  @apply flex h-full w-full;
+.hero-slide {
+  @apply relative min-h-0 opacity-0;
+  grid-area: 1 / 1;
+  visibility: hidden;
+  transition:
+    opacity 1.2s ease,
+    visibility 0s 1.2s;
 }
 
-.hero-swiper .swiper-slide {
-  @apply h-full w-full shrink-0;
+.hero-slide.is-active {
+  @apply z-[1] opacity-100;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
-.hero-swiper:not(.swiper-initialized) .swiper-slide:nth-child(n + 2),
-.hero-section:has(.hero-swiper:not(.swiper-initialized)) .hero-pause-btn {
-  @apply hidden;
+/* Trilho "Onde ir": rolagem nativa com encaixe, por toque, trackpad, teclado ou botões */
+.featured-rail {
+  @apply flex snap-x snap-proximity scroll-px-4 gap-5 overflow-x-auto overscroll-x-contain sm:scroll-px-0;
+  scrollbar-width: none;
 }
 
-.featured-swiper:not(.swiper-initialized) .swiper-wrapper {
-  @apply flex gap-5 overflow-x-auto;
-}
-
-.featured-swiper:not(.swiper-initialized) .swiper-slide {
-  @apply shrink-0;
+.featured-rail > li {
+  @apply shrink-0 snap-start;
 }

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MaricaCity VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-02 15:55-0300\n"
+"POT-Creation-Date: 2026-12-26 09:22-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -147,23 +147,11 @@ msgstr "Inactivo"
 msgid "Erro ao alterar status"
 msgstr "Error al cambiar el estado"
 
-#: static/js/pages/landing.js:27
-msgid "Slide anterior"
-msgstr "Diapositiva anterior"
-
-#: static/js/pages/landing.js:28
-msgid "Próximo slide"
-msgstr "Siguiente diapositiva"
-
-#: static/js/pages/landing.js:29
-msgid "Ir para o slide {{index}}"
-msgstr "Ir a la diapositiva {{index}}"
-
-#: static/js/pages/landing.js:97
+#: static/js/pages/landing.js:88
 msgid "Retomar apresentação"
 msgstr "Reanudar presentación"
 
-#: static/js/pages/landing.js:97
+#: static/js/pages/landing.js:88
 msgid "Pausar apresentação"
 msgstr "Pausar presentación"
 
@@ -223,3 +211,4 @@ msgstr "No tienes conexión. Revisa tu internet e inténtalo de nuevo."
 #: static/js/services/utils.js:161
 msgid "Não foi possível falar com o servidor. Verifique sua conexão e tente de novo."
 msgstr "No pudimos comunicarnos con el servidor. Revisa tu conexión e inténtalo de nuevo."
+

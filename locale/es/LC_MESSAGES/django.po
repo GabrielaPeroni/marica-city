@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MaricaCity VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 08:31-0300\n"
+"POT-Creation-Date: 2026-12-26 09:22-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -39,7 +39,7 @@ msgstr "Intente uno de estos caminos:"
 msgid "Página inicial"
 msgstr "Página de inicio"
 
-#: templates/404.html:17 templates/429.html:16 templates/core/landing.html:127
+#: templates/404.html:17 templates/429.html:16 templates/core/landing.html:134
 #: templates/explore/explore.html:4 templates/explore/explore.html:13
 #: templates/explore/favorites.html:27 templates/explore/favorites.html:31
 #: templates/news/news_list.html:23
@@ -498,8 +498,8 @@ msgstr "Participar"
 msgid "Meus favoritos"
 msgstr "Mis favoritos"
 
-#: apps/explore/views.py:189 templates/base.html:114 templates/core/landing.html:39
-#: templates/core/landing.html:145 templates/explore/admin/backlog.html:7
+#: apps/explore/views.py:180 templates/base.html:114 templates/core/landing.html:56
+#: templates/core/landing.html:153 templates/explore/admin/backlog.html:7
 #: templates/explore/category_detail.html:51 templates/explore/explore.html:20
 #: templates/explore/explore.html:43 templates/includes/navbar.html:40
 msgid "Cadastrar lugar"
@@ -832,7 +832,7 @@ msgid "Cancelar e voltar"
 msgstr "Cancelar y volver"
 
 #: apps/news/models.py:19 templates/core/admin/news_list.html:4
-#: templates/core/admin/news_list.html:5 templates/core/landing.html:20
+#: templates/core/admin/news_list.html:5 templates/core/landing.html:26
 #: templates/includes/admin_sidebar.html:31 templates/includes/navbar.html:15
 #: templates/includes/navbar.html:75 templates/news/news_list.html:21
 msgid "Eventos"
@@ -853,7 +853,7 @@ msgid "Todas"
 msgstr "Todas"
 
 #: templates/core/admin/news_list.html:28 templates/core/admin/news_list.html:31
-#: templates/core/landing.html:86 templates/explore/_filter_bar.html:20
+#: templates/core/landing.html:92 templates/explore/_filter_bar.html:20
 #: templates/explore/admin/backlog.html:37
 msgid "Buscar"
 msgstr "Buscar"
@@ -941,7 +941,7 @@ msgstr "Nuevos Lugares"
 msgid "Novos Usuários"
 msgstr "Nuevos Usuarios"
 
-#: apps/explore/views.py:355 templates/core/admin_dashboard.html:35
+#: apps/explore/views.py:349 templates/core/admin_dashboard.html:35
 #: templates/cotton/place_card.html:16 templates/explore/place_detail.html:42
 #: templates/includes/admin_sidebar.html:26
 msgid "Aguardando aprovação"
@@ -1033,19 +1033,27 @@ msgstr "carrusel"
 msgid "Destaques"
 msgstr "Destacados"
 
-#: templates/core/landing.html:20
+#: templates/core/landing.html:19
+msgid "Pausar apresentação"
+msgstr "Pausar presentación"
+
+#: templates/core/landing.html:23
+msgid "Escolher destaque"
+msgstr "Elegir destacado"
+
+#: templates/core/landing.html:26
 msgid "Descubra"
 msgstr "Descubre"
 
-#: templates/core/landing.html:20
+#: templates/core/landing.html:26
 msgid "Participe"
 msgstr "Únete"
 
-#: templates/core/landing.html:29
+#: templates/core/landing.html:46
 msgid "Descubra as Maravilhas de Maricá"
 msgstr "Descubre las Maravillas de Maricá"
 
-#: templates/core/landing.html:30
+#: templates/core/landing.html:47
 msgid ""
 "Explore a beleza de praias intocadas, lagoas cristalinas e uma cultura vibrante. "
 "Embarque em uma jornada repleta de aventura e memórias inesquecíveis."
@@ -1053,15 +1061,15 @@ msgstr ""
 "Explora la belleza de playas intocadas, lagunas cristalinas y una cultura vibrante. "
 "Embarca en una jornada llena de aventura y recuerdos inolvidables."
 
-#: templates/core/landing.html:31
+#: templates/core/landing.html:48
 msgid "Começar a Explorar"
 msgstr "Comenzar a Explorar"
 
-#: templates/core/landing.html:33
+#: templates/core/landing.html:50
 msgid "Viva Experiências Únicas"
 msgstr "Vive Experiencias Únicas"
 
-#: templates/core/landing.html:34
+#: templates/core/landing.html:51
 msgid ""
 "Descubra eventos locais, gastronomia autêntica e lugares escondidos. Maricá oferece "
 "experiências que vão além do comum."
@@ -1069,15 +1077,15 @@ msgstr ""
 "Descubre eventos locales, gastronomía auténtica y lugares ocultos. Maricá ofrece "
 "experiencias que van más allá del común."
 
-#: templates/core/landing.html:35
+#: templates/core/landing.html:52
 msgid "Ver Eventos"
 msgstr "Ver Eventos"
 
-#: templates/core/landing.html:37
+#: templates/core/landing.html:54
 msgid "Compartilhe Seus Lugares Favoritos"
 msgstr "Comparte Tus Lugares Favoritos"
 
-#: templates/core/landing.html:38
+#: templates/core/landing.html:55
 msgid ""
 "Contribua com a comunidade e ajude outros a descobrirem Maricá. Adicione lugares "
 "especiais e conte sua história."
@@ -1085,7 +1093,7 @@ msgstr ""
 "Contribuye con la comunidad y ayuda a otros a descubrir Maricá. Añade lugares "
 "especiales y cuénta tu historia."
 
-#: templates/core/landing.html:59
+#: templates/core/landing.html:75
 #, python-format
 msgid ""
 "Entre na sua conta (menu <strong>Entrar</strong>) ou <a "
@@ -1094,46 +1102,42 @@ msgstr ""
 "Inicia sesión (menú <strong>Iniciar sesión</strong>) o <a "
 "href=\"%(register_url)s\">crea una cuenta gratuita</a> para continuar."
 
-#: templates/core/landing.html:68
-msgid "Pausar apresentação"
-msgstr "Pausar presentación"
-
-#: templates/core/landing.html:80
+#: templates/core/landing.html:86
 msgid "Para onde vamos?"
 msgstr "¿A dónde vamos?"
 
-#: templates/core/landing.html:84
+#: templates/core/landing.html:90
 msgid "Praia, trilha, restaurante…"
 msgstr "Playa, sendero, restaurante…"
 
-#: templates/core/landing.html:89 templates/explore/_filter_bar.html:23
+#: templates/core/landing.html:95 templates/explore/_filter_bar.html:23
 #: templates/explore/admin/backlog.html:82 templates/explore/place_detail.html:235
 #: templates/explore/place_form.html:43
 msgid "Categorias"
 msgstr "Categorías"
 
-#: templates/core/landing.html:104
+#: templates/core/landing.html:110
 msgid "Em alta agora"
 msgstr "En alta ahora"
 
-#: templates/core/landing.html:104
+#: templates/core/landing.html:110
 msgid "Destinos populares este mês"
 msgstr "Destinos populares este mes"
 
-#: templates/core/landing.html:104 templates/core/landing.html:178
+#: templates/core/landing.html:110 templates/core/landing.html:186
 #: templates/cotton/section_heading.html:15
 msgid "Ver todos"
 msgstr "Ver todos"
 
-#: templates/core/landing.html:123
+#: templates/core/landing.html:129
 msgid "Onde ir"
 msgstr "Dónde ir"
 
-#: templates/core/landing.html:123
+#: templates/core/landing.html:129
 msgid "Escolha sua própria jornada."
 msgstr "Elige tu propia jornada."
 
-#: templates/core/landing.html:124
+#: templates/core/landing.html:130
 msgid ""
 "Explore os lugares mais incríveis de Maricá. De praias paradisíacas a experiências "
 "culturais únicas, há um lugar em Maricá para todos! Descubra o que torna cada um "
@@ -1143,66 +1147,74 @@ msgstr ""
 "experiencias culturales únicas, hay un lugar en Maricá para todos. Descubre lo que "
 "hace que cada uno de ellos sea único."
 
-#: templates/core/landing.html:142
+#: templates/core/landing.html:135
+msgid "Lugares anteriores"
+msgstr "Lugares anteriores"
+
+#: templates/core/landing.html:136
+msgid "Próximos lugares"
+msgstr "Próximos lugares"
+
+#: templates/core/landing.html:150
 msgid "Nenhum lugar disponível ainda. Volte em breve!"
 msgstr "No hay lugares disponibles aún. ¡Vuelve pronto!"
 
-#: templates/core/landing.html:156 templates/news/news_detail.html:93
+#: templates/core/landing.html:164 templates/news/news_detail.html:93
 msgid "Ver agenda completa"
 msgstr "Ver agenda completa"
 
-#: templates/core/landing.html:157
+#: templates/core/landing.html:165
 msgid "Próximos eventos em Maricá"
 msgstr "Próximos eventos en Maricá"
 
-#: templates/core/landing.html:157
+#: templates/core/landing.html:165
 msgid "Destaques da agenda de Maricá"
 msgstr "Destacados de la agenda de Maricá"
 
-#: templates/core/landing.html:157
+#: templates/core/landing.html:165
 msgid "Ver todos os eventos"
 msgstr "Ver todos los eventos"
 
-#: templates/core/landing.html:178
+#: templates/core/landing.html:186
 msgid "Explorar por categoria"
 msgstr "Explorar por categoría"
 
-#: templates/core/landing.html:178
+#: templates/core/landing.html:186
 msgid "Encontre exatamente o que você procura"
 msgstr "Encuentra exactamente lo que estás buscando"
 
-#: templates/core/landing.html:192
+#: templates/core/landing.html:200
 #, python-format
 msgid "%(counter)s lugar"
 msgid_plural "%(counter)s lugares"
 msgstr[0] "%(counter)s lugar"
 msgstr[1] "%(counter)s lugares"
 
-#: templates/core/landing.html:206
+#: templates/core/landing.html:214
 msgid "Quem visitou conta"
 msgstr "Lo que cuentan los visitantes"
 
-#: templates/core/landing.html:206
+#: templates/core/landing.html:214
 msgid "Avaliações recentes de quem passou por Maricá"
 msgstr "Reseñas recientes de quienes pasaron por Maricá"
 
-#: templates/core/landing.html:231
+#: templates/core/landing.html:239
 msgid "Explore no mapa"
 msgstr "Explorar en el mapa"
 
-#: templates/core/landing.html:231
+#: templates/core/landing.html:239
 msgid "Navegue pelos Lugares de Maricá"
 msgstr "Navega por los Lugares de Maricá"
 
-#: templates/core/landing.html:231
+#: templates/core/landing.html:239
 msgid "Todos os lugares cadastrados, no mapa interativo"
 msgstr "Todos los lugares registrados, en el mapa interactivo"
 
-#: templates/core/landing.html:235
+#: templates/core/landing.html:243
 msgid "Carregando mapa interativo..."
 msgstr "Cargando mapa interactivo..."
 
-#: templates/core/landing.html:238
+#: templates/core/landing.html:246
 msgid "Clique nos marcadores para ver detalhes de cada lugar"
 msgstr "Haz clic en los marcadores para ver los detalles de cada lugar"
 
@@ -1338,11 +1350,11 @@ msgstr "Lugar"
 msgid "Criado por"
 msgstr "Creado por"
 
-#: apps/explore/models.py:151 templates/explore/admin/backlog.html:106
+#: apps/explore/models.py:175 templates/explore/admin/backlog.html:106
 msgid "Em destaque na página inicial"
 msgstr "Destacado en la página de inicio"
 
-#: apps/explore/views.py:367 templates/explore/admin/backlog.html:106
+#: apps/explore/views.py:361 templates/explore/admin/backlog.html:106
 msgid "Em destaque"
 msgstr "Destacado"
 
@@ -1709,7 +1721,7 @@ msgstr "Error en el formulario"
 msgid "Informações básicas"
 msgstr "Información básica"
 
-#: apps/explore/forms.py:25 apps/explore/models.py:103 templates/explore/place_form.html:37
+#: apps/explore/forms.py:25 apps/explore/models.py:127 templates/explore/place_form.html:37
 msgid "Nome do lugar"
 msgstr "Nombre del lugar"
 
@@ -2280,114 +2292,114 @@ msgstr "La foto puede tener como máximo 10 MB."
 msgid "A foto pode ter no máximo 50 megapixels."
 msgstr "La foto puede tener como máximo 50 megapíxeles."
 
-#: apps/core/views.py:215 apps/explore/views.py:353
+#: apps/core/views.py:219 apps/explore/views.py:347
 msgid "Todos"
 msgstr "Todos"
 
-#: apps/core/views.py:216
+#: apps/core/views.py:220
 msgid "Sugestões"
 msgstr "Sugerencias"
 
-#: apps/core/views.py:217
+#: apps/core/views.py:221
 msgid "Publicados"
 msgstr "Publicados"
 
-#: apps/core/views.py:218
+#: apps/core/views.py:222
 msgid "Rascunhos"
 msgstr "Borradores"
 
-#: apps/core/views.py:219
+#: apps/core/views.py:223
 msgid "Arquivados"
 msgstr "Archivados"
 
-#: apps/core/views.py:300
+#: apps/core/views.py:305
 #, python-format
 msgid "Evento \"%(title)s\" criado com sucesso!"
 msgstr "¡Evento \"%(title)s\" creado con éxito!"
 
-#: apps/core/views.py:303
+#: apps/core/views.py:308
 msgid "Criar novo evento"
 msgstr "Crear nuevo evento"
 
-#: apps/core/views.py:303
+#: apps/core/views.py:308
 msgid "Criar"
 msgstr "Crear"
 
-#: apps/core/views.py:314
+#: apps/core/views.py:319
 #, python-format
 msgid "Evento \"%(title)s\" atualizado com sucesso!"
 msgstr "¡Evento \"%(title)s\" actualizado con éxito!"
 
-#: apps/core/views.py:320
+#: apps/core/views.py:325
 #, python-format
 msgid "Editar: %(title)s"
 msgstr "Editar: %(title)s"
 
-#: apps/core/views.py:321 apps/explore/views.py:210
+#: apps/core/views.py:326 apps/explore/views.py:201
 msgid "Salvar Alterações"
 msgstr "Guardar Cambios"
 
-#: apps/core/views.py:335
+#: apps/core/views.py:340
 #, python-format
 msgid "Evento \"%(news_title)s\" excluído com sucesso."
 msgstr "Evento \"%(news_title)s\" eliminado con éxito."
 
-#: apps/core/views.py:347
+#: apps/core/views.py:352
 #, python-format
 msgid "%(count)d evento publicado"
 msgid_plural "%(count)d eventos publicados"
 msgstr[0] "%(count)d evento publicado"
 msgstr[1] "%(count)d eventos publicados"
 
-#: apps/core/views.py:350
+#: apps/core/views.py:355
 #, python-format
 msgid "%(count)d evento arquivado"
 msgid_plural "%(count)d eventos arquivados"
 msgstr[0] "%(count)d evento archivado"
 msgstr[1] "%(count)d eventos archivados"
 
-#: apps/core/views.py:353
+#: apps/core/views.py:358
 #, python-format
 msgid "%(count)d evento excluído"
 msgid_plural "%(count)d eventos excluídos"
 msgstr[0] "%(count)d evento eliminado"
 msgstr[1] "%(count)d eventos eliminados"
 
-#: apps/core/views.py:365 apps/core/views.py:460
+#: apps/core/views.py:370 apps/core/views.py:465
 msgid "Selecione ao menos um evento."
 msgstr "Selecciona al menos un evento."
 
-#: apps/core/views.py:380 apps/core/views.py:471 apps/explore/views.py:344
+#: apps/core/views.py:385 apps/core/views.py:476 apps/explore/views.py:338
 msgid "Ação inválida."
 msgstr "Acción inválida."
 
-#: apps/core/views.py:431
+#: apps/core/views.py:436
 #, python-format
 msgid "\"%(title)s\" foi descartado."
 msgstr "\"%(title)s\" fue descartado."
 
-#: apps/core/views.py:438
+#: apps/core/views.py:443
 #, python-format
 msgid "Revise os campos de \"%(title)s\"."
 msgstr "Revise los campos de \"%(title)s\"."
 
-#: apps/core/views.py:449
+#: apps/core/views.py:454
 #, python-format
 msgid "\"%(title)s\" publicado na agenda."
 msgstr "\"%(title)s\" publicado en la agenda."
 
-#: apps/core/views.py:466
+#: apps/core/views.py:471
 #, python-format
 msgid "%(count)d evento descartado"
 msgid_plural "%(count)d eventos descartados"
 msgstr[0] "%(count)d evento descartado"
 msgstr[1] "%(count)d eventos descartados"
 
-#: apps/core/views.py:482
+#: apps/core/views.py:487
 msgid "Não foi possível consultar a Prefeitura agora."
 msgstr "No fue posible consultar el sitio de la Prefeitura ahora."
 
-#: apps/core/views.py:486
+#: apps/core/views.py:491
 #, python-format
 msgid "%(created)s evento(s) novo(s) para triagem."
 msgstr "%(created)s evento(s) nuevo(s) para revisar."
@@ -2404,132 +2416,132 @@ msgstr "Empieza a escribir la dirección..."
 msgid "Descrição da imagem (opcional)"
 msgstr "Descripción de la imagen (opcional)"
 
-#: apps/explore/models.py:22
+#: apps/explore/models.py:26
 msgid "Nome da categoria"
 msgstr "Nombre de la categoría"
 
-#: apps/explore/models.py:26
+#: apps/explore/models.py:30
 msgid "Identificador amigável para URL"
 msgstr "Identificador amigable para URL"
 
-#: apps/explore/models.py:29
+#: apps/explore/models.py:33
 msgid "Descrição da categoria"
 msgstr "Descripción de la categoría"
 
-#: apps/explore/models.py:34
+#: apps/explore/models.py:38
 msgid "Classe do ícone ou emoji para a categoria"
 msgstr "Clase del ícono o emoji para la categoría"
 
-#: apps/explore/models.py:38
+#: apps/explore/models.py:42
 msgid "Se a categoria está atualmente ativa"
 msgstr "Si la categoría está actualmente activa"
 
-#: apps/explore/models.py:43
+#: apps/explore/models.py:47
 msgid "Ordem em que a categoria aparece (números menores primeiro)"
 msgstr "Orden en que la categoría aparece (números menores primero)"
 
-#: apps/explore/models.py:53 apps/explore/models.py:161 apps/explore/models.py:352
+#: apps/explore/models.py:57 apps/explore/models.py:185 apps/explore/models.py:398
 #: apps/news/models.py:167
 msgid "Traduções automáticas (en, es); editáveis pela equipe"
 msgstr "Traducciones automáticas (en, es); editables por el equipo"
 
-#: apps/explore/models.py:105
+#: apps/explore/models.py:129
 msgid "Descrição detalhada do lugar"
 msgstr "Descripción detallada del lugar"
 
-#: apps/explore/models.py:107
+#: apps/explore/models.py:131
 msgid "Endereço completo do lugar"
 msgstr "Dirección completa del lugar"
 
-#: apps/explore/models.py:115
+#: apps/explore/models.py:139
 msgid "Coordenada de latitude"
 msgstr "Coordinada de latitud"
 
-#: apps/explore/models.py:122
+#: apps/explore/models.py:146
 msgid "Coordenada de longitude"
 msgstr "Coordinada de longitud"
 
-#: apps/explore/models.py:130
+#: apps/explore/models.py:154
 msgid "Categorias às quais este lugar pertence"
 msgstr "Categorías a las que pertenece este lugar"
 
-#: apps/explore/models.py:137
+#: apps/explore/models.py:161
 msgid "Usuário que criou este lugar"
 msgstr "Usuario que creó este lugar"
 
-#: apps/explore/models.py:142
+#: apps/explore/models.py:166
 msgid "Se o lugar foi aprovado pelo administrador"
 msgstr "Si el lugar fue aprobado por el administrador"
 
-#: apps/explore/models.py:146
+#: apps/explore/models.py:170
 msgid "Se o lugar está atualmente ativo"
 msgstr "Si el lugar está actualmente activo"
 
-#: apps/explore/models.py:227
+#: apps/explore/models.py:246
 msgid "Lugar ao qual esta imagem pertence"
 msgstr "Lugar al que pertenece esta imagen"
 
-#: apps/explore/models.py:231
+#: apps/explore/models.py:250
 msgid "Imagem do lugar"
 msgstr "Imagen del lugar"
 
-#: apps/explore/models.py:235
+#: apps/explore/models.py:254
 msgid "Legenda ou descrição da imagem"
 msgstr "Legenda o descripción de la imagen"
 
-#: apps/explore/models.py:239
+#: apps/explore/models.py:258
 msgid "Se esta é a imagem principal/primária do lugar"
 msgstr "Si esta es la imagen principal/primaria del lugar"
 
-#: apps/explore/models.py:245
+#: apps/explore/models.py:264
 msgid "Ordem em que a imagem aparece na galeria (números menores primeiro)"
 msgstr "Orden en que la imagen aparece en la galería (números menores primero)"
 
-#: apps/explore/models.py:250
+#: apps/explore/models.py:269
 msgid "Quando a imagem foi carregada"
 msgstr "Cuando la imagen fue cargada"
 
-#: apps/explore/models.py:284
+#: apps/explore/models.py:319
 msgid "Lugar sendo revisado"
 msgstr "Lugar siendo revisado"
 
-#: apps/explore/models.py:292
+#: apps/explore/models.py:327
 msgid "Usuário administrador que revisou o lugar"
 msgstr "Usuario administrador que revisó el lugar"
 
-#: apps/explore/models.py:298
+#: apps/explore/models.py:333
 msgid "Ação realizada pelo revisor"
 msgstr "Acción realizada por el revisor"
 
-#: apps/explore/models.py:302
+#: apps/explore/models.py:337
 msgid "Comentários ou feedback do revisor"
 msgstr "Comentarios o retroalimentación del revisor"
 
-#: apps/explore/models.py:306
+#: apps/explore/models.py:341
 msgid "Quando a revisão foi realizada"
 msgstr "Cuando se realizó la revisión"
 
-#: apps/explore/models.py:359
+#: apps/explore/models.py:405
 msgid "Lugar sendo avaliado"
 msgstr "Lugar en evaluación"
 
-#: apps/explore/models.py:366
+#: apps/explore/models.py:412
 msgid "Usuário que escreveu a avaliação"
 msgstr "Usuario que escribió la evaluación"
 
-#: apps/explore/models.py:377
+#: apps/explore/models.py:423
 msgid "Avaliação de 1 a 5 estrelas"
 msgstr "Calificación de 1 a 5 estrellas"
 
-#: apps/explore/models.py:381
+#: apps/explore/models.py:427
 msgid "Comentário/feedback da avaliação"
 msgstr "Comentario/feedback de la evaluación"
 
-#: apps/explore/models.py:415
+#: apps/explore/models.py:465
 msgid "Usuário que favoritou o lugar"
 msgstr "Usuario que marcó el lugar como favorito"
 
-#: apps/explore/models.py:422
+#: apps/explore/models.py:472
 msgid "Lugar que foi favoritado"
 msgstr "Lugar marcado como favorito"
 
@@ -2552,11 +2564,11 @@ msgstr[1] "%(n)s minutos"
 msgid "Muitas tentativas em pouco tempo. Aguarde %(wait)s e tente de novo."
 msgstr "Demasiados intentos en poco tiempo. Espera %(wait)s e inténtalo de nuevo."
 
-#: apps/explore/views.py:176
+#: apps/explore/views.py:167
 msgid "Você não tem permissão para criar lugares."
 msgstr "No tienes permiso para crear lugares."
 
-#: apps/explore/views.py:184
+#: apps/explore/views.py:175
 #, python-format
 msgid ""
 "Lugar \"%(name)s\" criado com sucesso! Ele será revisado por um administrador antes "
@@ -2565,124 +2577,124 @@ msgstr ""
 "Lugar \"%(name)s\" creado con éxito! Será revisado por un administrador antes de "
 "aparecer en el sitio web."
 
-#: apps/explore/views.py:189
+#: apps/explore/views.py:180
 msgid "Enviar para Aprovação"
 msgstr "Enviar para Aprobación"
 
-#: apps/explore/views.py:198
+#: apps/explore/views.py:189
 msgid "Você não tem permissão para editar este lugar."
 msgstr "No tienes permiso para editar este lugar."
 
-#: apps/explore/views.py:205
+#: apps/explore/views.py:196
 #, python-format
 msgid "Lugar \"%(name)s\" atualizado com sucesso!"
 msgstr "Lugar \"%(name)s\" actualizado con éxito!"
 
-#: apps/explore/views.py:209
+#: apps/explore/views.py:200
 #, python-format
 msgid "Editar %(name)s"
 msgstr "Editar %(name)s"
 
-#: apps/explore/views.py:220
+#: apps/explore/views.py:211
 msgid "Você não tem permissão para excluir este lugar."
 msgstr "No tienes permiso para eliminar este lugar."
 
-#: apps/explore/views.py:228
+#: apps/explore/views.py:219
 #, python-format
 msgid "Lugar \"%(place_name)s\" foi excluído com sucesso."
 msgstr "Lugar \"%(place_name)s\" eliminado con éxito."
 
-#: apps/explore/views.py:240
+#: apps/explore/views.py:231
 msgid "Por favor, selecione um motivo para a rejeição."
 msgstr "Por favor, selecciona un motivo para el rechazo."
 
-#: apps/explore/views.py:244
+#: apps/explore/views.py:235
 msgid "Por favor, especifique o motivo da rejeição."
 msgstr "Por favor, especifica el motivo del rechazo."
 
-#: apps/explore/views.py:266
+#: apps/explore/views.py:257
 #, python-format
 msgid "%(name)s está em destaque na página inicial."
 msgstr "%(name)s ahora está destacado en la página de inicio."
 
-#: apps/explore/views.py:268
+#: apps/explore/views.py:259
 #, python-format
 msgid "%(name)s saiu dos destaques."
 msgstr "%(name)s ya no está destacado."
 
-#: apps/explore/views.py:285
+#: apps/explore/views.py:276
 #, python-format
 msgid "Lugar \"%(name)s\" foi aprovado com sucesso!"
 msgstr "Lugar \"%(name)s\" aprobado con éxito!"
 
-#: apps/explore/views.py:305
+#: apps/explore/views.py:299
 #, python-format
 msgid "Lugar \"%(name)s\" foi removido."
 msgstr "Lugar \"%(name)s\" fue removido."
 
-#: apps/explore/views.py:317
+#: apps/explore/views.py:311
 msgid "Selecione ao menos um lugar."
 msgstr "Selecciona al menos un lugar."
 
-#: apps/explore/views.py:327
+#: apps/explore/views.py:321
 #, python-format
 msgid "%(count)d lugar aprovado"
 msgid_plural "%(count)d lugares aprovados"
 msgstr[0] "%(count)d lugar aprobado"
 msgstr[1] "%(count)d lugares aprobados"
 
-#: apps/explore/views.py:341
+#: apps/explore/views.py:335
 #, python-format
 msgid "%(count)d lugar removido"
 msgid_plural "%(count)d lugares removidos"
 msgstr[0] "%(count)d lugar eliminado"
 msgstr[1] "%(count)d lugares eliminados"
 
-#: apps/explore/views.py:361
+#: apps/explore/views.py:355
 msgid "Aprovados"
 msgstr "Aprobados"
 
-#: apps/explore/views.py:372
+#: apps/explore/views.py:366
 msgid "Removidos"
 msgstr "Eliminados"
 
-#: apps/explore/views.py:432
+#: apps/explore/views.py:433
 msgid "Você já avaliou este lugar. Edite sua avaliação existente."
 msgstr "Ya has evaluado este lugar. Edita tu evaluación existente."
 
-#: apps/explore/views.py:441
+#: apps/explore/views.py:442
 msgid "Avaliação enviada com sucesso!"
 msgstr "Evaluación enviada con éxito!"
 
-#: apps/explore/views.py:459
+#: apps/explore/views.py:460
 msgid "Você não tem permissão para editar esta avaliação."
 msgstr "No tienes permiso para editar esta evaluación."
 
-#: apps/explore/views.py:467
+#: apps/explore/views.py:468
 msgid "Avaliação atualizada com sucesso!"
 msgstr "Evaluación actualizada con éxito!"
 
-#: apps/explore/views.py:477
+#: apps/explore/views.py:478
 msgid "Você não tem permissão para excluir esta avaliação."
 msgstr "No tienes permiso para eliminar esta evaluación."
 
-#: apps/explore/views.py:484
+#: apps/explore/views.py:485
 msgid "Avaliação excluída com sucesso!"
 msgstr "Evaluación eliminada con éxito!"
 
-#: apps/explore/views.py:502
+#: apps/explore/views.py:503
 msgid "Favorito atualizado"
 msgstr "Favorito actualizado"
 
-#: apps/explore/views.py:514
+#: apps/explore/views.py:515
 msgid "Lugar removido dos favoritos"
 msgstr "Lugar removido de los favoritos"
 
-#: apps/explore/views.py:516
+#: apps/explore/views.py:517
 msgid "Lugar adicionado aos favoritos"
 msgstr "Lugar añadido a los favoritos"
 
-#: apps/explore/views.py:575
+#: apps/explore/views.py:576
 #, python-format
 msgid "%(value)s favoritos sincronizados"
 msgstr "%(value)s favoritos sincronizados"
