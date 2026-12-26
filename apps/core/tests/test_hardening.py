@@ -1,5 +1,6 @@
 import io
 import re
+from html.parser import HTMLParser
 from unittest import mock
 
 from django.core.cache import cache
@@ -14,6 +15,21 @@ from PIL import Image
 
 from apps.accounts.models import User
 from apps.core import uploads
+
+
+class InlineScripts(HTMLParser):
+    """Nonce de cada script embutido e os atributos on*= da página."""
+
+    def __init__(self, html):
+        super().__init__()
+        self.nonces, self.handlers = [], []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "script" and "src" not in attrs:
+            self.nonces.append(attrs.get("nonce"))
+        self.handlers += [name for name in attrs if name.startswith("on")]
 
 
 class ContentSecurityPolicyTests(TestCase):
@@ -33,12 +49,9 @@ class ContentSecurityPolicyTests(TestCase):
                 policy = response["Content-Security-Policy"]
                 nonce = re.search(r"'nonce-([^']+)'", policy)[1]
                 seen.add(nonce)
-                html = response.content.decode()
-                inline = re.findall(r"<script(?![^>]*\bsrc=)([^>]*)>", html)
-                self.assertTrue(inline)
-                for attrs in inline:
-                    self.assertIn(f'nonce="{nonce}"', attrs)
-                self.assertNotRegex(html, r"\son(click|change|load|submit)=")
+                page = InlineScripts(response.content.decode())
+                self.assertEqual(set(page.nonces), {nonce})
+                self.assertEqual(page.handlers, [])
         self.assertEqual(len(seen), 5)
 
     def test_google_maps_is_allowed_only_on_the_place_form(self):
@@ -93,7 +106,7 @@ class PhotoUploadTests(SimpleTestCase):
         for limit in ("MAX_BYTES", "MAX_PIXELS"):
             with (
                 self.subTest(limit=limit),
-                mock.patch.object(uploads, limit, 10),
+                mock.patch.object(uploads, limit, new=10),
                 self.assertRaises(ValidationError),
             ):
                 uploads.clean_photo(self.upload("PNG"))
