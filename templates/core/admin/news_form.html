@@ -58,7 +58,7 @@
 {% endblock %}
 
 {% block admin_js %}
-<script>
+<script nonce="{{ request.csp_nonce }}">
   document.addEventListener('DOMContentLoaded', function () {
     const category = document.getElementById('id_category');
     const eventFields = document.getElementById('event-fields');

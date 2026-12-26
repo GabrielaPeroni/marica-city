@@ -68,7 +68,7 @@
       </div>
     </footer>
   </nav>
-  <script>
+  <script nonce="{{ request.csp_nonce }}">
   try {
     if (innerWidth >= 768 && localStorage.getItem('adminSidebar') === 'closed') {
       const aside = document.getElementById('admin-sidebar');

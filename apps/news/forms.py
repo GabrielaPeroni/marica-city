@@ -1,6 +1,8 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _l
 
+from apps.core.uploads import ACCEPT, clean_photo
+
 from .models import EventCandidate, News, NewsCategory
 
 
@@ -57,7 +59,7 @@ class NewsForm(forms.ModelForm):
             ),
             "category": forms.Select(attrs={"class": "form-select"}),
             "featured_image": forms.FileInput(
-                attrs={"class": "form-control", "accept": "image/*"}
+                attrs={"class": "form-control", "accept": ACCEPT}
             ),
             "image_caption": forms.TextInput(
                 attrs={
@@ -97,6 +99,9 @@ class NewsForm(forms.ModelForm):
             "status": "A data de publicação será definida automaticamente ao publicar",
             "is_featured": "Marque para destacar este evento na página inicial",
         }
+
+    def clean_featured_image(self):
+        return clean_photo(self.cleaned_data["featured_image"])
 
     def clean(self):
         cleaned_data = super().clean()

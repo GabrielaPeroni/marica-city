@@ -143,6 +143,7 @@ def place_detail_view(request, pk):
 
 def _place_form(request, place=None):
     """Formulário de lugar com galeria; devolve o lugar salvo ou o contexto para renderizar."""
+    request.csp_google_maps = True  # o campo de endereço usa o Google Maps
     if request.method == "POST":
         form = PlaceForm(request.POST, instance=place)
         formset = PlaceImageFormSet(request.POST, request.FILES, instance=place)

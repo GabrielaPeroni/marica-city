@@ -54,9 +54,13 @@
           load('link', {
             rel: 'stylesheet',
             href: `https://cdn.jsdelivr.net/npm/swiper@${SWIPER}/swiper-bundle.min.css`,
+            integrity: 'sha256-dMpqrlRo28kkeQw7TSGaCJuQo0utU6D3yjpz5ztvWrg=',
+            crossOrigin: '',
           }),
           load('script', {
             src: `https://cdn.jsdelivr.net/npm/swiper@${SWIPER}/swiper-bundle.min.js`,
+            integrity: 'sha256-mF8SJMDu7JnTZ6nbNeWORLIefrnORYMbFbTBCOQf2X8=',
+            crossOrigin: '',
           }),
         ]);
 

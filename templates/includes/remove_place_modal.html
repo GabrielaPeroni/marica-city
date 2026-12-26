@@ -24,7 +24,7 @@
   </c-slot>
 </c-dialog>
 
-<script>
+<script nonce="{{ request.csp_nonce }}">
 (function () {
   const modal = document.getElementById('removeModal');
   const form = document.getElementById('removeForm');
