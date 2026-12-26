@@ -8,7 +8,7 @@
         <input type="search" name="q" class="input w-full ps-9" placeholder="{% translate 'Buscar lugares...' %}" value="{{ request.GET.q }}" aria-label="{% translate 'Buscar lugares' %}">
       </div>
       <label class="sr-only" for="sortSelect">{% translate "Ordenar por" %}</label>
-      <select id="sortSelect" name="sort" class="select w-auto" onchange="this.form.requestSubmit()">
+      <select id="sortSelect" name="sort" class="select w-auto">
         <option value="-created_at" {% if current_sort == "-created_at" %}selected{% endif %}>{% translate "Mais recentes" %}</option>
         <option value="created_at" {% if current_sort == "created_at" %}selected{% endif %}>{% translate "Mais antigos" %}</option>
         <option value="name" {% if current_sort == "name" %}selected{% endif %}>{% translate "Nome (A–Z)" %}</option>
@@ -30,8 +30,11 @@
     </nav>
   </div>
 </div>
-<script>
+<script nonce="{{ request.csp_nonce }}">
   (function () {
+    const sort = document.getElementById('sortSelect');
+    sort.addEventListener('change', () => sort.form.requestSubmit());
+
     const rail = document.getElementById('categoryChips');
     const active = rail.querySelector('[aria-current="page"]');
     if (active) rail.scrollLeft = active.offsetLeft - rail.offsetLeft - (rail.clientWidth - active.offsetWidth) / 2;

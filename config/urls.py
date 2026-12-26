@@ -4,6 +4,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path, re_path
 from django.views.generic import RedirectView
 
+from apps.core.ratelimit import limit
 from apps.core.sitemaps import SITEMAPS
 from apps.core.views import (
     cron_translate_content_view,
@@ -13,6 +14,9 @@ from apps.core.views import (
     robots_txt_view,
 )
 from apps.news.views import cron_crawl_events_view
+
+# O login do Django admin não passa por accounts.login_view: mesmo limite de tentativas
+admin.site.login = limit("20/m")(limit("100/h")(admin.site.login))
 
 urlpatterns = [
     path("healthz/", health_view, name="healthz"),

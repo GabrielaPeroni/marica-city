@@ -1,4 +1,4 @@
-<script>
+<script nonce="{{ request.csp_nonce }}">
   // Página pré-renderizada: conta a visita só quando o visitante realmente a abre.
   if (document.prerendering) {
     const beacon = document.querySelector('meta[name="view-beacon"]');
@@ -12,7 +12,7 @@
   }
 </script>
 {# Pré-carrega a próxima página ao passar o mouse sobre um link (Chrome/Edge); os demais navegadores ignoram. #}
-<script type="speculationrules">
+<script type="speculationrules" nonce="{{ request.csp_nonce }}">
 {
   "prerender": [{
     "where": {
