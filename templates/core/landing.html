@@ -243,7 +243,7 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'js/components/lazy_assets.js' %}"></script>
+<script src="{% static 'js/components/lazy_assets.js' %}" data-swiper-css="{% static 'vendor/swiper/swiper-bundle.min.css' %}" data-swiper-js="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
 <script src="{% static 'js/pages/landing.js' %}"></script>
 <script src="{% static 'js/pages/landing_map.js' %}"></script>
 {% endblock %}

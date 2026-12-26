@@ -44,7 +44,7 @@ class HealthCheckMiddleware:
 
 
 GOOGLE_SIGN_IN = "https://accounts.google.com/gsi/"
-CDNS = "https://unpkg.com/leaflet@1.9.4/ https://cdn.jsdelivr.net/npm/swiper@11.2.10/"
+CDNS = "https://unpkg.com/leaflet@1.9.4/"
 GOOGLE_MAPS = "https://*.googleapis.com https://*.gstatic.com"
 
 
@@ -52,7 +52,7 @@ def _content_security_policy(nonce, google_maps):
     script = f"'self' 'nonce-{nonce}' {GOOGLE_SIGN_IN} {CDNS}"
     style = f"'self' 'unsafe-inline' {GOOGLE_SIGN_IN} {CDNS}"
     connect = f"'self' {GOOGLE_SIGN_IN}"
-    font = "'self' data:"  # Swiper embeds its icon font
+    font = "'self'"
     if google_maps:
         # The Maps SDK needs these (see Google's Content Security Policy guide)
         script += f" {GOOGLE_MAPS} 'unsafe-eval' blob:"
