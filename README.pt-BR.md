@@ -1,122 +1,134 @@
+<div align="center">
+
 # MaricaCity
 
-[English](./README.md) | Português
+**Um guia de turismo em três idiomas para Maricá, no litoral do Rio de Janeiro.**
 
-MaricaCity é um site de turismo local de Maricá, cidade litorânea do estado do
-Rio de Janeiro. Visitantes navegam por lugares, eventos e avaliações em
-português, inglês ou espanhol. Usuários cadastrados enviam lugares, que só
-entram no ar depois que um moderador aprova. Está em produção em
-**[marica-city.vercel.app](https://marica-city.vercel.app)**.
+Visitantes descobrem lugares e eventos em português, inglês ou espanhol. A comunidade
+sugere novos lugares, e a moderação decide o que vai ao ar.
 
-Esta é a versão 2 de um projeto acadêmico. A versão 1 está arquivada como
-[Marica-City-v1](https://github.com/GabrielaPeroni/Marica-City-v1); a v2 é uma
-reescrita voltada a estrutura, testes, deploy e qualidade do front-end.
+[![PR Checks](https://github.com/GabrielaPeroni/marica-city/actions/workflows/pr-checks.yml/badge.svg?branch=main)](https://github.com/GabrielaPeroni/marica-city/actions/workflows/pr-checks.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org)
+[![Django 5.2](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com)
+[![Licença MIT](https://img.shields.io/badge/Licença-MIT-lightgrey)](./LICENSE)
 
-<p align="center">
-  <img src="docs/screenshots/landing.png" alt="Página inicial" width="720">
-</p>
-<p>
-  <img src="docs/screenshots/explore.png" alt="Página Explorar com filtros" width="360">
-  <img src="docs/screenshots/place-detail.png" alt="Página de um lugar" width="360">
-</p>
-<p>
-  <img src="docs/screenshots/admin-dashboard.png" alt="Painel administrativo" width="360">
-  <img src="docs/screenshots/mobile.png" alt="Layout no celular" width="180">
-</p>
+**[Ver o site](https://marica-city.vercel.app)** · [Documentação](#documentação) · [English](./README.md)
 
-## Destaques
+<a href="https://marica-city.vercel.app"><img src="docs/screenshots/landing.webp" alt="Página inicial do MaricaCity" width="100%"></a>
 
-- **Lugares com moderação.** Usuários enviam lugares com várias fotos; um
-  moderador aprova, rejeita ou pede mudanças, e cada decisão fica no histórico.
-  Visitantes só veem lugares aprovados.
-- **Avaliações e favoritos.** Uma avaliação de 1 a 5 estrelas por usuário e
-  lugar. Os favoritos mudam na hora na interface e são reconciliados com o
-  servidor em segundo plano.
-- **Eventos do portal da Prefeitura.** Um crawler lê as publicações públicas,
-  extrai datas e locais e coloca os candidatos numa fila de triagem. A equipe
-  publica ou descarta; nada vai ao ar sem revisão.
-- **Três idiomas.** A interface usa os catálogos gettext do Django; o conteúdo
-  público é traduzido pelo DeepL num lote diário, com limite de gasto, e guardado
-  junto do original.
-- **Cadastro com e-mail verificado.** Um código de 6 dígitos confirma o
-  endereço antes de a conta ser criada; a recuperação de senha funciona igual.
-- **Painel administrativo.** Fila de aprovação e backlog, gestão de notícias e
-  eventos, papéis de usuário, cartões de tendência semanal, além do Django Admin.
-- **Pipeline de produção.** Linters, testes em PostgreSQL, teste de fumaça do
-  contêiner e pisos de nota do Lighthouse rodam na CI; o app roda na Vercel com
-  Postgres da Neon e Cloudflare R2 para as fotos.
+</div>
 
-## Stack
+## Sobre
 
-| Camada      | Escolha                                                                                        |
-| ----------- | ---------------------------------------------------------------------------------------------- |
-| Backend     | Python 3.11+, Django 5.2, django-ratelimit, django-storages, Pillow                            |
-| Dados       | SQLite em desenvolvimento; PostgreSQL (Neon) em produção; cache Redis opcional                 |
-| Frontend    | Templates Django, componentes django-cotton, Tailwind CSS 4 + Basecoat, ícones Lucide, Leaflet |
-| JavaScript  | Scripts simples, sem bundler; ESLint                                                           |
-| Entrega     | Imagem Docker (gunicorn + whitenoise), função serverless na Vercel, Cloudflare R2 para mídia   |
-| Ferramentas | uv, npm, black, isort, flake8, Prettier, pre-commit, GitHub Actions, Lighthouse CI, CodeQL     |
+O MaricaCity é uma aplicação full stack em Django, projetada e desenvolvida por
+[Gabriela Peroni](https://github.com/GabrielaPeroni), do banco de dados à interface.
+Começou como projeto acadêmico
+([versão 1](https://github.com/GabrielaPeroni/Marica-City-v1)). Esta segunda versão é
+uma reescrita completa, com foco em estrutura de código, testes, deploy e qualidade do
+front-end.
+
+## Funcionalidades
+
+- **Envios com moderação.** Membros enviam lugares com fotos. A moderação aprova,
+  rejeita ou pede mudanças, e cada decisão fica no histórico.
+- **Avaliações e favoritos.** Uma nota por membro e lugar. Os favoritos mudam na hora e
+  sincronizam com o servidor em segundo plano.
+- **Crawler de eventos.** Lê as publicações da Prefeitura, extrai datas e locais e monta
+  uma fila para a equipe revisar antes de publicar.
+- **Três idiomas.** Português, inglês e espanhol, na interface e no conteúdo. As
+  traduções do DeepL ficam salvas, então nenhuma visita espera por uma API externa.
+- **Contas verificadas.** Um código de 6 dígitos por e-mail confirma cada cadastro e
+  recuperação de senha.
+- **Painel administrativo.** Fila de aprovação, triagem de eventos, papéis de usuário e
+  tendências semanais.
+
+## Telas
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/explore.webp" alt="Página Explorar com busca, ordenação e filtros por categoria"></td>
+    <td width="50%"><img src="docs/screenshots/place-detail.webp" alt="Página de um lugar com descrição, nota e avaliações"></td>
+  </tr>
+  <tr>
+    <td align="center">Explorar lugares</td>
+    <td align="center">Detalhes e avaliações</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/events.webp" alt="Página de eventos com cartões"></td>
+    <td width="50%"><img src="docs/screenshots/moderation.webp" alt="Painel com lugares aguardando aprovação"></td>
+  </tr>
+  <tr>
+    <td align="center">Eventos</td>
+    <td align="center">Painel de moderação</td>
+  </tr>
+</table>
+
+## Tecnologias
+
+| Área           | Tecnologias                                                        |
+| -------------- | ------------------------------------------------------------------ |
+| Backend        | Python, Django 5.2, PostgreSQL, Redis                              |
+| Frontend       | Templates Django, Tailwind CSS 4, JavaScript, Leaflet              |
+| Infraestrutura | Vercel, Neon, Upstash, Cloudflare R2, Docker                       |
+| Qualidade      | GitHub Actions, CodeQL, Lighthouse CI, Playwright, Black, Prettier |
 
 ## Arquitetura
 
-```text
-Navegador ── HTML renderizado no servidor ──────┐
-   │  JS pequeno: favoritos, mapas, formulários │
-   ▼                                            ▼
-Função Vercel / Docker (gunicorn)       Cloudflare R2 (fotos)
-   │  config.wsgi → middleware → apps
-   ├── core      landing, painel admin, miniaturas, limite de requisições, tradução
-   ├── accounts  User, códigos por e-mail, login, gestão de usuários
-   ├── explore   Place, avaliação, favorito, aprovação, visita; API JSON de mapa e favoritos
-   └── news      Notícias/eventos, EventCandidate, crawler
-   │
-   ├── PostgreSQL (Neon)         SQLite localmente
-   └── cache (Redis ou LocMem)   códigos por e-mail, limites, consultas de miniatura
+```mermaid
+flowchart LR
+    Browser["Navegador"] --> App["Django na Vercel"]
+    Browser --> R2[("Cloudflare R2<br>fotos")]
+    App --> DB[("PostgreSQL<br>Neon")]
+    App --> Cache[("Redis<br>Upstash")]
+    App --> R2
+    Cron["Cron diário"] --> App
+    App --> City["Portal da Prefeitura<br>eventos"]
+    App --> DeepL["DeepL<br>traduções"]
 ```
 
-Cada app Django tem seus modelos, views, formulários, URLs e testes. Os
-templates ficam em `templates/`, a fonte do Tailwind em `frontend/css/` e o CSS
-compilado é versionado em `static/`. O mapa de diretórios está em
-[docs/STRUCTURE.md](./docs/STRUCTURE.md).
+As páginas são renderizadas no servidor, com scripts pequenos para mapas, favoritos e
+formulários. O código se divide em quatro apps Django, `core`, `accounts`, `explore` e
+`news`, cada um com seus modelos, views e testes.
 
-## Rodando localmente
+## Qualidade
 
-Requer Python 3.11+, [uv](https://docs.astral.sh/uv/) e Node 22 (só para
-recompilar o CSS).
+O GitHub Actions roda estas verificações em cada pull request:
+
+- testes automatizados em PostgreSQL, com cobertura mínima de 80% do código
+- checagem em navegador de requisições com falha, erros no console e chamadas repetidas
+- build do contêiner de produção com testes de fumaça
+- notas mínimas no Lighthouse: 95 em acessibilidade, boas práticas e SEO, e 85 em
+  desempenho
+- linters, auditoria de dependências e análise de segurança com CodeQL
+
+## Como rodar
+
+Requer Python 3.11+ e [uv](https://docs.astral.sh/uv/).
 
 ```bash
+git clone https://github.com/GabrielaPeroni/marica-city.git
+cd marica-city
 uv sync
-cp .env.example .env            # defina ao menos SECRET_KEY e GOOGLE_OAUTH_CLIENT_ID
+cp .env.example .env
 uv run python manage.py migrate
-uv run python manage.py load_demo_data   # opcional: lugares, eventos e traduções de exemplo
-uv run python manage.py createsuperuser  # opcional
+uv run python manage.py load_demo_data
 uv run python manage.py runserver
-
-npm ci && npm run build:css     # só depois de mudar classes ou ícones nos templates
 ```
 
-O cadastro envia um código por e-mail. Localmente, `docker compose up mailhog`
-o recebe em http://localhost:8025 e a tela de código se preenche sozinha em
-desenvolvimento. `docker compose up --build` roda a imagem de produção com
-Postgres e Redis.
-
-## Testes
-
-```bash
-uv run python manage.py test apps
-uv run coverage run manage.py test apps && uv run coverage report
-```
-
-A suíte fica em `apps/<app>/tests/`. A CI mede a cobertura do código da aplicação,
-sem os testes, e exige 80%.
+Abra http://localhost:8000. Rode os testes com `uv run python manage.py test apps`. Para
+testar o cadastro localmente, inicie o capturador de e-mails com
+`docker compose up mailhog`. Docker e build do CSS estão no
+[guia de contribuição](./docs/CONTRIBUTING.md).
 
 ## Documentação
 
-[docs/STRUCTURE.md](./docs/STRUCTURE.md)
-[docs/CRUD.md](./docs/CRUD.md)
-[docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md)
-[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)
-[Changelog](./CHANGELOG.md)
+- [Estrutura do projeto](./docs/STRUCTURE.md)
+- [Operações de dados](./docs/CRUD.md)
+- [Contribuição](./docs/CONTRIBUTING.md)
+- [Deploy](./docs/DEPLOYMENT.md) (em inglês)
+- [Changelog](./CHANGELOG.md) (em inglês)
 
-Código sob a [licença MIT](./LICENSE). As fotos vêm do Wikimedia Commons e de
-colaboradores, com crédito no rodapé do site.
+## Licença
+
+O código está sob a [licença MIT](./LICENSE). As fotos vêm do Wikimedia Commons e de
+colaboradores, com crédito no site.
