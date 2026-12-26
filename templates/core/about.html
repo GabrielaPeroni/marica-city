@@ -1,16 +1,113 @@
 {% extends 'base.html' %}
 {% load i18n static icons %}
 
-{% block title %}{% translate "Sobre o projeto" %} - MaricaCity{% endblock %}
-{% block meta_description %}{% translate "Como o MaricaCity foi feito: um guia de turismo em três idiomas, com moderação, eventos e avaliações, criado por Gabriela Peroni." %}{% endblock %}
+{% block title %}{% translate "Sobre o MaricaCity" %}{% endblock %}
+{% block meta_description %}{% translate "Conheça o MaricaCity: lugares, eventos e avaliações de Maricá em três idiomas, dicas para planejar a visita e telefones de emergência." %}{% endblock %}
 
 {% block content %}
 {% include 'includes/navbar.html' %}
 
-<c-page-header eyebrow="{% translate 'Sobre o projeto' %}" title="{% translate 'Sobre o MaricaCity' %}" subtitle="{% translate 'Um guia de lugares de Maricá feito pela comunidade e aprovado pela moderação.' %}" />
+<c-page-header title="{% translate 'Sobre o MaricaCity' %}" subtitle="{% translate 'Um guia de lugares de Maricá feito pela comunidade e aprovado pela moderação.' %}" />
 
 <div class="container-page py-12 md:py-16">
-  <section id="projeto" class="scroll-mt-24" aria-labelledby="projectHeading">
+  <section id="site" class="scroll-mt-24" aria-labelledby="siteHeading">
+    <c-section-heading id="siteHeading" title="{% translate 'O que você encontra aqui' %}" />
+    <p class="max-w-3xl text-lg text-muted-foreground">{% translate "O MaricaCity reúne em um só lugar as praias, a natureza, os restaurantes, as pousadas, a cultura e os eventos de Maricá, no litoral do Rio de Janeiro. Para explorar, não é preciso criar conta." %}</p>
+
+    <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2 [&_p_a]:font-semibold [&_p_a]:text-brand [&_p_a]:underline-offset-4 [&_p_a:hover]:underline">
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "map-pin" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Lugares para conhecer" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Fotos, endereço, mapa e avaliações de cada lugar, com busca e categorias para achar o que combina com você." %} <a href="{% url 'explore:explore' %}">{% translate "Explorar lugares" %}</a>.</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "calendar-days" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Agenda de eventos" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Festivais, shows, feiras e tradições da cidade, com data e local." %} <a href="{% url 'news:news_list' %}">{% translate "Ver todos os eventos" %}</a>.</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "star" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Avaliações de visitantes" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Veja a nota e os comentários de quem já foi. Com uma conta gratuita, conte também como foi a sua visita." %}</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "heart" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Favoritos" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Toque no coração para guardar os lugares que quer visitar. Sem conta, eles ficam salvos no seu navegador." %} <a href="{% url 'explore:favorites' %}">{% translate "Meus favoritos" %}</a>.</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "circle-plus" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Sugestões da comunidade" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Falta algum lugar? Com uma conta gratuita você envia fotos e informações, e ele entra no guia depois de aprovado." %} <a href="{% url 'explore:place_create' %}">{% translate "Cadastrar lugar" %}</a>.</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "languages" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "No seu idioma" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Leia o guia em português, inglês ou espanhol e troque de idioma quando quiser, no menu." %}</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="visite" class="mt-14 scroll-mt-24 md:mt-20" aria-labelledby="visitHeading">
+    <c-section-heading id="visitHeading" title="{% translate 'Planeje sua visita' %}" />
+
+    <div class="grid gap-x-10 gap-y-8 md:grid-cols-2 [&_p_a]:font-semibold [&_p_a]:text-brand [&_p_a]:underline-offset-4 [&_p_a:hover]:underline">
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "signpost" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Como chegar" context "visit page heading" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Cerca de 60 km do Rio, pela Ponte Rio–Niterói e pela RJ-106: de uma hora a uma hora e meia de carro. Há ônibus intermunicipais saindo do Rio e de Niterói." %}</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "bus" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Como circular" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate 'Os ônibus municipais vermelhos, os "Vermelhinhos", são gratuitos e ligam o Centro às praias e lagoas. As distâncias são grandes: planeje o roteiro.' %}</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "sun" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Quando ir" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Verão para as praias, inverno para as trilhas." %} <a href="{% url 'news:news_list' %}">{% translate "Veja a agenda" %}</a>.</p>
+        </div>
+      </section>
+      <section class="flex gap-4">
+        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "waves" class="size-5" %}</span>
+        <div>
+          <h3 class="font-display text-xl font-semibold">{% translate "Praias, lagoas e trilhas" %}</h3>
+          <p class="mt-1.5 text-muted-foreground">{% translate "Em mar aberto há ondas e correntes fortes: nade perto dos guarda-vidas. Nas trilhas, saia cedo e leve água." %} <a href="{% url 'explore:explore' %}">{% translate "Explore os lugares" %}</a>.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="mt-14 scroll-mt-24 md:mt-20" aria-labelledby="emergencyHeading">
+    <h2 id="emergencyHeading" class="flex scroll-mt-24 items-center gap-2 font-display text-display-sm font-semibold">
+      {% icon "phone" class="size-5 text-brand" %}{% translate "Telefones de emergência" %}
+    </h2>
+    <ul class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4 [&_strong]:font-display [&_strong]:text-3xl [&_strong]:font-semibold [&_strong]:text-brand">
+      <li><a href="tel:190" class="flex h-full flex-col gap-1 rounded-xl border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift"><strong>190</strong> <span class="text-sm text-muted-foreground">{% translate "Polícia Militar" %}</span></a></li>
+      <li><a href="tel:192" class="flex h-full flex-col gap-1 rounded-xl border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift"><strong>192</strong> <span class="text-sm text-muted-foreground">{% translate "SAMU (ambulância)" %}</span></a></li>
+      <li><a href="tel:193" class="flex h-full flex-col gap-1 rounded-xl border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift"><strong>193</strong> <span class="text-sm text-muted-foreground">{% translate "Corpo de Bombeiros e salvamento" %}</span></a></li>
+      <li><a href="tel:199" class="flex h-full flex-col gap-1 rounded-xl border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift"><strong>199</strong> <span class="text-sm text-muted-foreground">{% translate "Defesa Civil" %}</span></a></li>
+    </ul>
+  </section>
+
+  <section id="projeto" class="mt-14 scroll-mt-24 md:mt-20" aria-labelledby="projectHeading">
     <c-section-heading id="projectHeading" title="{% translate 'Como este site foi feito' %}" />
     <div class="max-w-3xl text-lg text-muted-foreground">
       <p>{% translate "O MaricaCity nasceu como projeto acadêmico: um lugar só para encontrar praias, trilhas, restaurantes e eventos de Maricá. Esta é a segunda versão, reescrita do zero com foco em estrutura, testes, publicação e qualidade da interface." %}</p>
@@ -67,53 +164,6 @@
       <c-button href="https://github.com/GabrielaPeroni/marica-city" variant="brand" target="_blank" rel="noopener noreferrer">{% icon "code" %}{% translate "Ver o código" %}<span class="sr-only"> ({% translate "abre em nova aba" %})</span></c-button>
       <c-button href="https://github.com/GabrielaPeroni" variant="outline" target="_blank" rel="noopener noreferrer">{% icon "user-round" %}{% translate "Perfil no GitHub" %}<span class="sr-only"> ({% translate "abre em nova aba" %})</span></c-button>
     </div>
-  </section>
-
-  <section id="visite" class="mt-14 scroll-mt-24 md:mt-20" aria-labelledby="visitHeading">
-    <c-section-heading id="visitHeading" title="{% translate 'Planeje sua visita' %}" />
-
-    <div class="grid gap-x-10 gap-y-8 md:grid-cols-2 [&_p_a]:font-semibold [&_p_a]:text-brand [&_p_a]:underline-offset-4 [&_p_a:hover]:underline">
-      <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "signpost" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "Como chegar" context "visit page heading" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate "Cerca de 60 km do Rio, pela Ponte Rio–Niterói e pela RJ-106: de uma hora a uma hora e meia de carro. Há ônibus intermunicipais saindo do Rio e de Niterói." %}</p>
-        </div>
-      </section>
-      <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "bus" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "Como circular" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate 'Os ônibus municipais vermelhos, os "Vermelhinhos", são gratuitos e ligam o Centro às praias e lagoas. As distâncias são grandes: planeje o roteiro.' %}</p>
-        </div>
-      </section>
-      <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "sun" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "Quando ir" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate "Verão para as praias, inverno para as trilhas." %} <a href="{% url 'news:news_list' %}">{% translate "Veja a agenda" %}</a>.</p>
-        </div>
-      </section>
-      <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "waves" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "Praias, lagoas e trilhas" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate "Em mar aberto há ondas e correntes fortes: nade perto dos guarda-vidas. Nas trilhas, saia cedo e leve água." %} <a href="{% url 'explore:explore' %}">{% translate "Explore os lugares" %}</a>.</p>
-        </div>
-      </section>
-    </div>
-  </section>
-
-  <section class="mt-14 scroll-mt-24 md:mt-20" aria-labelledby="emergencyHeading">
-    <h2 id="emergencyHeading" class="flex scroll-mt-24 items-center gap-2 font-display text-display-sm font-semibold">
-      {% icon "phone" class="size-5 text-brand" %}{% translate "Telefones de emergência" %}
-    </h2>
-    <ul class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4 [&_strong]:font-display [&_strong]:text-3xl [&_strong]:font-semibold [&_strong]:text-brand">
-      <li><a href="tel:190" class="flex h-full flex-col gap-1 rounded-xl border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift"><strong>190</strong> <span class="text-sm text-muted-foreground">{% translate "Polícia Militar" %}</span></a></li>
-      <li><a href="tel:192" class="flex h-full flex-col gap-1 rounded-xl border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift"><strong>192</strong> <span class="text-sm text-muted-foreground">{% translate "SAMU (ambulância)" %}</span></a></li>
-      <li><a href="tel:193" class="flex h-full flex-col gap-1 rounded-xl border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift"><strong>193</strong> <span class="text-sm text-muted-foreground">{% translate "Corpo de Bombeiros e salvamento" %}</span></a></li>
-      <li><a href="tel:199" class="flex h-full flex-col gap-1 rounded-xl border bg-card p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-lift"><strong>199</strong> <span class="text-sm text-muted-foreground">{% translate "Defesa Civil" %}</span></a></li>
-    </ul>
   </section>
 </div>
 {% endblock %}

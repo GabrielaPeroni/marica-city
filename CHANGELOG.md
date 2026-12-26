@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The About page opens with what visitors find on the site, then trip planning and
+  emergency numbers. How the project was made and its stack come last.
 - Leaner stack, measured against each tool's own documentation:
   - Swiper is gone. The landing carousel uses the Web Animations API and follows the
     WAI-ARIA carousel pattern (pause control first, rotation stops on keyboard focus);
