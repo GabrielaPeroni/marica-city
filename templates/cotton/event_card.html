@@ -1,5 +1,5 @@
 {% load i18n event_dates content_i18n thumbs icons %}
-<c-vars event lead=False eager=False level="3" sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw" class="" />
+<c-vars event lead=False eager=False archive=False level="3" sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw" class="" />
 <a href="{% url 'news:news_detail' event.slug %}" class="group relative isolate flex flex-col overflow-hidden rounded-xl bg-card text-card-foreground shadow-card ring-1 ring-foreground/8 transition-[translate,box-shadow] duration-700 ease-spring hover:-translate-y-1.5 outline-none hover:shadow-lift focus-visible:ring-3 focus-visible:ring-ring/50 {% if lead %}md:flex-row{% endif %} {{ class }}" data-spotlight {{ attrs }}>
   <div class="relative aspect-[16/10] shrink-0 overflow-hidden bg-muted {% if lead %}md:aspect-auto md:min-h-80 md:w-1/2{% endif %}">
     {% if event.featured_image %}
@@ -17,7 +17,7 @@
     {% if event.is_ongoing_event %}
     <span class="badge absolute end-3 top-3" data-variant="brand">{% translate "Acontecendo agora" %}</span>
     {% elif event.is_past_event %}
-    <span class="badge absolute end-3 top-3" data-variant="overlay">{% translate "Encerrado" %}</span>
+    <span class="badge absolute end-3 top-3" data-variant="overlay">{% if archive %}{{ event.event_date|date:"Y" }}{% else %}{% translate "Encerrado" %}{% endif %}</span>
     {% endif %}
   </div>
   <div class="flex flex-1 flex-col gap-2 p-4 {% if lead %}md:justify-center md:p-8{% endif %}">

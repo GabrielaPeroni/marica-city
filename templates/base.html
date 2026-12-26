@@ -1,11 +1,24 @@
-{% load i18n static content_i18n icons %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+{% load i18n static content_i18n icons social %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
 <html lang="{{ LANGUAGE_CODE }}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script nonce="{{ request.csp_nonce }}">if (window.IntersectionObserver && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
-    <title>{% block title %}MaricaCity{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}{% translate "Guia de turismo de Maricá: praias, lagoas, trilhas, cultura e a agenda de eventos da cidade." %}{% endblock %}">
+    <title>{% capture as page_title %}{% block title %}MaricaCity{% endblock %}{% endcapture %}</title>
+    <meta name="description" content="{% capture as page_description %}{% block meta_description %}{% translate "Guia de turismo de Maricá: praias, lagoas, trilhas, cultura e a agenda de eventos da cidade." %}{% endblock %}{% endcapture %}">
+    {# Prévia do link em redes sociais e mensageiros #}
+    <meta property="og:site_name" content="MaricaCity">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:url" content="{% absolute_url request.path %}">
+    {% block og_image %}
+    {% static 'images/social/share.jpg' as share_image %}
+    <meta property="og:image" content="{% absolute_url share_image %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    {% endblock %}
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preload" href="{% static 'fonts/inter-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{% static 'fonts/fraunces-latin-opsz-normal.woff2' %}" as="font" type="font/woff2" crossorigin>

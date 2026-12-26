@@ -6,7 +6,8 @@
  * 2. Copies every Lucide icon used by {% icon "name" %} in templates, plus EXTRA_ICONS,
  *    into apps/core/icons/ (and removes icons nothing uses anymore).
  * 3. Copies the Basecoat JS we load into static/vendor/basecoat/.
- * 4. Compiles frontend/css/app.css into static/css/app.css with the Tailwind CLI.
+ * 4. Copies Swiper (landing page carousels) into static/vendor/swiper/.
+ * 5. Compiles frontend/css/app.css into static/css/app.css with the Tailwind CLI.
  *
  * The outputs are committed: Docker and Vercel have no Node.
  */
@@ -139,6 +140,19 @@ function copyBasecoatJs() {
   }
 }
 
+function copySwiper() {
+  const outDir = path.join(root, 'static', 'vendor', 'swiper');
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const file of ['swiper-bundle.min.css', 'swiper-bundle.min.js']) {
+    const source = fs.readFileSync(path.join(nodeModules, 'swiper', file), 'utf8');
+    // collectstatic fails on a source map reference whose file isn't there
+    writeIfChanged(
+      path.join(outDir, file),
+      source.replace(/^\/\/# sourceMappingURL=.*$/m, '').trimEnd() + '\n'
+    );
+  }
+}
+
 function buildCss() {
   const cli = path.join(nodeModules, '@tailwindcss', 'cli', 'dist', 'index.mjs');
   execFileSync(
@@ -158,5 +172,6 @@ function buildCss() {
 copyFonts();
 const iconCount = copyIcons();
 copyBasecoatJs();
+copySwiper();
 buildCss();
 console.log(`build:css: ${FONTS.length} fonts, ${iconCount} icons, app.css`);

@@ -289,6 +289,22 @@ class EventsListViewTests(TestCase):
         self.assertContains(response, "Eventos anteriores")
         self.assertNotContains(response, "Na imprensa")
 
+    def test_without_upcoming_events_past_ones_become_highlights(self):
+        self.upcoming.delete()
+        response = self.client.get(self.url)
+        self.assertContains(response, "Destaques da agenda")
+        self.assertContains(response, "Past Event")
+        self.assertNotContains(response, "Nenhum evento programado")
+        self.assertNotContains(response, "Encerrado")
+        self.assertContains(response, f">{self.older_past.event_date.year}</span>")
+        landing = self.client.get(reverse("core:landing"))
+        self.assertContains(landing, "Destaques da agenda de Maricá")
+        self.assertNotContains(landing, "Encerrado")
+
+    def test_without_any_event_says_so(self):
+        News.objects.all().delete()
+        self.assertContains(self.client.get(self.url), "Nenhum evento programado")
+
     def test_past_events_paginate_by_twelve(self):
         for i in range(12):
             self._make(f"Extra {i}", timezone.now() - timedelta(days=100 + i))

@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
-{% load i18n icons event_dates content_i18n thumbs %}
+{% load i18n icons event_dates content_i18n thumbs social %}
 
 {% block title %}{{ news_item|tr:"title" }} - MaricaCity{% endblock %}
 {% block meta_description %}{{ news_item|tr:"excerpt"|truncatechars:155 }}{% endblock %}
+{% block og_image %}{% if news_item.featured_image %}<meta property="og:image" content="{% absolute_url news_item.featured_image|share_image %}">{% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block extra_css %}
 <meta name="view-beacon" content="{% url 'news:news_view_beacon' news_item.slug %}">

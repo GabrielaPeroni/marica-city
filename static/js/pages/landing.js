@@ -132,7 +132,7 @@ function initLanding() {
         initHero();
         initFeatured();
       })
-      // Sem a CDN a página segue legível (primeiro slide, trilho rolável); tenta de novo ao voltar a internet
+      // Sem o Swiper a página segue legível (primeiro slide, trilho rolável); tenta de novo ao voltar a internet
       .catch(() => window.addEventListener('online', start, { once: true }));
   start();
 }
