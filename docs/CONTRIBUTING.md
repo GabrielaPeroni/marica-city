@@ -71,12 +71,8 @@ branco ao rodar os testes.
 Python:
 
 ```bash
-uv run black .
-uv run isort .
-uv run autoflake --in-place --remove-all-unused-imports --remove-unused-variables \
-  --remove-duplicate-keys --ignore-init-module-imports --recursive apps/ config/ manage.py
-uv run flake8 --select=TMS010,TMS011,TMS012,TMS013,TMS020,TMS021,TMS022 apps/ config/ manage.py
-uv run mypy .          # opcional, não é gate de CI
+uv run ruff check --fix .   # lint, ordem dos imports e __init__.py ausente
+uv run ruff format .
 uv run pip-audit       # auditoria de vulnerabilidades nas dependências
 ```
 
@@ -170,8 +166,8 @@ diálogos. Tipografia: Inter 16px no corpo; títulos em Fraunces com
   `data-dialog-close` dentro fecha; clicar no fundo fecha (exceto com
   `data-static`). Pelo JS: `document.getElementById(id).showModal()`.
 - Basecoat JS carregado no `base.html`: `dropdown-menu`, `popover`, `toast`.
-  `sidebar` e `tabs` estão em `static/vendor/basecoat/`; carregue no bloco
-  `{% block basecoat_js %}` da página que precisar.
+  `sidebar` está em `static/vendor/basecoat/` e só o painel a carrega, no bloco
+  `{% block basecoat_js %}`.
 - Classes do Basecoat têm nomes iguais aos do Bootstrap (`btn`, `card`, `badge`,
   `dropdown-menu`, `popover`, `toast`, `alert`, `table`). Marcação antiga do
   Bootstrap que sobrar numa página pega o estilo/JS do Basecoat; troque-a.
@@ -192,7 +188,10 @@ diálogos. Tipografia: Inter 16px no corpo; títulos em Fraunces com
   ("Enviando…", ou `data-pending-label`) e barra o segundo envio; opte fora com
   `data-no-guard`. Restaura no `pageshow` do cache de páginas.
 - `image_fallback.js`: foto que falha vira `.img-fallback` com ícone.
-- `lazy_assets.js`: `loadLeaflet()`/`loadSwiper()` baixam a CDN só quando
+- Carrosséis sem biblioteca (`pages/landing.js`): o hero usa a Web Animations API,
+  em que a barra de progresso é o próprio relógio da troca, e segue o padrão de
+  carrossel do WAI-ARIA; o trilho "Onde ir" é rolagem nativa com `scroll-snap`.
+- `lazy_assets.js`: `loadLeaflet()` baixa a CDN só quando
   precisa; `lazyMap(container, mount)` monta o mapa com esqueleto e estado de
   erro com "Tentar de novo" (templates em `includes/map_errors.html`).
 - Limites: `@limit("30/m", key="user")` (`apps/core/ratelimit.py`); o excesso
@@ -353,8 +352,7 @@ uv run pre-commit install
 
 Depois disso, cada commit roda automaticamente: trailing-whitespace,
 end-of-file-fixer, check-yaml/json/toml/xml, check-merge-conflict,
-debug-statements, black, isort, autoflake, flake8, prettier e uma checagem
-customizada de arquivos `__init__.py` (`scripts/check_init_files.py`). Rode
+debug-statements, ruff (lint e formatação) e prettier. Rode
 `uv run pre-commit run --all-files` para validar o repo inteiro de uma vez.
 
 ## Migrações
@@ -371,16 +369,13 @@ A CI falha se houver mudanças de model sem migração correspondente.
 ## Commits e branches
 
 O projeto usa [Conventional Commits](https://www.conventionalcommits.org/)
-(`commitizen` está configurado em `[tool.commitizen]` no `pyproject.toml` para
-gerar `CHANGELOG.md` e tags `vX.Y.Z`). Prefixos comuns:
+e tags `vX.Y.Z`; o `CHANGELOG.md` é escrito à mão. Prefixos comuns:
 
 - `feat:` — nova funcionalidade
 - `fix:` — correção de bug
 - `docs:` — apenas documentação
 - `test:` — apenas testes
 - `refactor:` / `perf:` / `chore:` / `ci:`
-
-Use `uv run cz commit` para montar a mensagem interativamente, se preferir.
 
 Branches: crie a partir de `main` atualizada (`git pull` antes de ramificar),
 com um nome descritivo (`fix/…`, `feat/…`, `docs/…`). Abra o PR contra `main`.
@@ -389,9 +384,8 @@ com um nome descritivo (`fix/…`, `feat/…`, `docs/…`). Abra o PR contra `ma
 
 Todo PR roda `.github/workflows/pr-checks.yml`:
 
-- **Linters**: checagem de `__init__.py`, `black --check`, `isort --check-only`,
-  `autoflake --check`, `flake8`, `pip-audit`, `prettier --check`, e
-  `npm run build:css` sem diferença do que foi commitado.
+- **Linters**: `ruff check`, `ruff format --check`, `pip-audit`,
+  `prettier --check`, e `npm run build:css` sem diferença do que foi commitado.
 - **Tests**: `manage.py check`, `makemigrations --check --dry-run`, a suíte
   Django completa contra Postgres, e `coverage report --fail-under=80`.
 

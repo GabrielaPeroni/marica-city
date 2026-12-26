@@ -63,12 +63,12 @@ quality.
 
 ## Tech stack
 
-| Area           | Technologies                                                       |
-| -------------- | ------------------------------------------------------------------ |
-| Backend        | Python, Django 5.2, PostgreSQL, Redis                              |
-| Frontend       | Django templates, Tailwind CSS 4, JavaScript, Leaflet              |
-| Infrastructure | Vercel, Neon, Upstash, Cloudflare R2, Docker                       |
-| Quality        | GitHub Actions, CodeQL, Lighthouse CI, Playwright, Black, Prettier |
+| Area           | Technologies                                                      |
+| -------------- | ----------------------------------------------------------------- |
+| Backend        | Python, Django 5.2, PostgreSQL, Redis                             |
+| Frontend       | Django templates, Tailwind CSS 4, JavaScript, Leaflet             |
+| Infrastructure | Vercel, Neon, Upstash, Cloudflare R2, Docker                      |
+| Quality        | GitHub Actions, CodeQL, Lighthouse CI, Playwright, Ruff, Prettier |
 
 ## Architecture
 

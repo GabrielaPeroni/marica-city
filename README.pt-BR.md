@@ -65,12 +65,12 @@ front-end.
 
 ## Tecnologias
 
-| Área           | Tecnologias                                                        |
-| -------------- | ------------------------------------------------------------------ |
-| Backend        | Python, Django 5.2, PostgreSQL, Redis                              |
-| Frontend       | Templates Django, Tailwind CSS 4, JavaScript, Leaflet              |
-| Infraestrutura | Vercel, Neon, Upstash, Cloudflare R2, Docker                       |
-| Qualidade      | GitHub Actions, CodeQL, Lighthouse CI, Playwright, Black, Prettier |
+| Área           | Tecnologias                                                       |
+| -------------- | ----------------------------------------------------------------- |
+| Backend        | Python, Django 5.2, PostgreSQL, Redis                             |
+| Frontend       | Templates Django, Tailwind CSS 4, JavaScript, Leaflet             |
+| Infraestrutura | Vercel, Neon, Upstash, Cloudflare R2, Docker                      |
+| Qualidade      | GitHub Actions, CodeQL, Lighthouse CI, Playwright, Ruff, Prettier |
 
 ## Arquitetura
 

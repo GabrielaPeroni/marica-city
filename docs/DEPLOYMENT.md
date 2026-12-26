@@ -65,7 +65,7 @@ supervisor, uptime monitor).
 
 | Workflow           | When                   | What                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pr-checks.yml`    | PRs and `main`         | Linters (black, isort, autoflake, flake8, Prettier, pip-audit); tests on Postgres under coverage (floor 80%)                                                                                                                                                                                                                                                                                                                 |
+| `pr-checks.yml`    | PRs and `main`         | Linters (Ruff, Prettier, pip-audit); tests on Postgres under coverage (floor 80%)                                                                                                                                                                                                                                                                                                                                            |
 | `container.yml`    | PRs, `main`, `v*` tags | Builds the image, `check --deploy` with default prod settings, runs it on Postgres, migrates, waits for the Docker healthcheck, smoke-tests pages / `robots.txt` / `sitemap.xml` / hashed static files, Lighthouse CI score floors. On `main`: publishes `ghcr.io/<owner>/<repo>` (`latest`, `sha-…`) with SBOM and build provenance. On a `v*` tag: semver tags plus a GitHub Release from that version's CHANGELOG section |
 | `deploy-check.yml` | Daily and on demand    | Smoke-tests the live URL, runs `scripts/browser_check.mjs` and Lighthouse against it                                                                                                                                                                                                                                                                                                                                         |
 | `codeql.yml`       | PRs, `main`, weekly    | Static security analysis                                                                                                                                                                                                                                                                                                                                                                                                     |
@@ -168,6 +168,13 @@ places).
   Upstash Redis (`marica-city-cache`, free plan, `gru1`), which sets `REDIS_URL`.
   Image thumbnails and previews are cached there too: without it, the first page
   on each new instance takes 7-17s instead of under 1s.
+- **Previews failing with "Resource provisioning failed".** Each preview branch
+  gets a Neon database copy, the free plan holds few, and Vercel keeps old
+  previews (and their copies) long after the pull request closes.
+  `.github/workflows/preview-databases.yml` deletes the copies no open pull
+  request uses. It needs the `NEON_API_KEY` repository secret, a Neon key
+  scoped to this project. If a preview still fails, run that workflow by hand
+  and redeploy.
 - **Local `.env` pointing at production.** If you pulled variables from Vercel,
   your `.env` may carry the production Neon `DATABASE_URL` (and
   `DATABASE_URL_UNPOOLED`). Blank both before running tests or the dev server,

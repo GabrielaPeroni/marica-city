@@ -28,14 +28,13 @@ static/
   js/pages/       scripts de uma página só (landing, place_detail, place_form)
   images/
 locale/       pt-BR (origem), en, es: .po e .mo commitados
-scripts/      build-css.mjs, i18n.py, generate_deco.py, vercel_build.py,
-              check_init_files.py
+scripts/      build-css.mjs, i18n.py, generate_deco.py, vercel_build.py
 docs/         esta documentação; CHANGELOG.md e README ficam na raiz
 deploy/       Caddyfile do mock-cloudflare usado pelo docker-compose
 .github/      workflows, Lighthouse, config do Prettier
 ```
 
-Arquivos de configuração na raiz: `pyproject.toml` (dependências, black, isort,
+Arquivos de configuração na raiz: `pyproject.toml` (dependências, ruff,
 coverage, `[tool.vercel]`), `uv.lock`, `package.json`, `eslint.config.js`,
 `Dockerfile`, `docker-compose.yml`, `vercel.json`, `.pre-commit-config.yaml`.
 
@@ -70,13 +69,23 @@ coverage, `[tool.vercel]`), `uv.lock`, `package.json`, `eslint.config.js`,
 
 **Cadastro e senha.** `register_view` guarda os dados na sessão e envia um
 código de 6 dígitos (`accounts/codes.py`: HMAC no cache, 15 min, 5
-tentativas). O `User` só é criado em `register_verify_view`. "Esqueci a senha"
+tentativas contadas com `incr` atômico). O `User` só é criado em `register_verify_view`. "Esqueci a senha"
 usa o mesmo mecanismo e responde igual exista ou não a conta.
 
 **Lugar novo e moderação.** O formulário (`explore/forms.py`) usa um inline
 formset de imagens. O lugar nasce pendente; moderadores aprovam, rejeitam ou
 pedem mudanças na fila (`approval_queue_view`) ou em massa (`bulk_places_view`).
 Cada ação grava um `PlaceApproval`. Decorador: `core.decorators.moderator_required`.
+
+**Regras no banco.** Uma avaliação e um favorito por usuário e lugar, nota de 1 a 5
+e uma foto principal por lugar são restrições do banco, não só do formulário. O
+lugar, as categorias e as fotos são salvos em uma transação. A moderação em massa
+(`PlaceApproval.record`) trava as linhas com `select_for_update`, para dois
+moderadores não decidirem o mesmo lugar duas vezes.
+
+**Busca.** `Place.objects.search(texto)` procura no original e nas traduções. No
+PostgreSQL usa a extensão `unaccent` ("itaipuacu" acha "Itaipuaçu"); no SQLite,
+`icontains` simples.
 
 **Página de lugar e visitas.** `place_detail_view` renderiza avaliações e
 mapa; se o cookie `mc_consent=accepted` existe, `explore/visits.record_visit`

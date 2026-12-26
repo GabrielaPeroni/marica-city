@@ -6,8 +6,7 @@ import re
 import unicodedata
 import urllib.request
 from dataclasses import dataclass, field
-from datetime import date, datetime, time, timedelta
-from datetime import timezone as dt_timezone
+from datetime import UTC, date, datetime, time, timedelta
 from difflib import SequenceMatcher
 from urllib.parse import urlencode, urlparse
 
@@ -166,7 +165,7 @@ def parse_prefeitura_posts(payload):
                 url=link,
                 title=html.unescape(item["title"]["rendered"]).strip()[:200],
                 text=_strip_html(item["content"]["rendered"]),
-                published_at=published.replace(tzinfo=dt_timezone.utc),
+                published_at=published.replace(tzinfo=UTC),
                 image_url=image if urlparse(image).scheme == "https" else "",
             )
         )

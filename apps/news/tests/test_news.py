@@ -1,5 +1,4 @@
-from datetime import datetime, timedelta
-from datetime import timezone as dt_timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -664,7 +663,7 @@ class EventCrawlerTests(TestCase):
     POSTS = (
         Path(__file__).resolve().parent.parent / "testdata" / "prefeitura_posts.json"
     )
-    NOW = datetime(2026, 10, 21, 12, 0, tzinfo=dt_timezone.utc)
+    NOW = datetime(2026, 10, 21, 12, 0, tzinfo=UTC)
 
     def setUp(self):
         self.posts = event_crawler.parse_prefeitura_posts(self.POSTS.read_bytes())
@@ -712,7 +711,7 @@ class EventCrawlerTests(TestCase):
             category=category,
             author=self.moderator,
             status=News.PUBLISHED,
-            event_date=datetime(2026, 10, 30, 19, 0, tzinfo=dt_timezone.utc),
+            event_date=datetime(2026, 10, 30, 19, 0, tzinfo=UTC),
             event_location="Orla",
         )
         self._store()

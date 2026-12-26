@@ -4,7 +4,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.contrib import messages
 from django.db import connection
-from django.db.models import OuterRef, Subquery
+from django.db.models import Count, OuterRef, Q, Subquery
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -176,11 +176,15 @@ def calculate_percentage_change(current, previous):
 def _weekly(queryset, field):
     """(cadastros nos últimos 7 dias, variação % em relação aos 7 anteriores)"""
     week_ago = timezone.now() - timedelta(days=7)
-    this_week = queryset.filter(**{f"{field}__gte": week_ago}).count()
-    last_week = queryset.filter(
-        **{f"{field}__gte": week_ago - timedelta(days=7), f"{field}__lt": week_ago}
-    ).count()
-    return this_week, calculate_percentage_change(this_week, last_week)
+    counts = queryset.filter(
+        **{f"{field}__gte": week_ago - timedelta(days=7)}
+    ).aggregate(
+        this_week=Count("pk", filter=Q(**{f"{field}__gte": week_ago})),
+        last_week=Count("pk", filter=Q(**{f"{field}__lt": week_ago})),
+    )
+    return counts["this_week"], calculate_percentage_change(
+        counts["this_week"], counts["last_week"]
+    )
 
 
 @moderator_required
@@ -252,14 +256,15 @@ def _events_context(request, status_filter, triage_form=None):
     if search_query:
         news_list = news_list.filter(title__icontains=search_query)
 
-    def count(key, status):
-        if key == "suggested":
-            return EventCandidate.objects.filter(status=EventCandidate.PENDING).count()
-        return (
-            News.objects.filter(status=status).count()
-            if status
-            else News.objects.count()
-        )
+    counts = News.objects.aggregate(
+        **{
+            key: Count("pk", filter=Q(status=status) if status else None)
+            for key, (_x, status, *_r) in EVENT_FILTERS.items()
+        }
+    )
+    counts["suggested"] = EventCandidate.objects.filter(
+        status=EventCandidate.PENDING
+    ).count()
 
     context = {
         "news_list": news_list,
@@ -268,8 +273,8 @@ def _events_context(request, status_filter, triage_form=None):
         "category_filter": category_filter,
         "search_query": search_query,
         "status_cards": [
-            (key, label, count(key, status), icon, tone)
-            for key, (label, status, icon, tone) in EVENT_FILTERS.items()
+            (key, label, counts[key], icon, tone)
+            for key, (label, _x, icon, tone) in EVENT_FILTERS.items()
         ],
     }
     if status_filter == "suggested":

@@ -18,6 +18,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
+    "django.contrib.postgres",
     # Aplicativos
     "django_ratelimit",
     "django_cotton",
@@ -82,6 +83,8 @@ def _database_from_url(url):
         "OPTIONS": dict(parse_qsl(parts.query)),
         "CONN_MAX_AGE": 60,
         "CONN_HEALTH_CHECKS": True,
+        # O pooler do Neon (PgBouncer por transação) não mantém cursores no servidor
+        "DISABLE_SERVER_SIDE_CURSORS": True,
     }
 
 

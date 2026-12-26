@@ -1,5 +1,5 @@
 import logging
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 from django import template
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 ICONS_DIR = Path(__file__).resolve().parent.parent / "icons"
 
 
-@lru_cache(maxsize=None)
+@cache
 def _svg_body(name):
     """O SVG copiado pelo build:css, sem a tag de abertura: (atributos, conteúdo)."""
     svg = (ICONS_DIR / f"{name}.svg").read_text(encoding="utf-8").strip()
@@ -30,11 +30,11 @@ def icon(name, **attrs):
     """
     try:
         svg_attrs, body = _svg_body(name)
-    except FileNotFoundError:
+    except FileNotFoundError as exc:
         if settings.DEBUG or getattr(settings, "ICONS_STRICT", False):
             raise template.TemplateSyntaxError(
                 f'Icon "{name}" not found in apps/core/icons/; run npm run build:css.'
-            )
+            ) from exc
         logger.warning("Missing icon %s", name)
         return ""
 

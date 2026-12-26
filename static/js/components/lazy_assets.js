@@ -1,9 +1,7 @@
-// Bibliotecas (Leaflet da CDN, Swiper do próprio site) baixadas só quando a página precisa, sem travar a renderização.
+// Leaflet, baixado da CDN só quando um mapa vai aparecer, sem travar a renderização.
 // Se o download falhar, a promise rejeita e quem chamou mostra um estado de erro com "Tentar de novo".
 (function () {
   const LEAFLET = '1.9.4';
-  // Endereços com hash, passados pelo template em data-swiper-css e data-swiper-js
-  const { swiperCss, swiperJs } = document.currentScript.dataset;
   const LOAD_TIMEOUT_MS = 20000;
   const loading = new Map();
 
@@ -46,14 +44,6 @@
             integrity: 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=',
             crossOrigin: '',
           }),
-        ]);
-
-  window.loadSwiper = () =>
-    window.Swiper
-      ? Promise.resolve()
-      : Promise.all([
-          load('link', { rel: 'stylesheet', href: swiperCss }),
-          load('script', { src: swiperJs }),
         ]);
 
   /**

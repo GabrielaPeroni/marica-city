@@ -37,11 +37,10 @@ const browserGlobals = {
   Date: 'readonly',
 };
 
-// Third-party libraries loaded from <script> tags in templates/base.html
-// and templates/core/landing.html (Swiper, Google Maps / Sign-In SDK).
+// Third-party libraries loaded from <script> tags in the templates
+// (Basecoat, Google Maps / Sign-In SDK).
 const thirdPartyGlobals = {
   basecoat: 'readonly',
-  Swiper: 'readonly',
   google: 'readonly',
   // Django JavaScriptCatalog (/jsi18n/), loaded first in base.html
   gettext: 'readonly',

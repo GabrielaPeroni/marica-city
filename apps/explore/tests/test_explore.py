@@ -71,8 +71,8 @@ class CategoryModelTests(TestCase):
 
     def test_category_ordering(self):
         """Test categories are ordered by display_order and name"""
-        cat2 = Category.objects.create(name="Hotels", slug="hotels", display_order=2)
-        cat3 = Category.objects.create(name="Arts", slug="arts", display_order=1)
+        Category.objects.create(name="Hotels", slug="hotels", display_order=2)
+        Category.objects.create(name="Arts", slug="arts", display_order=1)
 
         categories = list(Category.objects.all())
         self.assertEqual(categories[0].display_order, 1)
@@ -241,7 +241,7 @@ class PlaceApprovalModelTests(TestCase):
 
     def test_approval_updates_place_status(self):
         """Test that approving updates place.is_approved"""
-        approval = PlaceApproval.objects.create(
+        PlaceApproval.objects.create(
             place=self.place, reviewer=self.admin, action="APPROVE"
         )
         self.place.refresh_from_db()
@@ -249,7 +249,7 @@ class PlaceApprovalModelTests(TestCase):
 
     def test_rejection_updates_place_status(self):
         """Test that rejecting updates place status"""
-        approval = PlaceApproval.objects.create(
+        PlaceApproval.objects.create(
             place=self.place,
             reviewer=self.admin,
             action="REJECT",
@@ -617,20 +617,13 @@ class PlaceUpdateViewTests(TestCase):
             response, reverse("explore:place_detail", kwargs={"pk": self.place.pk})
         )
 
-    def test_update_demotes_extra_primaries_left_over_in_db(self):
-        """If two images somehow both ended up flagged primary (bypassing
-        PlaceImage.save()'s normal single-primary enforcement), saving the
-        place again without touching those images should demote all but
-        one back to a single primary."""
-        img1 = PlaceImage.objects.create(
-            place=self.place, image=make_test_image("a.gif")
+    def test_marking_another_photo_as_primary_moves_the_mark(self):
+        first = PlaceImage.objects.create(
+            place=self.place, image=make_test_image("a.gif"), is_primary=True
         )
-        img2 = PlaceImage.objects.create(
+        second = PlaceImage.objects.create(
             place=self.place, image=make_test_image("b.gif")
         )
-        # Bypass save() override to force an inconsistent double-primary state
-        PlaceImage.objects.filter(place=self.place).update(is_primary=True)
-
         self.client.login(username="creator", password="pass123")
         form_data = {
             "name": self.place.name,
@@ -641,11 +634,10 @@ class PlaceUpdateViewTests(TestCase):
             "images-INITIAL_FORMS": "2",
             "images-MIN_NUM_FORMS": "0",
             "images-MAX_NUM_FORMS": "10",
-            "images-0-id": str(img1.pk),
+            "images-0-id": str(first.pk),
             "images-0-caption": "",
-            "images-0-is_primary": "on",
             "images-0-display_order": "0",
-            "images-1-id": str(img2.pk),
+            "images-1-id": str(second.pk),
             "images-1-caption": "",
             "images-1-is_primary": "on",
             "images-1-display_order": "0",
@@ -656,8 +648,7 @@ class PlaceUpdateViewTests(TestCase):
         self.assertRedirects(
             response, reverse("explore:place_detail", kwargs={"pk": self.place.pk})
         )
-        primaries = PlaceImage.objects.filter(place=self.place, is_primary=True)
-        self.assertEqual(primaries.count(), 1)
+        self.assertEqual(self.place.images.get(is_primary=True), second)
 
     def test_deleting_primary_image_via_formset_promotes_another(self):
         """Deleting the current primary image through the edit formset
@@ -1216,7 +1207,7 @@ class PlaceReviewViewTests(TestCase):
 
         self.client.login(username="admin", password="pass123")
 
-        response = self.client.post(
+        self.client.post(
             reverse("explore:review_edit", kwargs={"pk": review.pk}),
             data={
                 "rating": 3,
@@ -1263,9 +1254,7 @@ class PlaceReviewViewTests(TestCase):
 
         self.client.login(username="admin", password="pass123")
 
-        response = self.client.post(
-            reverse("explore:review_delete", kwargs={"pk": review.pk})
-        )
+        self.client.post(reverse("explore:review_delete", kwargs={"pk": review.pk}))
 
         # Check review was deleted
         self.assertEqual(PlaceReview.objects.count(), 0)
@@ -1293,7 +1282,7 @@ class PlaceReviewViewTests(TestCase):
         """Test review form requires rating"""
         self.client.login(username="reviewer", password="pass123")
 
-        response = self.client.post(
+        self.client.post(
             reverse("explore:review_create", kwargs={"place_pk": self.place.pk}),
             data={
                 "comment": "Comment without rating",
@@ -1357,7 +1346,7 @@ class PlaceReviewViewTests(TestCase):
         """Test review form requires comment"""
         self.client.login(username="reviewer", password="pass123")
 
-        response = self.client.post(
+        self.client.post(
             reverse("explore:review_create", kwargs={"place_pk": self.place.pk}),
             data={
                 "rating": 5,
@@ -1565,7 +1554,7 @@ class MapDataAPITests(TestCase):
     def test_api_orders_by_created_date(self):
         """Test that places are ordered by creation date (newest first)"""
         # Create another approved place
-        newer_place = Place.objects.create(
+        Place.objects.create(
             name="Newer Place",
             description="Newer place",
             address="999 New St",
@@ -1654,8 +1643,8 @@ class PlaceAdminTests(TestCase):
         request._messages = self.client.session
         from django.contrib.messages.storage.fallback import FallbackStorage
 
-        setattr(request, "session", self.client.session)
-        setattr(request, "_messages", FallbackStorage(request))
+        request.session = self.client.session
+        request._messages = FallbackStorage(request)
 
         place_admin.approve_places(request, Place.objects.filter(pk=pending.pk))
 
@@ -1672,8 +1661,8 @@ class PlaceAdminTests(TestCase):
         request.user = self.superuser
         from django.contrib.messages.storage.fallback import FallbackStorage
 
-        setattr(request, "session", self.client.session)
-        setattr(request, "_messages", FallbackStorage(request))
+        request.session = self.client.session
+        request._messages = FallbackStorage(request)
 
         approved = Place.objects.create(
             name="Already Approved",
@@ -1746,8 +1735,8 @@ class PlaceAdminTests(TestCase):
         request.user = self.superuser
         from django.contrib.messages.storage.fallback import FallbackStorage
 
-        setattr(request, "session", self.client.session)
-        setattr(request, "_messages", FallbackStorage(request))
+        request.session = self.client.session
+        request._messages = FallbackStorage(request)
 
         approved = Place.objects.create(
             name="Approved Place",

@@ -320,6 +320,24 @@ class SignupEmailCodeTests(TestCase):
         self.client.post(reverse("accounts:register_verify"), {"code": code})
         self.assertFalse(User.objects.filter(username="newuser").exists())
 
+    def test_code_works_once(self):
+        with mock.patch.object(codes.secrets, "randbelow", return_value=123456):
+            codes.send_code(codes.SIGNUP, "ana@example.com", "Código")
+        self.assertTrue(codes.check_code(codes.SIGNUP, "ana@example.com", "123456"))
+        self.assertFalse(codes.check_code(codes.SIGNUP, "ana@example.com", "123456"))
+
+    def test_guesses_already_in_flight_do_not_pass_the_limit(self):
+        """Quem leu o código do cache antes do bloqueio ainda esbarra no contador"""
+        with mock.patch.object(codes.secrets, "randbelow", return_value=123456):
+            codes.send_code(codes.SIGNUP, "ana@example.com", "Código")
+        entry = codes.cache.get(codes._key(codes.SIGNUP, "ana@example.com"))
+        for _ in range(codes.MAX_ATTEMPTS):
+            codes.check_code(codes.SIGNUP, "ana@example.com", "000000")
+        with mock.patch.object(codes.cache, "get", return_value=entry):
+            self.assertFalse(
+                codes.check_code(codes.SIGNUP, "ana@example.com", "123456")
+            )
+
     def test_resend_sends_a_new_code(self):
         self.client.post(reverse("accounts:register"), SIGNUP_DATA)
         self.client.post(reverse("accounts:resend_code", args=[codes.SIGNUP]))

@@ -3,7 +3,8 @@ import json
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.db.models import Case, IntegerField, Q, Value, When
+from django.db import transaction
+from django.db.models import Case, Count, IntegerField, Q, Value, When
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -13,7 +14,6 @@ from django.utils.translation import ngettext
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
-from apps.core.content_translation import TARGETS
 from apps.core.decorators import moderator_required
 from apps.core.ratelimit import limit
 from apps.core.utils import safe_next
@@ -40,15 +40,6 @@ def _active_categories():
     return Category.objects.filter(is_active=True).order_by("display_order")
 
 
-def _text_match(query):
-    """Nome e descrição, no original e nas traduções."""
-    match = Q(name__icontains=query) | Q(description__icontains=query)
-    for lang in TARGETS:
-        match |= Q(**{f"translations__{lang}__name__icontains": query})
-        match |= Q(**{f"translations__{lang}__description__icontains": query})
-    return match
-
-
 @limit("30/m", method="GET", when=_is_search)
 def explore_view(request):
     """Todos os lugares públicos (e os pendentes do próprio usuário), com busca"""
@@ -58,9 +49,7 @@ def explore_view(request):
 
     search_query = request.GET.get("q", "").strip()
     if search_query:
-        places = places.filter(
-            _text_match(search_query) | Q(categories__name__icontains=search_query)
-        ).distinct()
+        places = places.search(search_query)
 
     sort = _sort(request)
     context = {
@@ -80,7 +69,7 @@ def category_detail_view(request, slug):
 
     search_query = request.GET.get("q", "").strip()
     if search_query:
-        places = places.filter(_text_match(search_query))
+        places = places.search(search_query)
 
     sort = _sort(request)
     cover = (
@@ -148,14 +137,16 @@ def _place_form(request, place=None):
         form = PlaceForm(request.POST, instance=place)
         formset = PlaceImageFormSet(request.POST, request.FILES, instance=place)
         if form.is_valid() and formset.is_valid():
-            saved = form.save(commit=False)
-            if place is None:
-                saved.created_by = request.user
-            saved.save()
-            form.save_m2m()
-            formset.instance = saved
-            formset.save()
-            saved.ensure_primary_image()
+            # Lugar, categorias e fotos entram juntos ou não entram
+            with transaction.atomic():
+                saved = form.save(commit=False)
+                if place is None:
+                    saved.created_by = request.user
+                saved.save()
+                form.save_m2m()
+                formset.instance = saved
+                formset.save()
+                saved.ensure_primary_image()
             return saved, None
     else:
         form = PlaceForm(instance=place)
@@ -276,7 +267,7 @@ def place_feature_view(request, pk):
 def approve_place_view(request, pk):
     place = get_object_or_404(Place, pk=pk)
     PlaceApproval.record(
-        [place],
+        Place.objects.filter(pk=pk),
         request.user,
         PlaceApproval.ActionType.APPROVE,
         request.POST.get("comments", ""),
@@ -299,7 +290,10 @@ def reject_place_view(request, pk):
         return redirect(_pending_url())
 
     PlaceApproval.record(
-        [place], request.user, PlaceApproval.ActionType.REJECT, comments
+        Place.objects.filter(pk=pk),
+        request.user,
+        PlaceApproval.ActionType.REJECT,
+        comments,
     )
     messages.success(
         request, _('Lugar "%(name)s" foi removido.') % {"name": place.name}
@@ -404,8 +398,15 @@ def backlog_view(request):
         .distinct()
     )
 
+    # Uma consulta para todos os cartões (COUNT ... FILTER no Postgres)
+    counts = Place.objects.aggregate(
+        **{
+            key: Count("pk", filter=query)
+            for key, (_x, query, *_r) in STATUS_FILTERS.items()
+        }
+    )
     status_cards = [
-        (key, label, Place.objects.filter(query).count(), icon, tone)
+        (key, label, counts[key], icon, tone)
         for key, (label, query, icon, tone) in STATUS_FILTERS.items()
     ]
     context = {
