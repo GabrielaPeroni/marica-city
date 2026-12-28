@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MaricaCity VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-26 13:08-0300\n"
+"POT-Creation-Date: 2026-12-27 21:49-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -444,7 +444,7 @@ msgstr ""
 msgid "Código no GitHub"
 msgstr "Code on GitHub"
 
-#: templates/base.html:87 templates/core/about.html:164 templates/core/about.html:165
+#: templates/base.html:87 templates/core/about.html:129 templates/core/about.html:130
 #: templates/news/news_detail.html:76 templates/news/news_detail.html:83
 msgid "abre em nova aba"
 msgstr "opens in new tab"
@@ -472,11 +472,11 @@ msgstr "Footer: visit"
 msgid "Visite"
 msgstr "Visit"
 
-#: templates/base.html:104 templates/core/about.html:64
+#: templates/base.html:104 templates/core/about.html:50
 msgid "Planeje sua visita"
 msgstr "Plan your visit"
 
-#: templates/base.html:105 templates/core/about.html:100
+#: templates/base.html:105 templates/core/about.html:79
 msgid "Telefones de emergência"
 msgstr "Emergency numbers"
 
@@ -492,13 +492,12 @@ msgstr "Footer: participate"
 msgid "Participar"
 msgstr "Participate"
 
-#: templates/base.html:113 templates/base.html:117 templates/core/about.html:43
-#: templates/explore/favorites.html:4 templates/explore/favorites.html:9
-#: templates/includes/navbar.html:38
+#: templates/base.html:113 templates/base.html:117 templates/explore/favorites.html:4
+#: templates/explore/favorites.html:9 templates/includes/navbar.html:38
 msgid "Meus favoritos"
 msgstr "My favorites"
 
-#: apps/explore/views.py:180 templates/base.html:114 templates/core/about.html:50
+#: apps/explore/views.py:180 templates/base.html:114 templates/core/about.html:43
 #: templates/core/landing.html:56 templates/core/landing.html:153
 #: templates/explore/admin/backlog.html:7 templates/explore/category_detail.html:51
 #: templates/explore/explore.html:20 templates/explore/explore.html:43
@@ -520,11 +519,11 @@ msgstr "About MaricaCity"
 
 #: templates/core/about.html:5
 msgid ""
-"Conheça o MaricaCity: lugares, eventos e avaliações de Maricá em três idiomas, dicas "
-"para planejar a visita e telefones de emergência."
+"Conheça o MaricaCity: lugares, eventos e avaliações de Maricá, dicas para planejar a "
+"visita e telefones de emergência."
 msgstr ""
-"Meet MaricaCity: places, events and reviews from Maricá in three languages, trip-"
-"planning tips and emergency numbers."
+"Meet MaricaCity: places, events and reviews from Maricá, trip-planning tips and "
+"emergency numbers."
 
 #: templates/core/about.html:10
 msgid "Um guia de lugares de Maricá feito pela comunidade e aprovado pela moderação."
@@ -577,22 +576,10 @@ msgstr ""
 "can share how your visit went too."
 
 #: templates/core/about.html:42
-msgid "Favoritos"
-msgstr "Favorites"
-
-#: templates/core/about.html:43
-msgid ""
-"Toque no coração para guardar os lugares que quer visitar. Sem conta, eles ficam "
-"salvos no seu navegador."
-msgstr ""
-"Tap the heart to keep the places you want to visit. Without an account, they are "
-"saved in your browser."
-
-#: templates/core/about.html:49
 msgid "Sugestões da comunidade"
 msgstr "Community suggestions"
 
-#: templates/core/about.html:50
+#: templates/core/about.html:43
 msgid ""
 "Falta algum lugar? Com uma conta gratuita você envia fotos e informações, e ele entra"
 " no guia depois de aprovado."
@@ -601,23 +588,11 @@ msgstr ""
 " the guide once approved."
 
 #: templates/core/about.html:56
-msgid "No seu idioma"
-msgstr "In your language"
-
-#: templates/core/about.html:57
-msgid ""
-"Leia o guia em português, inglês ou espanhol e troque de idioma quando quiser, no "
-"menu."
-msgstr ""
-"Read the guide in Portuguese, English or Spanish, and switch languages anytime from "
-"the menu."
-
-#: templates/core/about.html:70
 msgctxt "visit page heading"
 msgid "Como chegar"
 msgstr "Getting there"
 
-#: templates/core/about.html:71
+#: templates/core/about.html:57
 msgid ""
 "Cerca de 60 km do Rio, pela Ponte Rio–Niterói e pela RJ-106: de uma hora a uma hora e"
 " meia de carro. Há ônibus intermunicipais saindo do Rio e de Niterói."
@@ -625,11 +600,11 @@ msgstr ""
 "About 60 km from Rio, via the Rio–Niterói Bridge and RJ-106: one to one and a half "
 "hours by car. Intercity buses leave from Rio and Niterói."
 
-#: templates/core/about.html:77
+#: templates/core/about.html:63
 msgid "Como circular"
 msgstr "Getting around"
 
-#: templates/core/about.html:78
+#: templates/core/about.html:64
 msgid ""
 "Os ônibus municipais vermelhos, os \"Vermelhinhos\", são gratuitos e ligam o Centro "
 "às praias e lagoas. As distâncias são grandes: planeje o roteiro."
@@ -637,23 +612,11 @@ msgstr ""
 "The red municipal buses, known as \"Vermelhinhos\", are free and connect downtown to "
 "the beaches and lagoons. Distances are long, so plan your route."
 
-#: templates/core/about.html:84
-msgid "Quando ir"
-msgstr "When to go"
-
-#: templates/core/about.html:85
-msgid "Verão para as praias, inverno para as trilhas."
-msgstr "Summer for the beaches, winter for the trails."
-
-#: templates/core/about.html:85
-msgid "Veja a agenda"
-msgstr "See the agenda"
-
-#: templates/core/about.html:91
+#: templates/core/about.html:70
 msgid "Praias, lagoas e trilhas"
 msgstr "Beaches, lagoons and trails"
 
-#: templates/core/about.html:92
+#: templates/core/about.html:71
 msgid ""
 "Em mar aberto há ondas e correntes fortes: nade perto dos guarda-vidas. Nas trilhas, "
 "saia cedo e leve água."
@@ -661,31 +624,31 @@ msgstr ""
 "The open sea has strong waves and currents: swim near lifeguards. On trails, start "
 "early and bring water."
 
-#: templates/core/about.html:92
+#: templates/core/about.html:71
 msgid "Explore os lugares"
 msgstr "Explore places"
 
-#: templates/core/about.html:103
+#: templates/core/about.html:82
 msgid "Polícia Militar"
 msgstr "Police (Polícia Militar)"
 
-#: templates/core/about.html:104
+#: templates/core/about.html:83
 msgid "SAMU (ambulância)"
 msgstr "SAMU (ambulance)"
 
-#: templates/core/about.html:105
+#: templates/core/about.html:84
 msgid "Corpo de Bombeiros e salvamento"
 msgstr "Fire brigade and rescue"
 
-#: templates/core/about.html:106
+#: templates/core/about.html:85
 msgid "Defesa Civil"
 msgstr "Civil Defense"
 
-#: templates/core/about.html:111
+#: templates/core/about.html:90
 msgid "Como este site foi feito"
 msgstr "How this site was made"
 
-#: templates/core/about.html:113
+#: templates/core/about.html:92
 msgid ""
 "O MaricaCity nasceu como projeto acadêmico: um lugar só para encontrar praias, "
 "trilhas, restaurantes e eventos de Maricá. Esta é a segunda versão, reescrita do zero"
@@ -695,27 +658,15 @@ msgstr ""
 "restaurants and events in Maricá. This is the second version, a full rewrite focused "
 "on structure, testing, deployment and interface quality."
 
-#: templates/core/about.html:114
+#: templates/core/about.html:93
 msgid "Projeto e desenvolvimento de Gabriela Peroni, do banco de dados ao design das páginas."
 msgstr "Designed and developed by Gabriela Peroni, from the database to the page design."
 
-#: templates/core/about.html:121
-msgid "Moderação antes de publicar"
-msgstr "Moderated before publishing"
-
-#: templates/core/about.html:122
-msgid ""
-"Qualquer pessoa cadastrada sugere um lugar, mas ele só aparece depois que a moderação"
-" aprova. Cada decisão fica no histórico."
-msgstr ""
-"Anyone with an account can suggest a place, but it only appears once a moderator "
-"approves it. Every decision is kept on record."
-
-#: templates/core/about.html:128
+#: templates/core/about.html:100
 msgid "Eventos do portal da cidade"
 msgstr "Events from the city portal"
 
-#: templates/core/about.html:129
+#: templates/core/about.html:101
 msgid ""
 "Um robô lê as publicações da Prefeitura, extrai data e local e monta uma fila de "
 "triagem. Nada vai ao ar sem revisão."
@@ -723,23 +674,11 @@ msgstr ""
 "A crawler reads the city government's posts, extracts dates and venues, and builds a "
 "review queue. Nothing goes live unreviewed."
 
-#: templates/core/about.html:135
-msgid "Três idiomas"
-msgstr "Three languages"
-
-#: templates/core/about.html:136
-msgid ""
-"A interface e o conteúdo estão em português, inglês e espanhol. As traduções ficam "
-"salvas, então nenhuma visita depende de um serviço externo."
-msgstr ""
-"The interface and content are in Portuguese, English and Spanish. Translations are "
-"stored, so no visit depends on an outside service."
-
-#: templates/core/about.html:142
+#: templates/core/about.html:107
 msgid "Testado a cada mudança"
 msgstr "Tested on every change"
 
-#: templates/core/about.html:143
+#: templates/core/about.html:108
 msgid ""
 "Testes automáticos, checagem em navegador real e metas de desempenho e acessibilidade"
 " rodam a cada mudança no código."
@@ -747,15 +686,15 @@ msgstr ""
 "Automated tests, real-browser checks, and performance and accessibility targets run "
 "on every code change."
 
-#: templates/core/about.html:148
+#: templates/core/about.html:113
 msgid "Tecnologias"
 msgstr "Technologies"
 
-#: templates/core/about.html:164
+#: templates/core/about.html:129
 msgid "Ver o código"
 msgstr "View the code"
 
-#: templates/core/about.html:165
+#: templates/core/about.html:130
 msgid "Perfil no GitHub"
 msgstr "GitHub profile"
 

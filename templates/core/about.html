@@ -2,7 +2,7 @@
 {% load i18n static icons %}
 
 {% block title %}{% translate "Sobre o MaricaCity" %}{% endblock %}
-{% block meta_description %}{% translate "Conheça o MaricaCity: lugares, eventos e avaliações de Maricá em três idiomas, dicas para planejar a visita e telefones de emergência." %}{% endblock %}
+{% block meta_description %}{% translate "Conheça o MaricaCity: lugares, eventos e avaliações de Maricá, dicas para planejar a visita e telefones de emergência." %}{% endblock %}
 
 {% block content %}
 {% include 'includes/navbar.html' %}
@@ -37,24 +37,10 @@
         </div>
       </section>
       <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "heart" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "Favoritos" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate "Toque no coração para guardar os lugares que quer visitar. Sem conta, eles ficam salvos no seu navegador." %} <a href="{% url 'explore:favorites' %}">{% translate "Meus favoritos" %}</a>.</p>
-        </div>
-      </section>
-      <section class="flex gap-4">
         <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "circle-plus" class="size-5" %}</span>
         <div>
           <h3 class="font-display text-xl font-semibold">{% translate "Sugestões da comunidade" %}</h3>
           <p class="mt-1.5 text-muted-foreground">{% translate "Falta algum lugar? Com uma conta gratuita você envia fotos e informações, e ele entra no guia depois de aprovado." %} <a href="{% url 'explore:place_create' %}">{% translate "Cadastrar lugar" %}</a>.</p>
-        </div>
-      </section>
-      <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "languages" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "No seu idioma" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate "Leia o guia em português, inglês ou espanhol e troque de idioma quando quiser, no menu." %}</p>
         </div>
       </section>
     </div>
@@ -63,7 +49,7 @@
   <section id="visite" class="mt-14 scroll-mt-24 md:mt-20" aria-labelledby="visitHeading">
     <c-section-heading id="visitHeading" title="{% translate 'Planeje sua visita' %}" />
 
-    <div class="grid gap-x-10 gap-y-8 md:grid-cols-2 [&_p_a]:font-semibold [&_p_a]:text-brand [&_p_a]:underline-offset-4 [&_p_a:hover]:underline">
+    <div class="grid gap-x-10 gap-y-8 lg:grid-cols-3 [&_p_a]:font-semibold [&_p_a]:text-brand [&_p_a]:underline-offset-4 [&_p_a:hover]:underline">
       <section class="flex gap-4">
         <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "signpost" class="size-5" %}</span>
         <div>
@@ -76,13 +62,6 @@
         <div>
           <h3 class="font-display text-xl font-semibold">{% translate "Como circular" %}</h3>
           <p class="mt-1.5 text-muted-foreground">{% translate 'Os ônibus municipais vermelhos, os "Vermelhinhos", são gratuitos e ligam o Centro às praias e lagoas. As distâncias são grandes: planeje o roteiro.' %}</p>
-        </div>
-      </section>
-      <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "sun" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "Quando ir" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate "Verão para as praias, inverno para as trilhas." %} <a href="{% url 'news:news_list' %}">{% translate "Veja a agenda" %}</a>.</p>
         </div>
       </section>
       <section class="flex gap-4">
@@ -116,24 +95,10 @@
 
     <div class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
       <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "shield-check" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "Moderação antes de publicar" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate "Qualquer pessoa cadastrada sugere um lugar, mas ele só aparece depois que a moderação aprova. Cada decisão fica no histórico." %}</p>
-        </div>
-      </section>
-      <section class="flex gap-4">
         <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "calendar-days" class="size-5" %}</span>
         <div>
           <h3 class="font-display text-xl font-semibold">{% translate "Eventos do portal da cidade" %}</h3>
           <p class="mt-1.5 text-muted-foreground">{% translate "Um robô lê as publicações da Prefeitura, extrai data e local e monta uma fila de triagem. Nada vai ao ar sem revisão." %}</p>
-        </div>
-      </section>
-      <section class="flex gap-4">
-        <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-muted">{% icon "languages" class="size-5" %}</span>
-        <div>
-          <h3 class="font-display text-xl font-semibold">{% translate "Três idiomas" %}</h3>
-          <p class="mt-1.5 text-muted-foreground">{% translate "A interface e o conteúdo estão em português, inglês e espanhol. As traduções ficam salvas, então nenhuma visita depende de um serviço externo." %}</p>
         </div>
       </section>
       <section class="flex gap-4">
